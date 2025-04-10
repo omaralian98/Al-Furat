@@ -1,0 +1,35 @@
+button {
+  margin: 5px;
+  padding: 12px 25px;
+  background-color: #1a1b1f;
+  transition-property: background-color, opacity, color;
+  transition-duration: 400ms;
+  transition-timing-function: ease;
+  color: white;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 100%;
+}
+
+button:hover {
+  opacity: 90%;
+}
+
+.larger {
+  padding: 16px 35px;
+  font-size: 14px;
+  line-height: 26px;
+}
+
+.white {
+  background-color: white;
+  color: hsla(0, 0.00%, 12.55%, 1.00);
+}
+
+button.white:hover {
+  color: hsla(0, 0.00%, 12.55%, 0.80);
+}
