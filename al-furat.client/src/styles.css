@@ -1,5 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
+
+
 body {
+  --header-horizontial-margin: 15px;
+  --section-horizontial-margin: 5px;
   margin-top: 5px;
   margin-bottom: 5px;
   font-family: 'Montserrat';
@@ -48,4 +52,30 @@ app-root {
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+
+label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+}
+
+img{
+    display: block;
+    width: 100%;
+}
+
+.light {
+    opacity: 0.6;
+}
+
+section {
+  margin-right: var(--section-horizontial-margin);
+  margin-left: var(--section-horizontial-margin);
+  padding-top: 100px;
+  padding-bottom: 100px;
 }

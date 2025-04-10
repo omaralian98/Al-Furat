@@ -1,5 +1,5 @@
 button {
-  margin: 5px;
+  /*  margin: 5px;
   padding: 12px 25px;
   background-color: #1a1b1f;
   transition-property: background-color, opacity, color;
@@ -11,8 +11,20 @@ button {
   letter-spacing: 2px;
   text-decoration: none;
   text-transform: uppercase;
+  opacity: 100%;*/
   cursor: pointer;
-  opacity: 100%;
+  padding: 12px 25px;
+  border-radius: 0px;
+  background-color: rgb(26, 27, 31);
+  transition-property: background-color, opacity, color;
+  transition-duration: 400ms, 400ms, 400ms;
+  transition-timing-function: ease, ease, ease;
+  color: white;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 button:hover {
@@ -26,8 +38,14 @@ button:hover {
 }
 
 .white {
+  padding: 12px 25px;
   background-color: white;
-  color: hsla(0, 0.00%, 12.55%, 1.00);
+  color: black;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 button.white:hover {

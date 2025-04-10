@@ -41,21 +41,18 @@
     flex-direction: column;
     align-items: center;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 10px);
+    left: calc(-1 * var(--header-horizontial-margin));
+    right: calc(-1 * var(--header-horizontial-margin));
     background-color: white;
     overflow: hidden;
-    transition: all 600ms ease-in-out;
-    box-shadow: 0 20px 20px 0px rgba(0, 0, 0, 0.2);
+    transition: max-height 600ms ease;
     max-height: 0;
-    margin-top: 7px;
-    opacity: 0.2;
+    box-shadow: 0 20px 20px 0px rgba(0, 0, 0, 0.2);
     z-index: 10;
   }
 
     .navmenu-content.show {
       max-height: 500px;
-      opacity: 1;
     }
 }

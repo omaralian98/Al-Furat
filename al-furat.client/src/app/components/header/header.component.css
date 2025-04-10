@@ -4,6 +4,12 @@ header {
   align-items: center;
   position: relative;
   background: white;
+  padding: var(--header-horizontial-margin);
+  margin: 0 var(--header-horizontial-margin);
+  padding-bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 #header-logo {
