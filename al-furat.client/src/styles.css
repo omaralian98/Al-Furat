@@ -1,16 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+html[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir='ltr'] {
+  direction: ltr;
+  text-align: left;
+}
 
 
-body {
+html {
   --header-horizontial-margin: 15px;
   --section-horizontial-margin: 5px;
-  margin-top: 5px;
-  margin-bottom: 5px;
-  font-family: 'Montserrat';
+  font-family: Changa, sans-serif, Arial;
   color: #1a1b1f;
   font-size: 16px;
   line-height: 28px;
   font-weight: 400;
+}
+
+body {
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 a {

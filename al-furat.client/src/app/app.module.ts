@@ -15,6 +15,8 @@ import { NavigationItemComponent } from './components/navigation-item/navigation
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { HeroComponent } from './components/hero/hero.component';
 import { CtaComponent } from './components/cta/cta.component';
+import { AppLocalizationModule } from './app-localization-module';
+import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
 
 @NgModule({
   declarations: [
@@ -28,12 +30,15 @@ import { CtaComponent } from './components/cta/cta.component';
     NavigationComponent,
     NavigationItemComponent,
     HeroComponent,
-    CtaComponent
+    CtaComponent,
+    LanguageSwitcherComponent
   ],
   imports: [
-    BrowserModule, HttpClientModule,
+    BrowserModule,
+    HttpClientModule,
     AppRoutingModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    AppLocalizationModule
   ],
   providers: [],
   bootstrap: [AppComponent]

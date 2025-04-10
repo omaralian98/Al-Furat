@@ -3,19 +3,19 @@
   font-weight: bolder;
   font-size: 2em;
   text-decoration: double underline rgba(255, 0, 0, 0.53);
-  text-underline-offset: 5px;
+  margin-top: -5px;
+  text-underline-offset: 10px;
   cursor: pointer;
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
   white-space: nowrap;
-  display: inline-block;
 }
 
-  .app-logo.multiline {
-    width: 10ex;
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    line-height: normal;
-  }
+.app-logo.multiline {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: normal;
+}
+

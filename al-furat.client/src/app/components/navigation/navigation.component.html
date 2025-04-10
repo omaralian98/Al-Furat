@@ -1,8 +1,8 @@
 <div class="nav-container">
     <fa-icon [icon]="faMenu" (click)="toggleShowNavMenu()" id="navmenu-icon"></fa-icon>
     <nav class="navmenu-content" [class.show]="showNavMenu">
-        <app-navigation-item navigateTo="/crafts-manship" text="CraftsManShip"></app-navigation-item>
-        <app-navigation-item navigateTo="/gallery" text="Gallery"></app-navigation-item>
-        <app-navigation-item navigateTo="/our-legacy" text="Our Legacy"></app-navigation-item>
+        <app-navigation-item navigateTo="/crafts-manship" text="{{'CRAFTS-MANSHIP' | translate}}"></app-navigation-item>
+        <app-navigation-item navigateTo="/gallery" text="{{'GALLERY' | translate}}"></app-navigation-item>
+        <app-navigation-item navigateTo="/our-legacy" text="{{'OUR-LEGACY' | translate}}"></app-navigation-item>
     </nav>
 </div>
