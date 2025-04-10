@@ -1,0 +1,6 @@
+@Al_Furat.Server_HostAddress = http://localhost:5260
+
+GET {{Al_Furat.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,42 @@
+.hero-header {
+  display: flex;
+  height: 620px;
+  margin-bottom: 100px;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f4;
+  background-image: url(../../../assets/images/hero-banner.png);
+  background-position: 0 0;
+  color: hsla(228, 0%, 100%, 1);
+}
+
+.hero-content {
+  width: 80%;
+  max-width: 1140px;
+  text-align: center;
+}
+
+.hero-text {
+  width: 95%;
+  margin-right: auto;
+  margin-left: auto;
+  margin-bottom: 35px;
+}
+
+.hero-header-title {
+  margin: 5px 0;
+  font-size: 46px;
+  line-height: 60px;
+  text-transform: none;
+}
+
+.hero-header-subtitle {
+  margin-bottom: 10px;
+  opacity: 1;
+  font-size: 20px;
+  line-height: 34px;
+  font-weight: 400;
+  color: #b2aeae;
+}
+
+

@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  font-family: 'Montserrat';
+  color: #1a1b1f;
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+a {
+  display: block;
+  transition: opacity 200ms ease;
+  color: #1a1b1f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100vh - 10px);
+}
+
+.divider{
+    height: 1px;
+    background-color: #eee;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.container-2 {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.title-small{
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
