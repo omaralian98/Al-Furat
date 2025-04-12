@@ -1,4 +1,4 @@
-a {
+.nav-item-link {
   display: block;
   padding: 0 0.5625rem;
   opacity: 0.6;
@@ -14,8 +14,13 @@ a {
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
+  cursor: pointer;
 }
 
-  a:hover {
+  .nav-item-link:hover {
     opacity: 1;
   }
+
+.active {
+  opacity: 1;
+}

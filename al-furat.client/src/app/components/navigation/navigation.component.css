@@ -27,14 +27,13 @@
     padding: 0.9375rem 0;
     width: 100% !important;
     cursor: pointer;
-    display: flex;
-    justify-content: center;
+    text-align: center;
     transition: background-color 100ms ease-in-out;
   }
 
-    .navmenu-content app-navigation-item:hover {
-      background-color: #f8f9fa;
-    }
+  .navmenu-content app-navigation-item:hover {
+    background-color: #f8f9fa;
+  }
 
   .navmenu-content {
     display: flex;

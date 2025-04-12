@@ -17,6 +17,12 @@ import { HeroComponent } from './components/hero/hero.component';
 import { CtaComponent } from './components/cta/cta.component';
 import { AppLocalizationModule } from './app-localization-module';
 import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
+import { ContactComponent } from './pages/contact/contact.component';
+import { TeamComponent } from './pages/team/team.component';
+import { GalleryComponent } from './pages/gallery/gallery.component';
+import { WorkComponent } from './pages/work/work.component';
+import { BlogComponent } from './pages/blog/blog.component';
+import { NotfoundComponent } from './pages/notfound/notfound.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +37,13 @@ import { LanguageSwitcherComponent } from './components/language-switcher/langua
     NavigationItemComponent,
     HeroComponent,
     CtaComponent,
-    LanguageSwitcherComponent
+    LanguageSwitcherComponent,
+    ContactComponent,
+    TeamComponent,
+    GalleryComponent,
+    WorkComponent,
+    BlogComponent,
+    NotfoundComponent
   ],
   imports: [
     BrowserModule,
