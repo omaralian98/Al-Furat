@@ -9,7 +9,7 @@
 
 #navmenu-icon {
   display: none;
-  font-size: 32px;
+  font-size: 2rem;
   color: red;
   cursor: pointer;
 }
@@ -24,7 +24,7 @@
   }
 
   .navmenu-content app-navigation-item {
-    padding: 15px 0;
+    padding: 0.9375rem 0;
     width: 100% !important;
     cursor: pointer;
     display: flex;

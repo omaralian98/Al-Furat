@@ -8,14 +8,13 @@ html[dir='ltr'] {
   text-align: left;
 }
 
-
 html {
   --header-horizontial-margin: 15px;
   --section-horizontial-margin: 5px;
   font-family: Changa, sans-serif, Arial;
   color: #1a1b1f;
-  font-size: 16px;
-  line-height: 28px;
+  font-size: 20px;
+  line-height: 1.75rem;
   font-weight: 400;
 }
 
@@ -39,9 +38,9 @@ app-root {
   height: calc(100vh - 10px);
 }
 
-.divider{
-    height: 1px;
-    background-color: #eee;
+.divider {
+  height: 1px;
+  background-color: #eee;
 }
 
 .container {
@@ -56,37 +55,36 @@ app-root {
   margin: 0 auto;
 }
 
-.title-small{
-    margin-bottom: 12px;
-    font-size: 14px;
-    line-height: 16px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+.title-small {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-
 label {
-  margin-bottom: 10px;
-  font-size: 12px;
-  line-height: 20px;
+  margin-bottom: 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
   letter-spacing: 1px;
   text-transform: uppercase;
   display: flex;
 }
 
-img{
-    display: block;
-    width: 100%;
+img {
+  display: block;
+  width: 100%;
 }
 
 .light {
-    opacity: 0.6;
+  opacity: 0.6;
 }
 
 section {
   margin-right: var(--section-horizontial-margin);
   margin-left: var(--section-horizontial-margin);
-  padding-top: 100px;
-  padding-bottom: 100px;
+  padding-top: 6.25rem;
+  padding-bottom: 6.25rem;
 }

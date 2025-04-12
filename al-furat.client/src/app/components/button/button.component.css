@@ -1,49 +1,36 @@
 button {
-  /*  margin: 5px;
-  padding: 12px 25px;
-  background-color: #1a1b1f;
-  transition-property: background-color, opacity, color;
-  transition-duration: 400ms;
-  transition-timing-function: ease;
-  color: white;
-  font-size: 12px;
-  line-height: 20px;
-  letter-spacing: 2px;
-  text-decoration: none;
-  text-transform: uppercase;
-  opacity: 100%;*/
   cursor: pointer;
-  padding: 12px 25px;
+  padding: 0.75rem 1.5625rem;
   border-radius: 0px;
   background-color: rgb(26, 27, 31);
   transition-property: background-color, opacity, color;
   transition-duration: 400ms, 400ms, 400ms;
   transition-timing-function: ease, ease, ease;
   color: white;
-  font-size: 12px;
-  line-height: 20px;
-  letter-spacing: 2px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.125rem;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-button:hover {
-  opacity: 90%;
-}
+  button:hover {
+    opacity: 90%;
+  }
 
 .larger {
-  padding: 16px 35px;
-  font-size: 14px;
-  line-height: 26px;
+  padding: 1rem 2.1875rem;
+  font-size: 0.875rem;
+  line-height: 1.625rem;
 }
 
 .white {
-  padding: 12px 25px;
+  padding: 0.75rem 1.5625rem;
   background-color: white;
   color: black;
-  font-size: 12px;
-  line-height: 20px;
-  letter-spacing: 2px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.125rem;
   text-decoration: none;
   text-transform: uppercase;
 }
