@@ -10,6 +10,7 @@
   -ms-user-select: none;
   user-select: none;
   white-space: nowrap;
+  transition: opacity 100ms ease-in-out;
 }
 
 .app-logo.multiline {
@@ -19,3 +20,6 @@
   line-height: normal;
 }
 
+.app-logo:hover{
+    opacity: 0.85;
+}
