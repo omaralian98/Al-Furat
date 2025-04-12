@@ -1,0 +1,17 @@
+.banner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 480px;
+  margin-bottom: 100px;
+  background-color: hsla(0, 0%, 0%, 1);
+  background-image: none;
+  background-position: 0;
+  color: hsla(228, 0%, 100%, 1);
+}
+
+.banner-content{
+    width: 70%;
+    max-width: 1140px;
+    text-align: center;
+}

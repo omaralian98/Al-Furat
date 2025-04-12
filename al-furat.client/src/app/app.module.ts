@@ -23,6 +23,9 @@ import { GalleryComponent } from './pages/gallery/gallery.component';
 import { WorkComponent } from './pages/work/work.component';
 import { BlogComponent } from './pages/blog/blog.component';
 import { NotfoundComponent } from './pages/notfound/notfound.component';
+import { BannerComponent } from './components/banner/banner.component';
+import { CustomSelectComponent } from './components/custom-select/custom-select.component';
+import { CustomSelectItemComponent } from './components/custom-select-item/custom-select-item.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +46,10 @@ import { NotfoundComponent } from './pages/notfound/notfound.component';
     GalleryComponent,
     WorkComponent,
     BlogComponent,
-    NotfoundComponent
+    NotfoundComponent,
+    BannerComponent,
+    CustomSelectComponent,
+    CustomSelectItemComponent
   ],
   imports: [
     BrowserModule,
