@@ -1,0 +1,60 @@
+.member-block {
+  cursor: pointer;
+  position: relative;
+}
+
+.member-block-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid black;
+  box-shadow: 0 20px 20px 0px rgba(0, 0, 0, 0.2);
+}
+
+.member-picture {
+  height: 420px;
+  margin-bottom: 20px;
+  background-color: #f4f4f4;
+}
+
+.member-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0 20px 20px 0px rgba(0, 0, 0, 0.2);
+}
+
+.member-name {
+  margin-bottom: 5px;
+  opacity: 1;
+  font-size: 1.3rem;
+  line-height: 2rem;
+  font-weight: 400;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  backdrop-filter: opacity(60%);
+  background-color: lightslategrey;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: 600ms ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.member-block:hover .overlay {
+  height: 100%;
+}
+
+.social-link {
+  font-size: 3rem;
+}

@@ -1,0 +1,14 @@
+<div class="member-block">
+    <div class="member-block-card">
+        <img class="member-picture" src="{{member.pictureUrl}}" />
+        <div class="member-title-wrapper">
+            <label class="member-name">{{member.name}}</label>
+            <label class="light">{{member.role}}</label>
+        </div>
+    </div>
+    <div class="overlay">
+        <div class="social-block">
+            <fa-icon class="social-link" *ngFor="let scoiallink of member.socialLinks" (click)="handleClick(scoiallink.link)" [icon]="scoiallink.icon"></fa-icon>
+        </div>
+    </div>
+</div>

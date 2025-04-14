@@ -1,5 +1,5 @@
 .hero-header {
-  margin: 0.9375rem 0;
+  margin-bottom: 2rem;
   display: flex;
   min-height: 38.75rem;
   justify-content: center;
@@ -52,26 +52,6 @@
     font-size: 0.875rem;
     line-height: 1.5rem;
   }
-}
-
-.motto-wrapper {
-  width: 80%;
-  margin-right: auto;
-  margin-left: auto;
-  margin-bottom: 5.3125rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.heading-small {
-  margin-top: 0.625rem;
-  margin-bottom: 0.9375rem;
-  font-size: 2.25rem;
-  line-height: 3.125rem;
-  font-weight: 400;
-  text-decoration: none;
 }
 
 .home-content-wrapper {

@@ -1,0 +1,84 @@
+.about-story-wrapper{
+    width: 80%;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.headding-wrapper{
+    margin-bottom: 80px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+headding-wrapper h2{
+    line-height: normal;
+    font-size: 4rem;
+}
+
+.our-services-grid {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 120px;
+  grid-column-gap: 80px;
+  grid-row-gap: 60px;
+  grid-template-areas: ". . ." ". . .";
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.service-block {
+  max-width: 300px;
+}
+
+.service-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+}
+
+.service-title{
+    margin-bottom: 10px;
+    opacity: 1;
+    font-size: 1.3rem;
+    line-height: 2rem;
+    font-weight: 400;
+}
+
+.service-description {
+    opacity: 0.6;
+}
+
+
+@media (max-width: 1000px) {
+  .our-services-grid {
+    grid-template-areas: ". ." ". .";
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team-members {
+    grid-template-areas: ". ." ". .";
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .our-services-grid {
+    grid-template-areas: "." ".";
+    grid-template-columns: 1fr;
+  }
+
+  .team-members {
+    grid-template-areas: "." ".";
+    grid-template-columns: 1fr;
+  }
+
+  .service-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}

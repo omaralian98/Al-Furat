@@ -26,6 +26,10 @@ import { NotfoundComponent } from './pages/notfound/notfound.component';
 import { BannerComponent } from './components/banner/banner.component';
 import { CustomSelectComponent } from './components/custom-select/custom-select.component';
 import { CustomSelectItemComponent } from './components/custom-select-item/custom-select-item.component';
+import { DefaultLayoutComponent } from './layouts/default-layout/default-layout.component';
+import { OurTeamComponent } from './components/our-team/our-team.component';
+import { OurTeamCardComponent } from './components/our-team-card/our-team-card.component';
+import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +53,11 @@ import { CustomSelectItemComponent } from './components/custom-select-item/custo
     NotfoundComponent,
     BannerComponent,
     CustomSelectComponent,
-    CustomSelectItemComponent
+    CustomSelectItemComponent,
+    DefaultLayoutComponent,
+    OurTeamComponent,
+    OurTeamCardComponent,
+    UnderConstructionComponent
   ],
   imports: [
     BrowserModule,

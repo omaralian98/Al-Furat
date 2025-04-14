@@ -1,7 +1,17 @@
-<section class="first">
+<ng-template #bannerContent>
     <div class="banner-wrapper">
         <div class="banner-content">
-            <h1>{{title}}</h1>
+            <h1>{{ title }}</h1>
         </div>
     </div>
-</section>
+</ng-template>
+
+<ng-container *ngIf="!nested; else renderWithoutSection">
+    <section class="first">
+        <ng-container *ngTemplateOutlet="bannerContent"></ng-container>
+    </section>
+</ng-container>
+
+<ng-template #renderWithoutSection>
+    <ng-container *ngTemplateOutlet="bannerContent"></ng-container>
+</ng-template>

@@ -20,7 +20,7 @@ export class LanguageSwitcherComponent {
     { code: 'ar', display: 'العربية', flag: 'assets/flags/ar.png' }
   ];
 
-  selectedLang: Language = this.languages[1];
+  selectedLang: Language = this.languages[0];
 
   constructor(private languageService: LanguageService) { }
 
