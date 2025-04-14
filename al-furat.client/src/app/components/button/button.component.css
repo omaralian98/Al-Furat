@@ -32,3 +32,7 @@ button {
 button.white:hover {
   color: hsla(0, 0.00%, 12.55%, 0.80);
 }
+
+button.full-width {
+  width: 100%;
+}

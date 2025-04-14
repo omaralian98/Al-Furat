@@ -1,1 +1,69 @@
-<p>contact works!</p>
+<app-banner [nested]="false" title="Contact Us"></app-banner>
+<section>
+    <div class="container">
+        <div class="contact-form-grid">
+            <div class="contact-form-wrapper">
+                <div class="contact-form-heading-wrapper">
+                    <h2 class="contact-heading">
+                        Contact us
+                    </h2>
+                    <p class="light">
+                        Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.
+                    </p>
+                </div>
+                <div>
+                    <form class="contact-form">
+                        <label>Name</label>
+                        <input type="text" />
+                        <label>Email</label>
+                        <input type="email" />
+                        <label>Message</label>
+                        <textarea>
+
+                        </textarea>
+                        <br />
+                        <app-button class="full-width" text="Submit"></app-button>
+                    </form>
+                </div>
+            </div>
+            <div class="contact-details-block">
+                <div class="details-wrapepr">
+                    <label>
+                        Our offices
+                    </label>
+                    <p class="light">
+                        Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.
+                    </p>
+                </div>
+                <div class="details-wrapepr">
+                    <label>
+                        Our offices
+                    </label>
+                    <p class="light">
+                        908 Broadway,<br/>
+                        San Francisco,<br />
+                        CA 94133
+                    </p>
+                </div>
+                <div class="details-wrapepr">
+                    <label>
+                        WORKING HOURS
+                    </label>
+                    <p class="light">
+                        9AM - 3PM, Mon to Fri
+                    </p>
+                </div>
+                <div class="details-wrapepr">
+                    <label>CONTACT
+
+                    </label>
+                    <p class="light">
+                        contact&#64;business.com
+                        01 (650) 658 6822
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<app-cta></app-cta>
