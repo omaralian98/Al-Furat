@@ -24,6 +24,10 @@ body {
   margin-bottom: 5px;
 }
 
+  body.no-scroll {
+    overflow: hidden;
+  }
+
 a {
   display: block;
   transition: opacity 200ms ease;

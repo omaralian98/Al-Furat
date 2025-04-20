@@ -30,6 +30,7 @@ import { DefaultLayoutComponent } from './layouts/default-layout/default-layout.
 import { OurTeamComponent } from './components/our-team/our-team.component';
 import { OurTeamCardComponent } from './components/our-team-card/our-team-card.component';
 import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
+import { GalleryItemComponent } from './components/gallery-item/gallery-item.component';
 
 @NgModule({
   declarations: [
@@ -57,7 +58,8 @@ import { UnderConstructionComponent } from './pages/under-construction/under-con
     DefaultLayoutComponent,
     OurTeamComponent,
     OurTeamCardComponent,
-    UnderConstructionComponent
+    UnderConstructionComponent,
+    GalleryItemComponent
   ],
   imports: [
     BrowserModule,
