@@ -12,7 +12,7 @@
                  [src]="selectedImage?.src"
                  [style.transform]="'scale(' + (zoomLevel) + '%)'" />
             <div class="image-utility">
-                <fa-icon (click)="toggleUtilitiesVisibilty()" [class.hide]="!isImageExpanded" class="utility-icon" [icon]="isUtilitiesHidden ? showUtilitiesIcon : hideUtilitiesIcon"></fa-icon>
+                <fa-icon (click)="toggleUtilitiesVisibilty()" [class.hide]="!isImageExpanded" class="utility-icon" [class.light]="isUtilitiesHidden" [icon]="isUtilitiesHidden ? showUtilitiesIcon : hideUtilitiesIcon"></fa-icon>
                 <fa-icon (click)="zoomIn()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === maxZoomLevel" class="utility-icon" [icon]="zoomInIcon"></fa-icon>
                 <fa-icon (click)="zoomOut()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === minZoomLevel" class="utility-icon" [icon]="zoomOutIcon"></fa-icon>
                 <fa-icon (click)="expandImage()" [class.hide]="isUtilitiesHidden" class="utility-icon" [icon]="isImageExpanded ? normalIcon : fullscreenIcon"></fa-icon>
