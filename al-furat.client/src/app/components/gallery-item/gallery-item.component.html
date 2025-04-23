@@ -1,8 +1,17 @@
-<img (click)="open()"
-     class="main-image"
-     [src]="item.src"
-     [style.width]="item.width"
-     [style.height]="item.height" />
+<figure (click)="open()"
+        [style.width]="item.width"
+        [style.height]="item.height">
+
+    <img loading="lazy"
+         class="main-image cover-effect"
+         [src]="item.src" />
+
+    <img loading="lazy" aria-hidden="true"
+         class="main-image contain-effect"
+         [src]="item.src" />
+</figure>
+
+
 
 <div class="overlay" [class.opened]="opened">
     <fa-icon (click)="close()" class="close" [icon]="closeIcon"></fa-icon>

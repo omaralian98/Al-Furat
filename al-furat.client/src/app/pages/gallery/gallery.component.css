@@ -1,8 +1,15 @@
 .gallery {
-  margin: 0 10px;
-  display: flex;
+  display: grid;
+  justify-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  column-gap: 5px;
-  row-gap: 5px;
+  grid-template-columns: repeat(auto-fill, 250px);
+  grid-gap: 0.5rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 420px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
 }
