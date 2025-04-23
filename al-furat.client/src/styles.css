@@ -143,3 +143,10 @@ input {
 input:focus{
     border-color: rgb(67, 70, 77);
 }
+
+
+.prevent-select {
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none; 
+}
