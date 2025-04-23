@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, HostBinding, Input, OnInit, Renderer2 } from '@angular/core';
 import { GalleryItem } from '../../models/GalleryItem';
 import { faTimes, faChevronRight, faChevronLeft, faMagnifyingGlassPlus, faMagnifyingGlassMinus, faExpandAlt, faCompressAlt, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
@@ -120,6 +120,24 @@ export class GalleryItemComponent implements OnInit {
 
   toggleUtilitiesVisibilty(): void {
     this.isUtilitiesHidden = !this.isUtilitiesHidden;
+  }
+
+  @HostBinding('style.grid-column') get gridColumn() {
+    return `span ${this.columnSpan()}`;
+  }
+
+  @HostBinding('style.grid-row') get gridRow() {
+    return `span ${this.rowSpan()}`;
+  }
+
+  columnSpan(): number {
+    if (!this.item.columnsCount) return 1;
+    return Math.max(1, this.item.columnsCount);
+  }
+
+  rowSpan(): number {
+    if (!this.item.rowsCount) return 1;
+    return Math.max(1, this.item.rowsCount);
   }
 
   ngOnDestroy() {
