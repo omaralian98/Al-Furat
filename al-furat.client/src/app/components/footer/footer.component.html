@@ -9,24 +9,28 @@
             </div>
             <div class="footer-content">
                 <div class="footer-block">
-                    <p class="title-small">Company</p>
-                    <a class="footer-link">How it works</a> 
-                    <a class="footer-link">Pricing</a> 
-                    <a class="footer-link">Docs</a> 
+                    <p class="title-small">{{'FOOTER.COMPANY_SECTION' | translate}}</p>
+                    <a class="footer-link" routerLink="/work">{{'COMMON.WORK' | translate}}</a>
+                    <a class="footer-link" routerLink="/gallery">{{'COMMON.GALLERY' | translate}}</a>
+                    <a class="footer-link" routerLink="/blog">{{'COMMON.BLOG' | translate}}</a>
                 </div>
                 <div class="footer-block">
-                    <p class="title-small">Resources</p>
-                    <a class="footer-link">Blog post name list goes here</a>
-                    <a class="footer-link">Blog post name list goes here</a>
-                    <a class="footer-link">Blog post name list goes here</a>
-                    <a class="footer-link">See all resources ></a>
+                    <p class="title-small">{{'FOOTER.CONTACT_SECTION' | translate}}</p>
+                    <div class="contact-info">
+                        <p class="footer-link">{{'FOOTER.ADDRESS' | translate}}</p>
+                        <p class="footer-link phone-number" dir="ltr">{{'FOOTER.PHONE' | translate}}</p>
+                        <p class="footer-link">{{'FOOTER.EMAIL' | translate}}</p>
+                    </div>
                 </div>
                 <div class="footer-block">
-                    <p class="title-small">About</p>
-                    <a class="footer-link">Terms & Conditions</a>
-                    <a class="footer-link">Privacy policy</a>
-                    <div class="social-block">
-                        <fa-icon class="social-link" *ngFor="let icon of icons" [icon]="icon"></fa-icon>
+                    <p class="title-small">{{'FOOTER.ABOUT_SECTION' | translate}}</p>
+                    <a class="footer-link">{{'FOOTER.TERMS_CONDITIONS' | translate}}</a>
+                    <a class="footer-link">{{'FOOTER.PRIVACY_POLICY' | translate}}</a>
+                    <div class="social-section">
+                        <p class="title-small">{{'FOOTER.FOLLOW_US' | translate}}</p>
+                        <div class="social-block">
+                            <fa-icon class="social-link" *ngFor="let icon of icons" [icon]="icon"></fa-icon>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -36,6 +40,6 @@
 
     </div>
     <b class="footer-copyright-center">
-         Copyright © 2025 Al-Furat Orientals
+         {{'FOOTER.COPYRIGHT' | translate}}
     </b>
 </footer>

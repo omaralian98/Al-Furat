@@ -21,14 +21,14 @@ const routes: Routes =
         { path: 'contact', component: ContactComponent },
         { path: 'gallery', component: GalleryComponent },
         { path: 'work', component: WorkComponent },
+        { path: 'blog', component: BlogComponent }
       ],
       component: DefaultLayoutComponent
     },
     {
       path: '',
       children: [
-        { path: 'team', component: TeamComponent },
-        { path: 'blog', component: BlogComponent }
+        { path: 'team', component: TeamComponent }
       ],
       component: UnderConstructionComponent
     },

@@ -1,1 +1,107 @@
-<p>blog works!</p>
+<section class="first">
+  <app-banner [nested]="true" [title]="'BLOG.SUBTITLE' | translate"></app-banner>
+
+  <div class="container">
+        <div class="page-header">
+            <div class="motto-wrapper">
+                <label class="light">
+                </label>
+                <h1 class="heading-small">
+                    {{'BLOG.TITLE' | translate}}
+                </h1>
+                <p class="blog-intro">
+                    {{'BLOG.INTRO' | translate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Posts Section -->
+<section>
+    <div class="container">
+        <div class="featured-section">
+            <div class="section-header">
+                <h2 class="heading-small">{{'BLOG.FEATURED_STORIES' | translate}}</h2>
+                <p class="section-description">
+                    {{'BLOG.FEATURED_DESCRIPTION' | translate}}
+                </p>
+            </div>
+            <div class="featured-grid">
+                <article *ngFor="let post of featuredPosts" class="featured-post">
+                    <div class="post-image">
+                        <img [src]="post.imageUrl" [alt]="post.title" loading="lazy">
+                        <div class="post-category">{{post.category}}</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span class="post-author">{{post.author}}</span>
+                            <span class="post-date">{{formatDate(post.publishDate)}}</span>
+                            <span class="post-read-time">{{post.readTime}} min read</span>
+                        </div>
+                        <h3 class="post-title">{{post.title}}</h3>
+                        <p class="post-excerpt">{{post.excerpt}}</p>
+                        <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Filter -->
+<section>
+    <div class="container">
+        <div class="filter-section">
+            <h3>{{'BLOG.BROWSE_BY_CATEGORY' | translate}}</h3>
+            <div class="category-filters">
+                <button
+                    *ngFor="let category of categories"
+                    class="category-btn"
+                    [class.active]="selectedCategory === category.id"
+                    (click)="filterByCategory(category.id)">
+                    {{category.name}} ({{category.postCount}})
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- All Posts Section -->
+<section>
+    <div class="container">
+        <div class="posts-section">
+            <div class="section-header">
+                <h2 class="heading-small">
+                    <span *ngIf="selectedCategory === 'all'">{{'BLOG.ALL_ARTICLES' | translate}}</span>
+                    <span *ngIf="selectedCategory !== 'all'">
+<!--                        {{(categories | filter: 'id': selectedCategory)[0]?.name}} Articles-->
+                    </span>
+                </h2>
+            </div>
+            <div class="posts-grid">
+                <article *ngFor="let post of filteredPosts" class="blog-post">
+                    <div class="post-image">
+                        <img [src]="post.imageUrl" [alt]="post.title" loading="lazy">
+                        <div class="post-category">{{post.category}}</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span class="post-author">{{post.author}}</span>
+                            <span class="post-date">{{formatDate(post.publishDate)}}</span>
+                            <span class="post-read-time">{{post.readTime}} min read</span>
+                        </div>
+                        <h3 class="post-title">{{post.title}}</h3>
+                        <p class="post-excerpt">{{post.excerpt}}</p>
+                        <div class="post-tags">
+                            <span *ngFor="let tag of post.tags" class="tag">#{{tag}}</span>
+                        </div>
+                        <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-cta></app-cta>

@@ -1,65 +1,61 @@
-<app-banner [nested]="false" title="Contact Us"></app-banner>
+<app-banner [nested]="false" [title]="'CONTACT.TITLE' | translate"></app-banner>
 <section>
     <div class="container">
         <div class="contact-form-grid">
             <div class="contact-form-wrapper">
                 <div class="contact-form-heading-wrapper">
                     <h2 class="contact-heading">
-                        Contact us
+                        {{'CONTACT.HEADING' | translate}}
                     </h2>
                     <p class="light">
-                        Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.
+                        {{'CONTACT.INTRO' | translate}}
                     </p>
                 </div>
                 <div>
                     <form class="contact-form">
-                        <label>Name</label>
+                        <label>{{'CONTACT.FORM.NAME' | translate}}</label>
                         <input type="text" />
-                        <label>Email</label>
+                        <label>{{'CONTACT.FORM.EMAIL' | translate}}</label>
                         <input type="email" />
-                        <label>Message</label>
+                        <label>{{'CONTACT.FORM.MESSAGE' | translate}}</label>
                         <textarea>
 
                         </textarea>
                         <br />
-                        <app-button class="full-width" text="Submit"></app-button>
+                        <app-button class="full-width" [text]="'CONTACT.FORM.SUBMIT' | translate"></app-button>
                     </form>
                 </div>
             </div>
             <div class="contact-details-block">
                 <div class="details-wrapepr">
                     <label>
-                        Our offices
+                        {{'CONTACT.DETAILS.OUR_OFFICES' | translate}}
                     </label>
                     <p class="light">
-                        Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.
+                        {{'CONTACT.DETAILS.OFFICE_DESCRIPTION' | translate}}
                     </p>
                 </div>
                 <div class="details-wrapepr">
                     <label>
-                        Our offices
+                        {{'CONTACT.DETAILS.ADDRESS_LABEL' | translate}}
                     </label>
-                    <p class="light">
-                        908 Broadway,<br/>
-                        San Francisco,<br />
-                        CA 94133
+                    <p class="light" [innerHTML]="'CONTACT.DETAILS.ADDRESS' | translate">
                     </p>
                 </div>
                 <div class="details-wrapepr">
                     <label>
-                        WORKING HOURS
+                        {{'CONTACT.DETAILS.WORKING_HOURS' | translate}}
                     </label>
                     <p class="light">
-                        9AM - 3PM, Mon to Fri
+                        {{'CONTACT.DETAILS.WORKING_HOURS_TEXT' | translate}}
                     </p>
                 </div>
                 <div class="details-wrapepr">
-                    <label>CONTACT
-
+                    <label>{{'CONTACT.DETAILS.CONTACT_LABEL' | translate}}
                     </label>
                     <p class="light">
-                        contact&#64;business.com
-                        01 (650) 658 6822
+                        {{'CONTACT.DETAILS.EMAIL' | translate}}<br/>
+                        <span class="phone-number" dir="ltr">{{'CONTACT.DETAILS.PHONE' | translate}}</span>
                     </p>
                 </div>
             </div>

@@ -1,8 +1,8 @@
 <div class="nav-container">
     <fa-icon [icon]="faMenu" (click)="toggleShowNavMenu()" id="navmenu-icon"></fa-icon>
     <nav class="navmenu-content" [class.show]="showNavMenu">
-        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/work" text="{{'CRAFTS-MANSHIP' | translate}}"></app-navigation-item>
-        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/gallery" text="{{'GALLERY' | translate}}"></app-navigation-item>
-        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/about" text="{{'ABOUT' | translate}}"></app-navigation-item>
+        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/work" text="{{'COMMON.CRAFTSMANSHIP' | translate}}"></app-navigation-item>
+        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/gallery" text="{{'COMMON.GALLERY' | translate}}"></app-navigation-item>
+        <app-navigation-item (click)="toggleShowNavMenu()" navigateTo="/about" text="{{'COMMON.ABOUT' | translate}}"></app-navigation-item>
     </nav>
 </div>

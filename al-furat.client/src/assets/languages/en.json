@@ -1,21 +1,160 @@
 {
-  "LOGO": "Al-Furat Orientals",
-  "CONTACT-US": "Contact Us",
-  "CRAFTS-MANSHIP": "CraftsManShip",
-  "GALLERY": "Gallery",
-  "OUR-LEGACY": "Our Legacy",
-  "HERO-TITLE": "Al-Furat: Carrying the Pride of the East, from Damascus to the World",
-  "HERO-SUBTITLE": "Preserving the Legacy of Eastern Craftsmanship: Mosaic, Inlay, and Timeless Artistry",
-  "HERO-BUTTON": "Explore",
-  "MOTTO-STARTING": "What we believe in",
-  "MOTTO-TEXT": "Preserving Eastern Craftsmanship, One Masterpiece at a Time.",
-  "ABOUT": "About",
-  "WHO-ARE-WE": "Who we are",
-  "WHO-ARE-WE-TEXT": "Since our founding, Al-Furat has preserved the legacy of Eastern crafts. We blend the precision of ancient artisans with modern elegance, creating heirlooms that tell stories of ancestral patience and timeless beauty. Every piece is a message from Damascus to the world: the East is the cradle of civilization, and we are the guardians of its arts.",
-  "TEAM": "Team",
-  "WHAT-WE-DO": "What we do",
-  "WHAT-WE-DO-TEXT": "Nulla vel sodales tellus, quis condimentum enim. Nunc porttitor venenatis feugiat. Etiam quis faucibus erat, non accumsan leo. Aliquam erat volutpat. Vestibulum ac faucibus eros. Cras ullamcorper gravida tellus ut consequat.",
-  "LEARN-MORE": "Learn More",
-  "CTA-TITLE": "Own a Piece of Living History.",
-  "CTA-SUBTITLE": "Commission a custom design or explore our curated collections."
+  "COMMON": {
+    "LOGO": "Al-Furat Orientals",
+    "CONTACT_US": "Contact Us",
+    "CRAFTSMANSHIP": "CraftsManShip",
+    "GALLERY": "Gallery",
+    "ABOUT": "About",
+    "TEAM": "Team",
+    "BLOG": "Blog",
+    "WORK": "Work",
+    "SERVICES": "Services",
+    "LEARN_MORE": "Learn More",
+    "READ_MORE": "Read More",
+    "VIEW_MORE": "View More",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "PREVIOUS": "Previous",
+    "LOADING": "Loading...",
+    "ERROR": "Error",
+    "SUCCESS": "Success"
+  },
+  "NAVIGATION": {
+    "HOME": "Home",
+    "ABOUT": "About",
+    "GALLERY": "Gallery",
+    "WORK": "Work",
+    "BLOG": "Blog",
+    "TEAM": "Team",
+    "CONTACT": "Contact"
+  },
+  "HOME": {
+    "HERO_TITLE": "Al-Furat: Carrying the Pride of the East, from Damascus to the World",
+    "HERO_SUBTITLE": "Preserving the Legacy of Eastern Craftsmanship: Mosaic, Inlay, and Timeless Artistry",
+    "HERO_BUTTON": "Explore",
+    "MOTTO_STARTING": "What we believe in",
+    "MOTTO_TEXT": "Preserving Eastern Craftsmanship, One Masterpiece at a Time.",
+    "WHO_ARE_WE": "Who we are",
+    "WHO_ARE_WE_TEXT": "Since our founding, Al-Furat has preserved the legacy of Eastern crafts. We blend the precision of ancient artisans with modern elegance, creating heirlooms that tell stories of ancestral patience and timeless beauty. Every piece is a message from Damascus to the world: the East is the cradle of civilization, and we are the guardians of its arts.",
+    "WHAT_WE_DO": "What we do",
+    "WHAT_WE_DO_TEXT": "Nulla vel sodales tellus, quis condimentum enim. Nunc porttitor venenatis feugiat. Etiam quis faucibus erat, non accumsan leo. Aliquam erat volutpat. Vestibulum ac faucibus eros. Cras ullamcorper gravida tellus ut consequat."
+  },
+  "ABOUT": {
+    "TITLE": "About Us",
+    "SUBTITLE": "Preserving Eastern Heritage Through Masterful Craftsmanship",
+    "INTRO": "We're a group of creative thinkers who have built a business to change the world.",
+    "STORY_TEXT": "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.<br /><br />Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar. The Big Oxmox advised her not to do so, because there were thousands of bad Commas, wild Question Marks and devious Semikoli, but the Little Blind Text didn't listen.<br /><br />She packed her seven versalia, put her initial into the belt and made herself on the way. When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane.",
+    "WHAT_WE_ARE_BEST_AT": "What we are best at",
+    "OUR_SERVICES": "Our Services",
+    "OUR_PEOPLE": "Our People",
+    "OUR_FOUNDERS": "Our Founders",
+    "SERVICES": {
+      "SUPPORT": {
+        "TITLE": "Support",
+        "DESCRIPTION": "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts"
+      },
+      "STRATEGY": {
+        "TITLE": "Strategy",
+        "DESCRIPTION": "Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life"
+      },
+      "MANAGEMENT": {
+        "TITLE": "Management",
+        "DESCRIPTION": "Blind texts it is an almost unorthographic life One day however a small line of blind text by the name"
+      },
+      "TRAINING": {
+        "TITLE": "Training",
+        "DESCRIPTION": "Blind texts it is an almost unorthographic life One day however a small line of blind text by the name"
+      },
+      "CONSULTING": {
+        "TITLE": "Consulting",
+        "DESCRIPTION": "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts"
+      },
+      "EVENTS": {
+        "TITLE": "Events",
+        "DESCRIPTION": "Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life"
+      }
+    }
+  },
+  "BLOG": {
+    "TITLE": "Our Blog",
+    "SUBTITLE": "Stories & Insights",
+    "INTRO": "Dive into the world of Eastern craftsmanship through our stories, tutorials, and insights. Discover the heritage, techniques, and passion behind every piece we create.",
+    "FEATURED_STORIES": "Featured Stories",
+    "FEATURED_DESCRIPTION": "Our most popular and insightful articles about Eastern craftsmanship and heritage.",
+    "BROWSE_BY_CATEGORY": "Browse by Category",
+    "ALL_ARTICLES": "All Articles",
+    "CATEGORIES": {
+      "ALL": "All Posts",
+      "CRAFTSMANSHIP": "Craftsmanship",
+      "HERITAGE": "Heritage",
+      "TUTORIALS": "Tutorials"
+    },
+    "READ_TIME": "min read",
+    "BY": "By",
+    "PUBLISHED_ON": "Published on"
+  },
+  "WORK": {
+    "TITLE": "Our Masterpieces",
+    "SUBTITLE": "Craftsmanship",
+    "INTRO": "Explore our portfolio of exquisite craftsmanship. Each piece represents hours of meticulous work, traditional techniques passed down through generations, and the passion of our master artisans.",
+    "FEATURED_PROJECTS": "Featured Projects",
+    "FEATURED_DESCRIPTION": "Our most prestigious and challenging projects that showcase the pinnacle of Eastern craftsmanship.",
+    "BROWSE_BY_CATEGORY": "Browse by Category",
+    "ALL_PROJECTS": "All Projects",
+    "CATEGORIES": {
+      "ALL": "All Work",
+      "MOSAIC": "Mosaic Art",
+      "INLAY": "Mother-of-Pearl Inlay",
+      "FURNITURE": "Custom Furniture"
+    },
+    "VIEW_PROJECT": "View Project",
+    "VIEW_DETAILS": "View Details",
+    "CLIENT": "Client",
+    "LOCATION": "Location",
+    "DIMENSIONS": "Dimensions",
+    "MATERIALS": "Materials",
+    "TECHNIQUE": "Technique",
+    "COMPLETION_DATE": "Completed",
+    "DURATION": "Duration"
+  },
+  "CONTACT": {
+    "TITLE": "Contact Us",
+    "HEADING": "Contact us",
+    "INTRO": "We'd love to hear from you. Get in touch with us to discuss your project, ask questions, or learn more about our craftsmanship.",
+    "FORM": {
+      "NAME": "Name",
+      "EMAIL": "Email",
+      "MESSAGE": "Message",
+      "SUBMIT": "Submit"
+    },
+    "DETAILS": {
+      "OUR_OFFICES": "Our offices",
+      "OFFICE_DESCRIPTION": "Visit our workshop in the heart of Damascus to see our craftsmen at work.",
+      "ADDRESS_LABEL": "Address",
+      "ADDRESS": "Old Damascus, Syria<br/>Traditional Crafts Quarter<br/>Damascus, Syria",
+      "WORKING_HOURS": "Working Hours",
+      "WORKING_HOURS_TEXT": "Sunday - Thursday: 9:00 AM - 6:00 PM",
+      "CONTACT_LABEL": "Contact",
+      "EMAIL": "info@al-furat.com",
+      "PHONE": "+963 11 123 4567"
+    }
+  },
+  "CTA": {
+    "TITLE": "Own a Piece of Living History.",
+    "SUBTITLE": "Commission a custom design or explore our curated collections."
+  },
+  "FOOTER": {
+    "COMPANY_SECTION": "Company",
+    "ABOUT_SECTION": "About",
+    "CONTACT_SECTION": "Contact",
+    "FOLLOW_US": "Follow Us",
+    "HOW_IT_WORKS": "How it works",
+    "PRICING": "Pricing",
+    "TERMS_CONDITIONS": "Terms & Conditions",
+    "PRIVACY_POLICY": "Privacy policy",
+    "COPYRIGHT": "Copyright © 2025 Al-Furat Orientals",
+    "ADDRESS": "Damascus, Syria",
+    "PHONE": "+963 11 123 4567",
+    "EMAIL": "info@al-furat.com"
+  }
 }

@@ -1,1 +1,38 @@
-<p>team works!</p>
+<section class="first">
+  <app-banner [nested]="true" [title]="'TEAM' | translate"></app-banner>
+  <div class="container">
+        <div class="page-header">
+            <div class="motto-wrapper">
+                <h1 class="heading-small">
+                    Meet Our Talented Team
+                </h1>
+                <p class="team-intro">
+                    Behind every masterpiece is a team of passionate artisans, designers, and professionals dedicated to preserving the legacy of Eastern craftsmanship. Get to know the people who bring Al-Furat's vision to life.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="team-section">
+            <div class="section-header">
+                <p class="light">
+                    Leadership
+                </p>
+                <h2 class="heading-small">
+                    Our Founders
+                </h2>
+                <p class="section-description">
+                    The visionary leaders who established Al-Furat and continue to guide our mission of preserving Eastern craftsmanship.
+                </p>
+            </div>
+            <div class="team-grid">
+                <app-our-team-card *ngFor="let member of founders" [member]="member"></app-our-team-card>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-cta></app-cta>

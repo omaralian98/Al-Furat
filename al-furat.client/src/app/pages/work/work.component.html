@@ -1,1 +1,123 @@
-<p>work works!</p>
+<section class="first">
+  <app-banner [nested]="true" [title]="'COMMON.CRAFTSMANSHIP' | translate"></app-banner>
+  <div class="container">
+        <div class="page-header">
+            <div class="motto-wrapper">
+                <label class="light">
+                </label>
+                <h1 class="heading-small">
+                    {{'WORK.TITLE' | translate}}
+                </h1>
+                <p class="work-intro">
+                    {{'WORK.INTRO' | translate}}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section>
+    <div class="container">
+        <div class="featured-section">
+            <div class="section-header">
+                <h2 class="heading-small">{{'WORK.FEATURED_PROJECTS' | translate}}</h2>
+                <p class="section-description">
+                    {{'WORK.FEATURED_DESCRIPTION' | translate}}
+                </p>
+            </div>
+            <div class="featured-grid">
+                <article *ngFor="let project of featuredProjects" class="featured-project">
+                    <div class="project-image">
+                        <img [src]="project.imageUrl" [alt]="project.title" loading="lazy">
+                        <div class="project-category">{{project.category}}</div>
+                        <div class="project-overlay">
+                            <app-button class="view-project-btn" text="{{'WORK.VIEW_PROJECT' | translate}}"></app-button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-technique">{{project.technique}}</span>
+                            <span class="project-date">{{formatDate(project.completionDate)}}</span>
+                        </div>
+                        <h3 class="project-title">{{project.title}}</h3>
+                        <p class="project-description">{{project.description}}</p>
+                        <div class="project-details">
+                            <div class="detail-item" *ngIf="project.client">
+                                <strong>{{'WORK.CLIENT' | translate}}:</strong> {{project.client}}
+                            </div>
+                            <div class="detail-item" *ngIf="project.location">
+                                <strong>{{'WORK.LOCATION' | translate}}:</strong> {{project.location}}
+                            </div>
+                            <div class="detail-item" *ngIf="project.dimensions">
+                                <strong>{{'WORK.DIMENSIONS' | translate}}:</strong> {{project.dimensions}}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Filter -->
+<section>
+    <div class="container">
+        <div class="filter-section">
+            <h3>{{'WORK.BROWSE_BY_CATEGORY' | translate}}</h3>
+            <div class="category-filters">
+                <button
+                    *ngFor="let category of categories"
+                    class="category-btn"
+                    [class.active]="selectedCategory === category.id"
+                    (click)="filterByCategory(category.id)">
+                    {{category.name}} ({{category.projectCount}})
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- All Projects Section -->
+<section>
+    <div class="container">
+        <div class="projects-section">
+            <div class="section-header">
+                <h2 class="heading-small">
+                    <span *ngIf="selectedCategory === 'all'">{{'WORK.ALL_PROJECTS' | translate}}</span>
+                    <span *ngIf="selectedCategory !== 'all'">
+<!--                        {{(categories | filter: 'id': selectedCategory)[0]?.name}} Projects-->
+                    </span>
+                </h2>
+            </div>
+            <div class="projects-grid">
+                <article *ngFor="let project of filteredProjects" class="work-project">
+                    <div class="project-image">
+                        <img [src]="project.imageUrl" [alt]="project.title" loading="lazy">
+                        <div class="project-category">{{project.category}}</div>
+                        <div class="project-overlay">
+                            <app-button class="view-project-btn" text="{{'WORK.VIEW_DETAILS' | translate}}"></app-button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-technique">{{project.technique}}</span>
+                            <span class="project-date">{{formatDate(project.completionDate)}}</span>
+                            <span class="project-duration" *ngIf="project.duration">{{project.duration}}</span>
+                        </div>
+                        <h3 class="project-title">{{project.title}}</h3>
+                        <p class="project-description">{{project.description}}</p>
+                        <div class="project-materials">
+                            <strong>{{'WORK.MATERIALS' | translate}}:</strong>
+                            <span *ngFor="let material of project.materials; let last = last">
+                                {{material}}<span *ngIf="!last">, </span>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-cta></app-cta>
