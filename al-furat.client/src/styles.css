@@ -85,8 +85,8 @@ img {
 }
 
 section {
-  margin-right: var(--section-horizontial-margin);
-  margin-left: var(--section-horizontial-margin);
+  /*margin-right: var(--section-horizontial-margin);*/
+  /*margin-left: var(--section-horizontial-margin);*/
   padding-top: 3.25rem;
   padding-bottom: 3.25rem;
 }
@@ -148,5 +148,5 @@ input:focus{
 .prevent-select {
   -webkit-user-select: none;
   -ms-user-select: none;
-  user-select: none; 
+  user-select: none;
 }
