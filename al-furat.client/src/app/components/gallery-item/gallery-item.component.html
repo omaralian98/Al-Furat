@@ -1,40 +1,59 @@
 <figure (click)="open()">
-    <img loading="lazy" class="main-image cover-effect" [src]="item.src" />
-    <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="item.src" />
+  <img loading="lazy" class="main-image cover-effect" [src]="item.galleryImage?.url"
+       [alt]="item.galleryImage?.altText || 'Gallery image'"/>
+  <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="item.galleryImage?.url"
+       [alt]="item.galleryImage?.altText || 'Gallery image'"/>
 </figure>
 
 
 <div class="overlay" [class.opened]="opened">
-    <fa-icon (click)="close()" class="close" [icon]="closeIcon"></fa-icon>
-    <div class="images-wrapper">
-        <div class="main-image-container" [class.expanded]="isImageExpanded">
-            <img class="main-image-preview"
-                 [src]="selectedImage?.src"
-                 [style.transform]="'scale(' + (zoomLevel) + '%)'" />
-            <div class="image-utility">
-                <fa-icon (click)="toggleUtilitiesVisibilty()" [class.hide]="!isImageExpanded" class="utility-icon" [class.light]="isUtilitiesHidden" [icon]="isUtilitiesHidden ? showUtilitiesIcon : hideUtilitiesIcon"></fa-icon>
-                <fa-icon (click)="zoomIn()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === maxZoomLevel" class="utility-icon" [icon]="zoomInIcon"></fa-icon>
-                <fa-icon (click)="zoomOut()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === minZoomLevel" class="utility-icon" [icon]="zoomOutIcon"></fa-icon>
-                <fa-icon (click)="expandImage()" [class.hide]="isUtilitiesHidden" class="utility-icon" [icon]="isImageExpanded ? normalIcon : fullscreenIcon"></fa-icon>
-            </div>
-        </div>
-        <div *ngIf="subItems.length > 0" class="images-container">
-            <img [src]="item.src"
-                 (click)="select(item)"
-                 [class.selected]="selectedImage === item"
-                 class="sub-image selected" />
+  <fa-icon (click)="close()" class="close" [icon]="closeIcon"></fa-icon>
+  <div class="images-wrapper">
+    <div class="main-image-container" [class.expanded]="isImageExpanded">
+      <img class="main-image-preview"
+           [src]="selectedImage?.galleryImage?.url"
+           [alt]="selectedImage?.galleryImage?.altText || 'Gallery image'"
+           [style.transform]="'scale(' + (zoomLevel) + '%)'"/>
+      <div class="image-utility">
+        <fa-icon (click)="toggleUtilitiesVisibilty()" [class.hide]="!isImageExpanded" class="utility-icon"
+                 [class.light]="isUtilitiesHidden"
+                 [icon]="isUtilitiesHidden ? showUtilitiesIcon : hideUtilitiesIcon"></fa-icon>
+        <fa-icon (click)="zoomIn()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === maxZoomLevel"
+                 class="utility-icon" [icon]="zoomInIcon"></fa-icon>
+        <fa-icon (click)="zoomOut()" [class.hide]="isUtilitiesHidden" [class.disabled]="zoomLevel === minZoomLevel"
+                 class="utility-icon" [icon]="zoomOutIcon"></fa-icon>
+        <fa-icon (click)="expandImage()" [class.hide]="isUtilitiesHidden" class="utility-icon"
+                 [icon]="isImageExpanded ? normalIcon : fullscreenIcon"></fa-icon>
+      </div>
+    </div>
+    <div *ngIf="subItems.length > 0" class="images-container">
+      <img [src]="item.galleryImage?.url"
+           [alt]="item.galleryImage?.altText || 'Gallery image'"
+           (click)="select(item)"
+           [class.selected]="selectedImage === item"
+           class="sub-image selected"/>
 
-            <img *ngFor="let image of item.subItems"
-                 [src]="image.src"
-                 (click)="select(image)"
-                 [class.selected]="selectedImage === image"
-                 class="sub-image" />
-        </div>
+      <img *ngFor="let image of item.subItems"
+           [src]="image.galleryImage?.url"
+           [alt]="image.galleryImage?.altText || 'Gallery image'"
+           (click)="select(image)"
+           [class.selected]="selectedImage === image"
+           class="sub-image"/>
     </div>
-    <div class="text-overlay" (click)="expandText()" [class.hide]="!isTextExpanded"></div>
-    <div class="text-wrapper" (click)="expandText()" [class.expanded]="isTextExpanded" [class.hide]="isNullOrWhitespace(item.text)">
-        <span class="text">{{item.text}}</span>
-    </div>
-    <fa-icon (click)="previous()" [class.show]="isImageExpanded" [class.hide]="subItems.length === 0 || isTextExpanded || isUtilitiesHidden" class="left-arrow" [icon]="leftArrow"></fa-icon>
-    <fa-icon (click)="next()" [class.show]="isImageExpanded" [class.hide]="subItems.length === 0 || isTextExpanded || isUtilitiesHidden" class="right-arrow" [icon]="rightArrow"></fa-icon>
+  </div>
+  <div class="text-overlay" (click)="expandText()" [class.hide]="!isTextExpanded"></div>
+  <div class="text-wrapper" (click)="expandText()" [class.expanded]="isTextExpanded"
+       [class.hide]="isNullOrWhitespace(item.text)">
+    <span class="text">{{ item.text }}</span>
+  </div>
+  <fa-icon (click)="previous()" [class.show]="isImageExpanded"
+           [class.hide]="subItems.length === 0 || isTextExpanded || isUtilitiesHidden" class="left-arrow"
+           [icon]="leftArrow"></fa-icon>
+  <fa-icon (click)="next()" [class.show]="isImageExpanded"
+           [class.hide]="subItems.length === 0 || isTextExpanded || isUtilitiesHidden" class="right-arrow"
+           [icon]="rightArrow"></fa-icon>
 </div>
+<fa-icon (click)="next()" [class.show]="isImageExpanded"
+         [class.hide]="subItems.length === 0 || isTextExpanded || isUtilitiesHidden" class="right-arrow"
+         [icon]="rightArrow"></fa-icon>
+

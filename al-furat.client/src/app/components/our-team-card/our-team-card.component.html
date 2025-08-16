@@ -1,6 +1,11 @@
 <div class="member-block">
     <div class="member-block-card">
-        <img class="member-picture" src="{{member.pictureUrl}}" />
+                    <img
+                class="member-picture"
+                [src]="getProfileImageUrl()"
+                [alt]="getProfileImageAlt()"
+                (error)="onImageError($event)"
+            />
         <div class="member-title-wrapper">
             <label class="member-name">{{member.name}}</label>
             <label class="light">{{member.role}}</label>
@@ -8,7 +13,13 @@
     </div>
     <div class="overlay">
         <div class="social-block">
-            <fa-icon class="social-link" *ngFor="let scoiallink of member.socialLinks" (click)="handleClick(scoiallink.link)" [icon]="scoiallink.icon"></fa-icon>
+            <i
+                class="social-link"
+                *ngFor="let socialLink of member.socialLinks"
+                (click)="handleClick(socialLink.url)"
+                [class]="getSocialIconClass(socialLink)"
+                [title]="socialLink.platform"
+            ></i>
         </div>
     </div>
 </div>

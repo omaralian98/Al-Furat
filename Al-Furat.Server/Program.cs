@@ -1,44 +1,78 @@
+using Al_Furat.Server.Data;
+using Al_Furat.Server.Interfaces;
+using Al_Furat.Server.Services;
+using Microsoft.EntityFrameworkCore;
 
-namespace Al_Furat.Server
+namespace Al_Furat.Server;
+
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
+        var builder = WebApplication.CreateBuilder(args);
+        builder.AddServiceDefaults();
+
+        // Add services to the container.
+        builder.Services.AddControllers();
+
+        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
+
+        // Add CORS
+        builder.Services.AddCors(options =>
         {
-            var builder = WebApplication.CreateBuilder(args);
-            //builder.AddServiceDefaults();
-
-            // Add services to the container.
-
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            //app.MapDefaultEndpoints();
-
-            app.UseDefaultFiles();
-            app.UseStaticFiles();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+            options.AddPolicy("AllowAll", policy =>
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+                policy.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader();
+            });
+        });
 
-            app.UseHttpsRedirection();
+        // Add Entity Framework with PostgreSQL
+        builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            app.UseAuthorization();
+        // Register Services
+        builder.Services.AddScoped<ITeamMemberService, TeamMemberService>();
+        builder.Services.AddScoped<IWorkProjectService, WorkProjectService>();
+        builder.Services.AddScoped<IBlogPostService, BlogPostService>();
+        builder.Services.AddScoped<IGalleryService, GalleryService>();
+        builder.Services.AddScoped<IImageService, ImageService>();
 
+        var app = builder.Build();
 
-            app.MapControllers();
-
-            app.MapFallbackToFile("/index.html");
-
-            app.Run();
+        // Initialize Database
+        using (var scope = app.Services.CreateScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            DbInitializer.Initialize(context).Wait();
         }
+
+        app.MapDefaultEndpoints();
+
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
+        // Configure the HTTP request pipeline.
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI();
+        }
+
+        app.UseHttpsRedirection();
+
+        // Use CORS
+        app.UseCors("AllowAll");
+
+        app.UseAuthorization();
+
+        app.MapControllers();
+
+        app.MapFallbackToFile("/index.html");
+
+        app.Run();
     }
 }

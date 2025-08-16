@@ -1,18 +1,29 @@
-export interface WorkProject {
-  id: string;
+import { BaseEntity } from './BaseEntity';
+import { Image } from './Image';
+import { LocalizedContent } from './LocalizedContent';
+import { WorkProjectImage } from './WorkProjectImage';
+
+export interface WorkProject extends BaseEntity {
   title: string;
-  description: string;
+  description?: string;
   category: string;
-  technique: string;
-  materials: string[];
-  completionDate: Date;
+  technique?: string;
+  materials?: string;
+  completionDate?: Date;
   client?: string;
   location?: string;
-  imageUrl: string;
-  galleryImages: string[];
-  featured?: boolean;
   dimensions?: string;
-  duration?: string; // project duration
+  duration?: string;
+  isFeatured: boolean;
+  displayOrder: number;
+  
+  // Navigation properties
+  galleryImages: WorkProjectImage[];
+  localizedContents: LocalizedContent[];
+  
+  // Image relationship
+  mainImageId?: number;
+  mainImage?: Image;
 }
 
 export interface WorkCategory {
