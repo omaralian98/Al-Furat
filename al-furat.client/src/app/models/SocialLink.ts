@@ -1,6 +1,9 @@
-import { IconDefinition } from "@fortawesome/angular-fontawesome"
+import { BaseEntity } from './BaseEntity';
 
-export interface SocialLink {
-  icon: IconDefinition
-  link: string
+export interface SocialLink extends BaseEntity {
+  platform: string;
+  url: string;
+  iconClass?: string;
+  displayOrder: number;
+  teamMemberId: number;
 }

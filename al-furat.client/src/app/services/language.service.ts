@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-  constructor(private translate: TranslateService) {
+  constructor(public translate: TranslateService) {
     this.translate.addLangs(['en', 'ar']);
     this.translate.setDefaultLang('en');
     const browserLang = translate.getBrowserLang();

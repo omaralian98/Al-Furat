@@ -1,9 +1,12 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var server = builder.AddProject<Projects.Al_Furat_Server>("Back-End");
+var server = builder.AddProject<Projects.Al_Furat_Server>("api");
 
-builder.AddNpmApp("Front-End", "../al-furat.client")
+var frontend = builder.AddNpmApp("client", "../al-furat.client")
     .WithReference(server)
-    .WithHttpsEndpoint(port: 3000, env: "PORT2oMARE", isProxied: false);
+    .WithHttpEndpoint(env: "PORT2", port: 4200)
+    .WithExternalHttpEndpoints()
+    .WithHttpHealthCheck()
+    .WithOtlpExporter();
 
 builder.Build().Run();

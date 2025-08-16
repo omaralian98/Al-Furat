@@ -1,15 +1,26 @@
-export interface BlogPost {
-  id: string;
+import { BaseEntity } from './BaseEntity';
+import { Image } from './Image';
+import { LocalizedContent } from './LocalizedContent';
+
+export interface BlogPost extends BaseEntity {
   title: string;
-  excerpt: string;
-  content: string;
+  excerpt?: string;
+  content?: string;
   author: string;
   publishDate: Date;
   category: string;
-  tags: string[];
-  imageUrl: string;
-  readTime: number; // in minutes
-  featured?: boolean;
+  tags?: string;
+  readTime: number;
+  isFeatured: boolean;
+  displayOrder: number;
+  slug?: string;
+  
+  // Navigation properties
+  localizedContents: LocalizedContent[];
+  
+  // Image relationship
+  featuredImageId?: number;
+  featuredImage?: Image;
 }
 
 export interface BlogCategory {

@@ -30,7 +30,7 @@
             <div class="featured-grid">
                 <article *ngFor="let post of featuredPosts" class="featured-post">
                     <div class="post-image">
-                        <img [src]="post.imageUrl" [alt]="post.title" loading="lazy">
+                        <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
                         <div class="post-category">{{post.category}}</div>
                     </div>
                     <div class="post-content">
@@ -49,40 +49,14 @@
     </div>
 </section>
 
-<!-- Categories Filter -->
-<section>
-    <div class="container">
-        <div class="filter-section">
-            <h3>{{'BLOG.BROWSE_BY_CATEGORY' | translate}}</h3>
-            <div class="category-filters">
-                <button
-                    *ngFor="let category of categories"
-                    class="category-btn"
-                    [class.active]="selectedCategory === category.id"
-                    (click)="filterByCategory(category.id)">
-                    {{category.name}} ({{category.postCount}})
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- All Posts Section -->
 <section>
     <div class="container">
         <div class="posts-section">
-            <div class="section-header">
-                <h2 class="heading-small">
-                    <span *ngIf="selectedCategory === 'all'">{{'BLOG.ALL_ARTICLES' | translate}}</span>
-                    <span *ngIf="selectedCategory !== 'all'">
-<!--                        {{(categories | filter: 'id': selectedCategory)[0]?.name}} Articles-->
-                    </span>
-                </h2>
-            </div>
             <div class="posts-grid">
-                <article *ngFor="let post of filteredPosts" class="blog-post">
+                <article *ngFor="let post of blogPosts" class="blog-post">
                     <div class="post-image">
-                        <img [src]="post.imageUrl" [alt]="post.title" loading="lazy">
+                        <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
                         <div class="post-category">{{post.category}}</div>
                     </div>
                     <div class="post-content">
@@ -94,7 +68,7 @@
                         <h3 class="post-title">{{post.title}}</h3>
                         <p class="post-excerpt">{{post.excerpt}}</p>
                         <div class="post-tags">
-                            <span *ngFor="let tag of post.tags" class="tag">#{{tag}}</span>
+                            <span *ngFor="let tag of (post.tags ? post.tags.split(',') : [])" class="tag">#{{ tag.trim() }}</span>
                         </div>
                         <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
                     </div>

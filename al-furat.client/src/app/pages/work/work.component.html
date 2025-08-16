@@ -29,7 +29,7 @@
             <div class="featured-grid">
                 <article *ngFor="let project of featuredProjects" class="featured-project">
                     <div class="project-image">
-                        <img [src]="project.imageUrl" [alt]="project.title" loading="lazy">
+                        <img [src]="getMainImageUrl(project)" [alt]="getMainImageAlt(project)" loading="lazy">
                         <div class="project-category">{{project.category}}</div>
                         <div class="project-overlay">
                             <app-button class="view-project-btn" text="{{'WORK.VIEW_PROJECT' | translate}}"></app-button>
@@ -60,23 +60,6 @@
     </div>
 </section>
 
-<!-- Categories Filter -->
-<section>
-    <div class="container">
-        <div class="filter-section">
-            <h3>{{'WORK.BROWSE_BY_CATEGORY' | translate}}</h3>
-            <div class="category-filters">
-                <button
-                    *ngFor="let category of categories"
-                    class="category-btn"
-                    [class.active]="selectedCategory === category.id"
-                    (click)="filterByCategory(category.id)">
-                    {{category.name}} ({{category.projectCount}})
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- All Projects Section -->
 <section>
@@ -93,7 +76,7 @@
             <div class="projects-grid">
                 <article *ngFor="let project of filteredProjects" class="work-project">
                     <div class="project-image">
-                        <img [src]="project.imageUrl" [alt]="project.title" loading="lazy">
+                        <img [src]="getMainImageUrl(project)" [alt]="getMainImageAlt(project)" loading="lazy">
                         <div class="project-category">{{project.category}}</div>
                         <div class="project-overlay">
                             <app-button class="view-project-btn" text="{{'WORK.VIEW_DETAILS' | translate}}"></app-button>

@@ -1,16 +1,16 @@
 const { env } = require('process');
 
-const target = env.ASPNETCORE_HTTPS_PORT ? `https://0.0.0.0:${env.ASPNETCORE_HTTPS_PORT}` :
-  env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'https://0.0.0.0:7091';
+const target =
+  env['services__api__https__0'] ||
+  env['services__api__http__0'];
 
 const PROXY_CONFIG = [
   {
-    context: [
-      "/weatherforecast",
-    ],
+    context: ['/api'],
     target,
-    secure: false
-  }
-]
+    secure: false,
+    changeOrigin: true,
+  },
+];
 
 module.exports = PROXY_CONFIG;

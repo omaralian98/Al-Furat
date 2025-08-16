@@ -32,6 +32,16 @@ import { OurTeamCardComponent } from './components/our-team-card/our-team-card.c
 import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
 import { GalleryItemComponent } from './components/gallery-item/gallery-item.component';
 
+// Services
+import { LanguageService } from './services/language.service';
+import { LocalizationService } from './services/localization.service';
+import { DataLoadingService } from './services/data-loading.service';
+import { TeamMemberService } from './services/team-member.service';
+import { WorkProjectService } from './services/work-project.service';
+import { BlogPostService } from './services/blog-post.service';
+import { ServiceService } from './services/service.service';
+import { GalleryService } from './services/gallery.service';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -68,7 +78,16 @@ import { GalleryItemComponent } from './components/gallery-item/gallery-item.com
     FontAwesomeModule,
     AppLocalizationModule
   ],
-  providers: [],
+  providers: [
+    LanguageService,
+    LocalizationService,
+    DataLoadingService,
+    TeamMemberService,
+    WorkProjectService,
+    BlogPostService,
+    ServiceService,
+    GalleryService
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
