@@ -1,18 +1,26 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { GalleryItem } from '../../models/GalleryItem';
-import { Image } from '../../models/Image';
+import { GalleryService } from '../../services/gallery.service';
+
 @Component({
   selector: 'app-gallery',
   standalone: false,
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
+
 export class GalleryComponent implements OnInit {
-  items: GalleryItem[] = [];
+  items = signal<GalleryItem[]>([]);
+
+  constructor(private galleryService: GalleryService) {
+  }
 
   ngOnInit(): void {
-
-    this.items.sort(this.compare);
+    this.galleryService.getAll()
+      .subscribe(galleryItems => {
+        galleryItems.sort();
+        this.items.set(galleryItems);
+      });
   }
 
   compare(a: GalleryItem, b: GalleryItem): number {
@@ -22,7 +30,7 @@ export class GalleryComponent implements OnInit {
   }
 
   getGalleryImageUrl(item: GalleryItem): string {
-    return item.galleryImage?.url || '../../../assets/images/gallery/default-gallery-image.jpg';
+    return item.galleryImage?.url || '../../../assets/images/No_Image.jpg';
   }
 
   getGalleryImageAlt(item: GalleryItem): string {

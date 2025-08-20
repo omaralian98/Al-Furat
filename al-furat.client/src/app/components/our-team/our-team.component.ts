@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { TeamMember } from '../../models/TeamMember';
-import { SocialLink } from '../../models/SocialLink';
-import { faFacebook, faWhatsapp, faFacebookMessenger, faLinkedin, faInstagram, faTwitter } from '@fortawesome/free-brands-svg-icons';
+import { TeamMemberService } from '../../services/team-member.service';
 
 @Component({
   selector: 'app-our-team',
@@ -10,9 +9,17 @@ import { faFacebook, faWhatsapp, faFacebookMessenger, faLinkedin, faInstagram, f
   styleUrl: './our-team.component.css'
 })
 export class OurTeamComponent implements OnInit {
-  members: TeamMember[] = [];
+  members = signal<TeamMember[]>([]);
+
+  constructor(private teamMemberService: TeamMemberService) {
+  }
 
   ngOnInit(): void {
-
+    this.teamMemberService.getAll()
+      .subscribe(
+        teamMembers => {
+          this.members.set(teamMembers);
+        }
+    );
   }
 }

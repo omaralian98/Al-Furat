@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { TeamMember } from '../../models/TeamMember';
 import { TeamMemberService } from '../../services/team-member.service';
-import { LocalizationService } from '../../services/localization.service';
+import { LocalizationService } from '../../services/';
 import { DataLoadingService, DataState } from '../../services/data-loading.service';
 
 @Component({

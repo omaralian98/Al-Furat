@@ -20,7 +20,7 @@ export class BlogComponent implements OnInit {
   }
 
   private loadFeaturedPosts(): void {
-    this.featuredPosts = this.blogPosts.filter(post => post.isFeatured);
+    //this.featuredPosts = this.blogPosts.filter(post => post.isFeatured);
   }
 
   formatDate(date: Date): string {

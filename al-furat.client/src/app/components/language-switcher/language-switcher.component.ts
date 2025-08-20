@@ -20,12 +20,20 @@ export class LanguageSwitcherComponent {
     { code: 'ar', display: 'العربية', flag: 'assets/flags/ar.png' }
   ];
 
-  selectedLang: Language = this.languages[0];
+  selectedLang!: Language;
 
-  constructor(private languageService: LanguageService) { }
+  constructor(private languageService: LanguageService) {
+    let lang = languageService.getCurrentLang();
+    if (lang == 'en') {
+      this.selectedLang = this.languages[0];
+    }
+    else if (lang == 'ar') {
+      this.selectedLang = this.languages[1];
+    }
+  }
 
-  onLanguageSelect(selectedLang: any): void {
+  onLanguageSelect(selectedLang: Language): void {
+    this.languageService.useLang(selectedLang.code, selectedLang !== this.selectedLang);
     this.selectedLang = selectedLang;
-    this.languageService.useLang(selectedLang.code);
   }
 }

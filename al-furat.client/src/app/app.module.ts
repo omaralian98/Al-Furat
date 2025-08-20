@@ -34,12 +34,10 @@ import { GalleryItemComponent } from './components/gallery-item/gallery-item.com
 
 // Services
 import { LanguageService } from './services/language.service';
-import { LocalizationService } from './services/localization.service';
 import { DataLoadingService } from './services/data-loading.service';
 import { TeamMemberService } from './services/team-member.service';
 import { WorkProjectService } from './services/work-project.service';
 import { BlogPostService } from './services/blog-post.service';
-import { ServiceService } from './services/service.service';
 import { GalleryService } from './services/gallery.service';
 
 @NgModule({
@@ -80,12 +78,10 @@ import { GalleryService } from './services/gallery.service';
   ],
   providers: [
     LanguageService,
-    LocalizationService,
     DataLoadingService,
     TeamMemberService,
     WorkProjectService,
     BlogPostService,
-    ServiceService,
     GalleryService
   ],
   bootstrap: [AppComponent]

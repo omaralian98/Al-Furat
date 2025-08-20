@@ -1,12 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { WorkProject } from '../../models/WorkProject';
-
-interface WorkCategory {
-  id: string;
-  name: string;
-  description: string;
-  projectCount: number;
-}
+import { WorkProjectService } from '../../services/work-project.service';
 
 @Component({
   selector: 'app-work',
@@ -16,44 +10,48 @@ interface WorkCategory {
 })
 export class WorkComponent implements OnInit {
   projects: WorkProject[] = [];
-  categories: WorkCategory[] = [];
-  featuredProjects: WorkProject[] = [];
-  selectedCategory: string = 'all';
+
+  constructor(private workProjectService: WorkProjectService) {
+  }
 
   ngOnInit(): void {
-    this.loadProjects();
-    this.loadFeaturedProjects();
+    this.workProjectService.getAll()
+      .subscribe(workProjects => {
+        this.projects = workProjects;
+      });
   }
 
-
-  private loadProjects(): void {
-  }
-
-  private loadFeaturedProjects(): void {
-    this.featuredProjects = this.projects.filter(project => project.isFeatured);
-  }
 
   formatDate(date: Date | undefined): string {
     if (!date) return '';
-    return date.toLocaleDateString('en-US', {
+    let dateObject = new Date(date);
+    return dateObject.toLocaleDateString('en-US', {
       year: 'numeric',
-      month: 'long'
+      month: 'numeric',
+      day: '2-digit'
     });
   }
 
-  filterByCategory(categoryId: string): void {
-    this.selectedCategory = categoryId;
-  }
-
-  get filteredProjects(): WorkProject[] {
-    if (this.selectedCategory === 'all') {
-      return this.projects;
+  //TODO Add Localization
+  formatTime(durationInDays: number | undefined): string {
+    if (!durationInDays) {
+      return '0';
     }
-    return this.projects.filter(project => project.category === this.selectedCategory);
+    const years = Math.floor(durationInDays / 365);
+    const remainingDaysAfterYears = durationInDays % 365;
+    const months = Math.floor(remainingDaysAfterYears / 30);
+    const days = Math.floor(remainingDaysAfterYears % 30);
+
+    const parts = [];
+    if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
+    if (months > 0) parts.push(`${months} ${months === 1 ? 'month' : 'months'}`);
+    if (days > 0 || parts.length === 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
+
+    return parts.join(' ');
   }
 
   getMainImageUrl(project: WorkProject): string {
-    return project.mainImage?.url || '../../../assets/images/work/default-project-image.jpg';
+    return project.mainImage?.url || '../../../assets/images/No_Image.jpg';
   }
 
   getMainImageAlt(project: WorkProject): string {

@@ -8,5 +8,5 @@ public record GalleryItemDto(
     ImageDto? GalleryImage,
     List<GalleryItemDto> SubItems,
     string LanguageCode,
-    string Text
+    string? Text
 );

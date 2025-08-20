@@ -1,6 +1,16 @@
 import { Component, Input } from '@angular/core';
-import { TeamMember } from '../../models/TeamMember';
-import { SocialLink } from '../../models/SocialLink';
+import { Platform, SocialLink, TeamMember } from '../../models';
+import {
+  faFacebook,
+  faWhatsapp,
+  faLinkedin,
+  faInstagram,
+  faTwitter,
+  faCloudflare,
+  IconDefinition,
+  faTelegram
+} from '@fortawesome/free-brands-svg-icons';
+
 
 @Component({
   selector: 'app-our-team-card',
@@ -16,15 +26,32 @@ export class OurTeamCardComponent {
   }
 
   getProfileImageUrl(): string {
-    return this.member.profileImage?.url || '../../../assets/images/founders-pictures/default-profile.jpg';
+    return this.member.profileImage?.url || '../../../assets/images/No_Image.jpg';
   }
 
   getProfileImageAlt(): string {
     return this.member.profileImage?.altText || `${this.member.name} profile picture`;
   }
 
-  getSocialIconClass(social: SocialLink): string {
-    return social.iconClass || 'fas fa-link';
+  getSocialIconClass(social: SocialLink): IconDefinition {
+    switch (social.platform) {
+      case Platform.Facebook:
+        return faFacebook;
+      case Platform.WhatsApp:
+        return faWhatsapp;
+      case Platform.Instagram:
+        return faInstagram;
+      case Platform.Telegram:
+        return faTelegram;
+      case Platform.Twitter:
+        return faTwitter;
+      case Platform.LinkedIn:
+        return faLinkedin;
+      case Platform.Other:
+        return faCloudflare;
+      default:
+        return faCloudflare;
+    }
   }
 
   hasProfileImage(): boolean {
@@ -33,7 +60,7 @@ export class OurTeamCardComponent {
 
   onImageError(event: any): void {
     if (event.target) {
-      event.target.src = '../../../assets/images/founders-pictures/default-profile.jpg';
+      event.target.src = this.getProfileImageUrl();
     }
   }
 }

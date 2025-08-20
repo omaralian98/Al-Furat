@@ -16,6 +16,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         return await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .OrderBy(g => g.DisplayOrder)
             .Select(x => Convert(x, httpContextAccessor))
             .ToListAsync();
@@ -25,6 +26,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var entity = await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == id);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
@@ -34,6 +36,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var parent = await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == parentId);
 
         if (parent is null)
@@ -51,6 +54,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var parent = await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == parentId);
 
         var subItem = parent?.SubItems.FirstOrDefault(s => s.Id == subItemId);
@@ -68,6 +72,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var item = await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == itemId);
 
         if (item is null)
@@ -85,6 +90,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var item = await DbSet
             .Include(g => g.SubItems)
+            .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == itemId);
 
         var content = item?.GalleryItemTranslations.FirstOrDefault(c => c.Id == contentId);
@@ -113,7 +119,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
             ImageDto.Convert(galleryItem.GalleryImage),
             galleryItem.SubItems.Select(x => Convert(x, httpContextAccessor)).ToList(),
             requestedCultureCode.ToString(),
-            translation.Text
+            translation?.Text
         );
     }
 }

@@ -11,6 +11,23 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\images\gallery\10.jpg" />
+    <Content Remove="wwwroot\images\gallery\11.jpg" />
+    <Content Remove="wwwroot\images\gallery\12.jpg" />
+    <Content Remove="wwwroot\images\gallery\13.jpg" />
+    <Content Remove="wwwroot\images\gallery\14.jpg" />
+    <Content Remove="wwwroot\images\gallery\15.jpg" />
+    <Content Remove="wwwroot\images\gallery\2.jpg" />
+    <Content Remove="wwwroot\images\gallery\3.jpg" />
+    <Content Remove="wwwroot\images\gallery\4.jpg" />
+    <Content Remove="wwwroot\images\gallery\5.jpg" />
+    <Content Remove="wwwroot\images\gallery\6.jpg" />
+    <Content Remove="wwwroot\images\gallery\7.jpg" />
+    <Content Remove="wwwroot\images\gallery\8.jpg" />
+    <Content Remove="wwwroot\images\gallery\9.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
       <Version>8.*-*</Version>
     </PackageReference>
@@ -32,6 +49,20 @@
     <None Include="wwwroot\images\founders-pictures\salim.jpg" />
     <None Include="wwwroot\images\founders-pictures\samir.jpg" />
     <None Include="wwwroot\images\founders-pictures\suleiman.jpg" />
+    <None Include="wwwroot\images\gallery\10.jpg" />
+    <None Include="wwwroot\images\gallery\11.jpg" />
+    <None Include="wwwroot\images\gallery\12.jpg" />
+    <None Include="wwwroot\images\gallery\13.jpg" />
+    <None Include="wwwroot\images\gallery\14.jpg" />
+    <None Include="wwwroot\images\gallery\15.jpg" />
+    <None Include="wwwroot\images\gallery\2.jpg" />
+    <None Include="wwwroot\images\gallery\3.jpg" />
+    <None Include="wwwroot\images\gallery\4.jpg" />
+    <None Include="wwwroot\images\gallery\5.jpg" />
+    <None Include="wwwroot\images\gallery\6.jpg" />
+    <None Include="wwwroot\images\gallery\7.jpg" />
+    <None Include="wwwroot\images\gallery\8.jpg" />
+    <None Include="wwwroot\images\gallery\9.jpg" />
   </ItemGroup>
 
 </Project>

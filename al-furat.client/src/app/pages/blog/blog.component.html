@@ -31,13 +31,13 @@
                 <article *ngFor="let post of featuredPosts" class="featured-post">
                     <div class="post-image">
                         <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
-                        <div class="post-category">{{post.category}}</div>
+                        <!--div class="post-category">{{post.category}}</div-->
                     </div>
                     <div class="post-content">
                         <div class="post-meta">
                             <span class="post-author">{{post.author}}</span>
                             <span class="post-date">{{formatDate(post.publishDate)}}</span>
-                            <span class="post-read-time">{{post.readTime}} min read</span>
+                            <span class="post-read-time">{{post.readTimeInMinutes}} min read</span>
                         </div>
                         <h3 class="post-title">{{post.title}}</h3>
                         <p class="post-excerpt">{{post.excerpt}}</p>
@@ -57,18 +57,18 @@
                 <article *ngFor="let post of blogPosts" class="blog-post">
                     <div class="post-image">
                         <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
-                        <div class="post-category">{{post.category}}</div>
+                        <!--div class="post-category">{{post.category}}</div-->
                     </div>
                     <div class="post-content">
                         <div class="post-meta">
                             <span class="post-author">{{post.author}}</span>
                             <span class="post-date">{{formatDate(post.publishDate)}}</span>
-                            <span class="post-read-time">{{post.readTime}} min read</span>
+                            <span class="post-read-time">{{post.readTimeInMinutes}} min read</span>
                         </div>
                         <h3 class="post-title">{{post.title}}</h3>
                         <p class="post-excerpt">{{post.excerpt}}</p>
                         <div class="post-tags">
-                            <span *ngFor="let tag of (post.tags ? post.tags.split(',') : [])" class="tag">#{{ tag.trim() }}</span>
+                            <!--span *ngFor="let tag of (post.tags ? post.tags.split(',') : [])" class="tag">#{{ tag.trim() }}</span-->
                         </div>
                         <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
                     </div>

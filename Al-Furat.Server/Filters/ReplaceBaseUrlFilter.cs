@@ -25,31 +25,55 @@ public class ReplaceBaseUrlFilter : IAsyncResultFilter
 
     private void ReplaceBaseUrlRecursive(object? obj, string baseUrl)
     {
-        if (obj == null) return;
+        if (obj is null)
+        {
+            return;
+        }
 
         var type = obj.GetType();
-        if (type == typeof(string)) return;
+        if (type == typeof(string))
+        {
+            return;
+        }
+
+        if (obj is ImageDto imageDto)
+        {
+            var urlProp = imageDto.GetType().GetProperty(nameof(ImageDto.Url));
+            if (imageDto?.Url?.Contains(ImageDto.BaseUrlPlaceholder) == true)
+            {
+                urlProp?.SetValue(imageDto, imageDto.Url.Replace(ImageDto.BaseUrlPlaceholder, baseUrl));
+            }
+            return;
+        }
 
         if (obj is IEnumerable<object> collection)
         {
             foreach (var item in collection)
+            {
                 ReplaceBaseUrlRecursive(item, baseUrl);
+            }
         }
         else
         {
-            foreach (var prop in type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            foreach (var prop in type.GetProperties()
+                .Where(p => p.PropertyType == typeof(ImageDto) || (p.PropertyType.IsGenericType && p.PropertyType.GetGenericTypeDefinition() == typeof(List<>) &&
+               p.PropertyType.GenericTypeArguments[0] == typeof(ImageDto))))
             {
-                if (prop.PropertyType == typeof(string) && prop.CanRead && prop.CanWrite)
+                if (prop.PropertyType == typeof(ImageDto))
                 {
-                    var value = prop.GetValue(obj) as string;
-                    if (value?.Contains(ImageDto.BaseUrlPlaceholder) == true)
+                    var value = prop.GetValue(obj) as ImageDto;
+                    var urlProp = prop.PropertyType.GetProperty(nameof(ImageDto.Url));
+                    if (value?.Url?.Contains(ImageDto.BaseUrlPlaceholder) == true)
                     {
-                        prop.SetValue(obj, value.Replace(ImageDto.BaseUrlPlaceholder, baseUrl));
+                        urlProp?.SetValue(value, value.Url.Replace(ImageDto.BaseUrlPlaceholder, baseUrl));
                     }
                 }
-                else if (!prop.PropertyType.IsPrimitive && prop.CanRead)
+                else if (prop.GetValue(obj) is List<ImageDto> lis)
                 {
-                    ReplaceBaseUrlRecursive(prop.GetValue(obj), baseUrl);
+                    foreach (var item in lis)
+                    {
+                        ReplaceBaseUrlRecursive(item, baseUrl);
+                    }
                 }
             }
         }

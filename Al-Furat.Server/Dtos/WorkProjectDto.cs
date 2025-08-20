@@ -7,7 +7,7 @@ public record WorkProjectDto(
     DateTime? CompletionDate,
     string? Client,
     Dimension? Dimensions,
-    TimeSpan? Duration,
+    int? DurationInDays,
     ImageDto? MainImage,
     List<ImageDto?> GalleryImages,
     string LanguageCode,

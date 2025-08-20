@@ -1,9 +1,7 @@
 import { BaseEntity } from './BaseEntity';
+import { Platform } from './Platform';
 
 export interface SocialLink extends BaseEntity {
-  platform: string;
+  platform: Platform;
   url: string;
-  iconClass?: string;
-  displayOrder: number;
-  teamMemberId: number;
 }

@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Al_Furat.Server.Enums;
-using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Models;
 

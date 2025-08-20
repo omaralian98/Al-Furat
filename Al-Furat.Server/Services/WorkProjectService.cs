@@ -16,6 +16,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         return await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .Select(x => Convert(x, httpContextAccessor))
             .ToListAsync();
     }
@@ -24,6 +25,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         var entity = await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == id);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
@@ -33,6 +35,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         var project = await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
         if (project is null)
@@ -52,6 +55,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         var project = await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
         var image = project?.GalleryImages.FirstOrDefault(i => i.Id == imageId);
@@ -69,6 +73,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         var project = await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
         if (project is null)
@@ -86,6 +91,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     {
         var project = await DbSet
             .Include(w => w.GalleryImages)
+            .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
         var content = project?.WorkProjectTranslations.FirstOrDefault(c => c.Id == contentId);
@@ -111,15 +117,15 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
             workProject.CompletionDate,
             workProject.Client,
             workProject.Dimensions,
-            workProject.Duration,
+            System.Convert.ToInt32(workProject.Duration.HasValue ? workProject.Duration.Value.TotalDays : -1),
             ImageDto.Convert(workProject.MainImage),
             workProject.GalleryImages.Select(ImageDto.Convert).ToList() ?? [],
             requestedCultureCode.ToString(),
-            translation.Title,
-            translation.Description,
-            translation.ToString(),
-            translation.Materials,
-            translation.Location
+            translation?.Title ?? "",
+            translation?.Description,
+            translation?.Technique,
+            translation?.Materials,
+            translation?.Location
         );
     }
 }
