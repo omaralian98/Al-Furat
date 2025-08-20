@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Al_Furat.Server.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250814065338_Initial")]
-    partial class Initial
+    [Migration("20250820041140_InitialFedora")]
+    partial class InitialFedora
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,16 +38,8 @@ namespace Al_Furat.Server.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<string>("Content")
-                        .HasMaxLength(10000)
-                        .HasColumnType("character varying(10000)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Excerpt")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
 
                     b.Property<int?>("FeaturedImageId")
                         .HasColumnType("integer");
@@ -57,11 +49,6 @@ namespace Al_Furat.Server.Migrations
 
                     b.Property<int>("ReadTimeInMinutes")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -97,15 +84,11 @@ namespace Al_Furat.Server.Migrations
                     b.Property<int?>("GalleryImageId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("ParentId")
+                    b.Property<int?>("GalleryItemId")
                         .HasColumnType("integer");
 
                     b.Property<int?>("RowsCount")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Text")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -114,7 +97,7 @@ namespace Al_Furat.Server.Migrations
 
                     b.HasIndex("GalleryImageId");
 
-                    b.HasIndex("ParentId");
+                    b.HasIndex("GalleryItemId");
 
                     b.ToTable("GalleryItems");
                 });
@@ -187,57 +170,6 @@ namespace Al_Furat.Server.Migrations
                     b.ToTable("Images");
                 });
 
-            modelBuilder.Entity("Al_Furat.Server.Models.LocalizedContent", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Content")
-                        .HasMaxLength(10000)
-                        .HasColumnType("character varying(10000)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
-
-                    b.Property<string>("LanguageCode")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)");
-
-                    b.Property<string>("MetaDescription")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<string>("MetaKeywords")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<string>("MetaTitle")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("LanguageCode");
-
-                    b.ToTable("LocalizedContents");
-                });
-
             modelBuilder.Entity("Al_Furat.Server.Models.SocialLink", b =>
                 {
                     b.Property<int>("Id")
@@ -249,11 +181,7 @@ namespace Al_Furat.Server.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("IconClass")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<int>("PlateForm")
+                    b.Property<int>("Platform")
                         .HasColumnType("integer");
 
                     b.Property<int>("TeamMemberId")
@@ -282,20 +210,10 @@ namespace Al_Furat.Server.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Bio")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
@@ -305,10 +223,6 @@ namespace Al_Furat.Server.Migrations
 
                     b.Property<int?>("ProfileImageId")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Role")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -341,37 +255,12 @@ namespace Al_Furat.Server.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
-
-                    b.Property<string>("Dimensions")
+                    b.Property<TimeSpan?>("Duration")
                         .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Duration")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Location")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                        .HasColumnType("interval");
 
                     b.Property<int?>("MainImageId")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Materials")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<string>("Technique")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -380,69 +269,7 @@ namespace Al_Furat.Server.Migrations
 
                     b.HasIndex("MainImageId");
 
-                    b.HasIndex("Technique");
-
                     b.ToTable("WorkProjects");
-                });
-
-            modelBuilder.Entity("BlogPostLocalizedContent", b =>
-                {
-                    b.Property<int>("BlogPostId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("LocalizedContentsId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("BlogPostId", "LocalizedContentsId");
-
-                    b.HasIndex("LocalizedContentsId");
-
-                    b.ToTable("BlogPostLocalizedContents", (string)null);
-                });
-
-            modelBuilder.Entity("GalleryItemLocalizedContent", b =>
-                {
-                    b.Property<int>("GalleryItemId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("LocalizedContentsId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("GalleryItemId", "LocalizedContentsId");
-
-                    b.HasIndex("LocalizedContentsId");
-
-                    b.ToTable("GalleryItemLocalizedContents", (string)null);
-                });
-
-            modelBuilder.Entity("LocalizedContentTeamMember", b =>
-                {
-                    b.Property<int>("LocalizedContentsId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("TeamMemberId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("LocalizedContentsId", "TeamMemberId");
-
-                    b.HasIndex("TeamMemberId");
-
-                    b.ToTable("TeamMemberLocalizedContents", (string)null);
-                });
-
-            modelBuilder.Entity("LocalizedContentWorkProject", b =>
-                {
-                    b.Property<int>("LocalizedContentsId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("WorkProjectId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("LocalizedContentsId", "WorkProjectId");
-
-                    b.HasIndex("WorkProjectId");
-
-                    b.ToTable("WorkProjectLocalizedContents", (string)null);
                 });
 
             modelBuilder.Entity("Al_Furat.Server.Models.BlogPost", b =>
@@ -451,6 +278,49 @@ namespace Al_Furat.Server.Migrations
                         .WithMany()
                         .HasForeignKey("FeaturedImageId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.OwnsMany("Al_Furat.Server.Models.BlogPostTranslation", "BlogPostTranslations", b1 =>
+                        {
+                            b1.Property<int>("BlogPostId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<string>("Content")
+                                .HasMaxLength(10000)
+                                .HasColumnType("character varying(10000)");
+
+                            b1.Property<DateTime>("CreatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<string>("Excerpt")
+                                .HasMaxLength(500)
+                                .HasColumnType("character varying(500)");
+
+                            b1.Property<int>("LanguageCode")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Title")
+                                .IsRequired()
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<DateTime?>("UpdatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.HasKey("BlogPostId", "Id");
+
+                            b1.ToTable("BlogPostTranslation");
+
+                            b1.WithOwner()
+                                .HasForeignKey("BlogPostId");
+                        });
+
+                    b.Navigation("BlogPostTranslations");
 
                     b.Navigation("FeaturedImage");
                 });
@@ -462,13 +332,45 @@ namespace Al_Furat.Server.Migrations
                         .HasForeignKey("GalleryImageId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("Al_Furat.Server.Models.GalleryItem", "Parent")
+                    b.HasOne("Al_Furat.Server.Models.GalleryItem", null)
                         .WithMany("SubItems")
-                        .HasForeignKey("ParentId");
+                        .HasForeignKey("GalleryItemId");
+
+                    b.OwnsMany("Al_Furat.Server.Models.GalleryItemTranslation", "GalleryItemTranslations", b1 =>
+                        {
+                            b1.Property<int>("GalleryItemId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<DateTime>("CreatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<int>("LanguageCode")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Text")
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<DateTime?>("UpdatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.HasKey("GalleryItemId", "Id");
+
+                            b1.ToTable("GalleryItemTranslation");
+
+                            b1.WithOwner()
+                                .HasForeignKey("GalleryItemId");
+                        });
 
                     b.Navigation("GalleryImage");
 
-                    b.Navigation("Parent");
+                    b.Navigation("GalleryItemTranslations");
                 });
 
             modelBuilder.Entity("Al_Furat.Server.Models.Image", b =>
@@ -496,7 +398,50 @@ namespace Al_Furat.Server.Migrations
                         .HasForeignKey("ProfileImageId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.OwnsMany("Al_Furat.Server.Models.TeamMemberTranslation", "TeamMemberTranslations", b1 =>
+                        {
+                            b1.Property<int>("TeamMemberId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<string>("Bio")
+                                .HasMaxLength(1000)
+                                .HasColumnType("character varying(1000)");
+
+                            b1.Property<DateTime>("CreatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<int>("LanguageCode")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)");
+
+                            b1.Property<string>("Role")
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<DateTime?>("UpdatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.HasKey("TeamMemberId", "Id");
+
+                            b1.ToTable("TeamMemberTranslation");
+
+                            b1.WithOwner()
+                                .HasForeignKey("TeamMemberId");
+                        });
+
                     b.Navigation("ProfileImage");
+
+                    b.Navigation("TeamMemberTranslations");
                 });
 
             modelBuilder.Entity("Al_Furat.Server.Models.WorkProject", b =>
@@ -506,67 +451,84 @@ namespace Al_Furat.Server.Migrations
                         .HasForeignKey("MainImageId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.OwnsOne("Al_Furat.Server.Models.Dimension", "Dimensions", b1 =>
+                        {
+                            b1.Property<int>("WorkProjectId")
+                                .HasColumnType("integer");
+
+                            b1.Property<decimal>("X")
+                                .HasColumnType("numeric");
+
+                            b1.Property<decimal>("Y")
+                                .HasColumnType("numeric");
+
+                            b1.Property<decimal>("Z")
+                                .HasColumnType("numeric");
+
+                            b1.HasKey("WorkProjectId");
+
+                            b1.ToTable("WorkProjects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("WorkProjectId");
+                        });
+
+                    b.OwnsMany("Al_Furat.Server.Models.WorkProjectTranslation", "WorkProjectTranslations", b1 =>
+                        {
+                            b1.Property<int>("WorkProjectId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<DateTime>("CreatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<string>("Description")
+                                .HasMaxLength(2000)
+                                .HasColumnType("character varying(2000)");
+
+                            b1.Property<int>("LanguageCode")
+                                .HasColumnType("integer");
+
+                            b1.Property<string>("Location")
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<string>("Materials")
+                                .HasMaxLength(500)
+                                .HasColumnType("character varying(500)");
+
+                            b1.Property<string>("Technique")
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<string>("Title")
+                                .IsRequired()
+                                .HasMaxLength(200)
+                                .HasColumnType("character varying(200)");
+
+                            b1.Property<DateTime?>("UpdatedAt")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.HasKey("WorkProjectId", "Id");
+
+                            b1.HasIndex("Technique");
+
+                            b1.ToTable("WorkProjectTranslation");
+
+                            b1.WithOwner()
+                                .HasForeignKey("WorkProjectId");
+                        });
+
+                    b.Navigation("Dimensions");
+
                     b.Navigation("MainImage");
-                });
 
-            modelBuilder.Entity("BlogPostLocalizedContent", b =>
-                {
-                    b.HasOne("Al_Furat.Server.Models.BlogPost", null)
-                        .WithMany()
-                        .HasForeignKey("BlogPostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Al_Furat.Server.Models.LocalizedContent", null)
-                        .WithMany()
-                        .HasForeignKey("LocalizedContentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("GalleryItemLocalizedContent", b =>
-                {
-                    b.HasOne("Al_Furat.Server.Models.GalleryItem", null)
-                        .WithMany()
-                        .HasForeignKey("GalleryItemId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Al_Furat.Server.Models.LocalizedContent", null)
-                        .WithMany()
-                        .HasForeignKey("LocalizedContentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("LocalizedContentTeamMember", b =>
-                {
-                    b.HasOne("Al_Furat.Server.Models.LocalizedContent", null)
-                        .WithMany()
-                        .HasForeignKey("LocalizedContentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Al_Furat.Server.Models.TeamMember", null)
-                        .WithMany()
-                        .HasForeignKey("TeamMemberId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("LocalizedContentWorkProject", b =>
-                {
-                    b.HasOne("Al_Furat.Server.Models.LocalizedContent", null)
-                        .WithMany()
-                        .HasForeignKey("LocalizedContentsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Al_Furat.Server.Models.WorkProject", null)
-                        .WithMany()
-                        .HasForeignKey("WorkProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("WorkProjectTranslations");
                 });
 
             modelBuilder.Entity("Al_Furat.Server.Models.GalleryItem", b =>

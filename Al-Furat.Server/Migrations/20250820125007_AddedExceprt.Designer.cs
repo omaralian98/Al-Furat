@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Al_Furat.Server.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250818044716_initial")]
-    partial class initial
+    [Migration("20250820125007_AddedExceprt")]
+    partial class AddedExceprt
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -488,8 +488,12 @@ namespace Al_Furat.Server.Migrations
                                 .HasColumnType("timestamp with time zone");
 
                             b1.Property<string>("Description")
-                                .HasMaxLength(2000)
-                                .HasColumnType("character varying(2000)");
+                                .HasMaxLength(10000)
+                                .HasColumnType("character varying(10000)");
+
+                            b1.Property<string>("Excerpt")
+                                .HasMaxLength(500)
+                                .HasColumnType("character varying(500)");
 
                             b1.Property<int>("LanguageCode")
                                 .HasColumnType("integer");

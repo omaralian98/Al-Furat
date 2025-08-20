@@ -18,43 +18,50 @@ public static class DbInitializer
         string smirProfileImagePath = Path.Combine(dirctoryPath, "samir.jpg");
         await using FileStream smirStream = new(smirProfileImagePath, FileMode.Open, FileAccess.Read);
 
-        IFormFile smirProfileFormFile = new FormFile(smirStream, 0, smirStream.Length, null, Path.GetFileName(smirStream.Name))
-        {
-            Headers = new HeaderDictionary(),
-            ContentType = "image/jpeg"
-        };
+        IFormFile smirProfileFormFile =
+            new FormFile(smirStream, 0, smirStream.Length, null, Path.GetFileName(smirStream.Name))
+            {
+                Headers = new HeaderDictionary(),
+                ContentType = "image/jpeg"
+            };
 
         string saeedProfileImagePath = Path.Combine(dirctoryPath, "saeed.jpg");
         await using FileStream saeedStream = new(saeedProfileImagePath, FileMode.Open, FileAccess.Read);
 
-        IFormFile saeedProfileFormFile = new FormFile(saeedStream, 0, saeedStream.Length, null, Path.GetFileName(saeedStream.Name))
-        {
-            Headers = new HeaderDictionary(),
-            ContentType = "image/jpeg"
-        };
+        IFormFile saeedProfileFormFile =
+            new FormFile(saeedStream, 0, saeedStream.Length, null, Path.GetFileName(saeedStream.Name))
+            {
+                Headers = new HeaderDictionary(),
+                ContentType = "image/jpeg"
+            };
 
         string suleimanProfileImagePath = Path.Combine(dirctoryPath, "suleiman.jpg");
         await using FileStream suleimanStream = new(suleimanProfileImagePath, FileMode.Open, FileAccess.Read);
 
-        IFormFile suleimanProfileFormFile = new FormFile(suleimanStream, 0, suleimanStream.Length, null, Path.GetFileName(suleimanStream.Name))
-        {
-            Headers = new HeaderDictionary(),
-            ContentType = "image/jpeg"
-        };
+        IFormFile suleimanProfileFormFile =
+            new FormFile(suleimanStream, 0, suleimanStream.Length, null, Path.GetFileName(suleimanStream.Name))
+            {
+                Headers = new HeaderDictionary(),
+                ContentType = "image/jpeg"
+            };
 
         string salimProfileImagePath = Path.Combine(dirctoryPath, "salim.jpg");
         await using FileStream salimStream = new(salimProfileImagePath, FileMode.Open, FileAccess.Read);
 
-        IFormFile salimProfileFormFile = new FormFile(salimStream, 0, salimStream.Length, null, Path.GetFileName(salimStream.Name))
-        {
-            Headers = new HeaderDictionary(),
-            ContentType = "image/jpeg"
-        };
+        IFormFile salimProfileFormFile =
+            new FormFile(salimStream, 0, salimStream.Length, null, Path.GetFileName(salimStream.Name))
+            {
+                Headers = new HeaderDictionary(),
+                ContentType = "image/jpeg"
+            };
 
         var smirProfileImage = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(smirProfileFormFile));
-        var saeedProfileImage = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(saeedProfileFormFile));
-        var suleimanProfileImage = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(suleimanProfileFormFile));
-        var salimProfileImage = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(salimProfileFormFile));
+        var saeedProfileImage =
+            await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(saeedProfileFormFile));
+        var suleimanProfileImage =
+            await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(suleimanProfileFormFile));
+        var salimProfileImage =
+            await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(salimProfileFormFile));
 
         List<TeamMember> teamMembers =
         [
@@ -180,7 +187,7 @@ public static class DbInitializer
 
     public static async Task SeedGalleryItems(IServiceScope serviceScope)
     {
-        await using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var imageProvider = serviceScope.ServiceProvider.GetRequiredService<IImageService>();
         var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
@@ -204,63 +211,76 @@ public static class DbInitializer
         }
 
         List<GalleryItem> galleryItems =
-            [
-                new GalleryItem() {
-                    ColumnsCount = 3,
-                    RowsCount = 2,
-                    DisplayOrder = 4,
-                    GalleryImage = images[0]
-                },
-                new GalleryItem() {
-                    ColumnsCount = 3,
-                    DisplayOrder = 1,
-                    GalleryImage = images[2]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 2,
-                    GalleryImage = images[3]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 3,
-                    GalleryImage = images[4]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 5,
-                    GalleryImage = images[5]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 6,
-                    GalleryImage = images[6]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 7,
-                    GalleryImage = images[7]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 8,
-                    GalleryImage = images[8]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 9,
-                    GalleryImage = images[9]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 10,
-                    GalleryImage = images[10]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 11,
-                    GalleryImage = images[11]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 12,
-                    GalleryImage = images[12]
-                },
-                new GalleryItem() {
-                    DisplayOrder = 13,
-                    GalleryImage = images[13]
-                }
-            ];
+        [
+            new GalleryItem()
+            {
+                ColumnsCount = 3,
+                RowsCount = 2,
+                DisplayOrder = 4,
+                GalleryImage = images[0]
+            },
+            new GalleryItem()
+            {
+                ColumnsCount = 3,
+                DisplayOrder = 1,
+                GalleryImage = images[2]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 2,
+                GalleryImage = images[3]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 3,
+                GalleryImage = images[4]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 5,
+                GalleryImage = images[5]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 6,
+                GalleryImage = images[6]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 7,
+                GalleryImage = images[7]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 8,
+                GalleryImage = images[8]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 9,
+                GalleryImage = images[9]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 10,
+                GalleryImage = images[10]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 11,
+                GalleryImage = images[11]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 12,
+                GalleryImage = images[12]
+            },
+            new GalleryItem()
+            {
+                DisplayOrder = 13,
+                GalleryImage = images[13]
+            }
+        ];
         galleryItems[0].SubItems.Add(galleryItems[1]);
         galleryItems[0].SubItems.Add(galleryItems[2]);
         galleryItems[0].SubItems.Add(galleryItems[3]);
@@ -273,7 +293,7 @@ public static class DbInitializer
 
     public static async Task SeedWorkProjects(IServiceScope serviceScope)
     {
-        await using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var imageProvider = serviceScope.ServiceProvider.GetRequiredService<IImageService>();
         var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
@@ -296,168 +316,271 @@ public static class DbInitializer
             images.Add(image);
         }
 
-        /*
-
-     {
-       id: 2,
-       title: 'Luxury Hotel Reception Desk',
-       description: 'Stunning reception desk featuring intricate mother-of-pearl inlay work with traditional Syrian patterns.',
-       category: 'inlay',
-       technique: 'Mother-of-Pearl Inlay',
-       materials: 'Walnut Wood, Mother-of-Pearl, Silver Wire',
-       completionDate: new Date('2024-09-20'),
-       client: 'Four Seasons Hotel',
-       location: 'Beirut, Lebanon',
-       dimensions: '4m x 2m x 1.2m',
-       duration: '3 months',
-       isFeatured: true,
-       displayOrder: 2,
-       createdAt: new Date(),
-       updatedAt: new Date(),
-       isDeleted: false,
-       isActive: true,
-       galleryImages: [],
-       localizedContents: []
-     },
-     {
-       id: 4,
-       title: 'Mosque Mihrab Decoration',
-       description: 'Sacred geometric mosaic patterns for mosque mihrab, incorporating traditional Islamic calligraphy and star patterns.',
-       category: 'mosaic',
-       technique: 'Islamic Geometric Mosaic',
-       materials: 'Marble, Lapis Lazuli, Gold Leaf, Ceramic',
-       completionDate: new Date('2024-07-05'),
-       client: 'Al-Noor Mosque Foundation',
-       location: 'Amman, Jordan',
-       dimensions: '6m x 4m',
-       duration: '6 months',
-       isFeatured: true,
-       displayOrder: 4,
-       createdAt: new Date(),
-       updatedAt: new Date(),
-       isDeleted: false,
-       isActive: true,
-       galleryImages: [],
-       localizedContents: []
-     },
-   ];
-
-
-*/
-
         List<WorkProject> workProjects =
         [
             new WorkProject()
-    {
-        CompletionDate = DateTime.UtcNow.AddDays(-5),
-        Client = "Syrian Ministry of Culture",
-        Dimensions = new Dimension(15, 3, 0),
-        Duration = TimeSpan.FromDays(30 * 5),
-        MainImage = images[0],
-        GalleryImages = [images[0], images[1], images[2]],
-        WorkProjectTranslations =
-        [
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.En,
-                Title = "Damascus Palace Restoration",
-                Description = "Complete restoration of traditional mosaic work in a historic Damascus palace, featuring geometric patterns and calligraphy.",
-                Technique = "Traditional Damascus Mosaic",
-                Materials = "Marble, Mother-of-Pearl, Ebony Wood, Gold Leaf",
-                Location = "Damascus, Syria",
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-5),
+                Client = "Syrian Ministry of Culture",
+                Dimensions = new Dimension(15, 3, 0),
+                Duration = TimeSpan.FromDays(30 * 5),
+                MainImage = images[0],
+                GalleryImages = [images[0], images[1], images[2], images[3], images[4]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Damascus Palace Restoration",
+                        Excerpt = "Restoration of a historic Damascus palace mosaic with geometric patterns and calligraphy.",
+                        Description =
+                            "Complete restoration of traditional mosaic work in a historic Damascus palace. The project included documenting original patterns, sourcing period-appropriate materials, and in-situ conservation. Our team re-laid missing tesserae, stabilized weakened substrates, and re-gilded calligraphic inlays, ensuring historical accuracy and longevity.",
+                        Technique = "Traditional Damascus Mosaic",
+                        Materials = "Marble, Mother-of-Pearl, Ebony Wood, Gold Leaf",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "ترميم قصر دمشق",
+                        Excerpt = "ترميم فسيفساء قصر دمشقي تاريخي بأنماط هندسية وزخارف خطية.",
+                        Description =
+                            "ترميم كامل لأعمال الفسيفساء التقليدية في قصر دمشقي تاريخي. شمل المشروع توثيق الأنماط الأصلية، وتأمين مواد مطابقة للعصر، وأعمال ترميم موقعي. قمنا بإعادة تثبيت القطع المفقودة، وتقوية الطبقات الضعيفة، وإعادة تذهيب الزخارف الخطية مع الحفاظ على الدقة التاريخية والمتانة.",
+                        Technique = "فسيفساء دمشقية تقليدية",
+                        Materials = "رخام، صدف، خشب الأبنوس، أوراق ذهبية",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
             },
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.Ar,
-                Title = "ترميم قصر دمشق",
-                Description = "ترميم كامل لأعمال الفسيفساء التقليدية في قصر دمشقي تاريخي، مع أنماط هندسية وزخارف خطية.",
-                Technique = "فسيفساء دمشقية تقليدية",
-                Materials = "رخام، صدف، خشب الأبنوس، أوراق ذهبية",
-                Location = "دمشق، سوريا",
-            }
-        ]
-    },
-    new WorkProject()
-    {
-        CompletionDate = DateTime.UtcNow.AddDays(-2000),
-        Dimensions = new Dimension(25, 25, 0),
-        Duration = TimeSpan.FromDays(30 * 8),
-        MainImage = images[3],
-        GalleryImages = [images[3], images[4], images[5]],
-        WorkProjectTranslations =
-        [
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.En,
-                Title = "Cultural Center Wall Installation",
-                Description = "Large-scale mosaic wall installation depicting the history of Eastern craftsmanship through various periods.",
-                Technique = "Contemporary Mosaic Art",
-                Materials = "Various Stones, Glass, Metal Accents",
-                Location = "Damascus, Syria",
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-2000),
+                Client = "Damascus Cultural Center",
+                Dimensions = new Dimension(25, 25, 0),
+                Duration = TimeSpan.FromDays(30 * 8),
+                MainImage = images[3],
+                GalleryImages = [images[3], images[4], images[5], images[6], images[7]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Cultural Center Wall Installation",
+                        Excerpt = "Large mosaic wall narrating Eastern craftsmanship across eras.",
+                        Description =
+                            "Large-scale mosaic wall installation depicting the history of Eastern craftsmanship across various eras. We designed thematic panels, integrated mixed media accents, and executed on-site assembly with precise alignment across 25 meters. The composition balances narrative scenes with geometric fields for a unified visual journey.",
+                        Technique = "Contemporary Mosaic Art",
+                        Materials = "Various Stones, Glass, Metal Accents",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "تركيب جدار لمركز ثقافي",
+                        Excerpt = "جدارية فسيفساء كبيرة تروي مسيرة الحرف الشرقية عبر العصور.",
+                        Description = "تركيب فسيفساء جدارية كبيرة تصور تاريخ الحرفية الشرقية عبر عصور مختلفة. قمنا بتصميم لوحات موضوعية ودمج خامات متعددة وإجراء التركيب الموقعي مع محاذاة دقيقة على امتداد 25 متراً، بحيث يجمع العمل بين مشاهد سردية ومساحات هندسية بتناغم بصري واحد.",
+                        Technique = "فن الفسيفساء المعاصر",
+                        Materials = "أحجار متنوعة، زجاج، لمسات معدنية",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
             },
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.Ar,
-                Title = "تركيب جدار لمركز ثقافي",
-                Description = "تركيب فسيفساء جدارية كبيرة تصور تاريخ الحرفية الشرقية عبر عصور مختلفة.",
-                Technique = "فن الفسيفساء المعاصر",
-                Materials = "أحجار متنوعة، زجاج، لمسات معدنية",
-                Location = "دمشق، سوريا",
-            }
-        ]
-    },
-    new WorkProject()
-    {
-        CompletionDate = DateTime.UtcNow.AddDays(-56),
-        Client = "Business Executive",
-        Dimensions = new Dimension(2, 1, 0.8m),
-        Duration = TimeSpan.FromDays(30 * 2),
-        MainImage = images[6],
-        GalleryImages = [images[6], images[7], images[8]],
-        WorkProjectTranslations =
-        [
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.En,
-                Title = "Executive Office Desk",
-                Description = "Handcrafted executive desk with secret compartments and intricate mother-of-pearl geometric patterns.",
-                Technique = "Traditional Joinery & Inlay",
-                Materials = "Mahogany, Mother-of-Pearl, Brass Hardware",
-                Location = "Damascus, Syria",
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-56),
+                Client = "Business Executive",
+                Dimensions = new Dimension(2, 1, 0.8m),
+                Duration = TimeSpan.FromDays(30 * 2),
+                MainImage = images[6],
+                GalleryImages = [images[6], images[7], images[8], images[9]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Executive Office Desk",
+                        Excerpt = "Handcrafted executive desk with secret compartments and mother-of-pearl inlay.",
+                        Description =
+                            "Handcrafted executive desk featuring precision joinery, soft-close mechanisms, and concealed compartments. The surface showcases intricate mother-of-pearl tessellations framed with fine brass lines, finished with durable oils for daily use in a high-traffic office.",
+                        Technique = "Traditional Joinery & Inlay",
+                        Materials = "Mahogany, Mother-of-Pearl, Brass Hardware",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "مكتب تنفيذي",
+                        Excerpt = "مكتب يدوي الصنع مع أدراج سرية وتطعيم دقيق بالصدف.",
+                        Description = "مكتب يدوي الصنع يتميز بوصلات نجارة دقيقة وآليات إغلاق ناعمة وأدراج مخفية. يتضمن السطح زخارف فسيفسائية من الصدف بإطارات نحاسية رفيعة، مع تشطيب زيتي متين للاستخدام اليومي في بيئة مكتبية.",
+                        Technique = "نجارة تقليدية وتطعيم",
+                        Materials = "ماهوجني، صدف، إكسسوارات نحاسية",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
             },
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.Ar,
-                Title = "مكتب تنفيذي",
-                Description = "مكتب يدوي الصنع مع أدراج سرية وزخارف هندسية معقدة من الصدف.",
-                Technique = "نجارة تقليدية وتطعيم",
-                Materials = "ماهوجني، صدف، إكسسوارات نحاسية",
-                Location = "دمشق، سوريا",
-            }
-        ]
-    },
-    new WorkProject()
-    {
-        CompletionDate = DateTime.UtcNow.AddDays(-20),
-        Client = "Private Collector",
-        Dimensions = new Dimension(3, 1.5m, 8),
-        Duration = TimeSpan.FromDays(30 * 4),
-        MainImage = images[9],
-        GalleryImages = [images[9], images[10], images[11]],
-        WorkProjectTranslations =
-        [
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.En,
-                Title = "Private Villa Dining Set",
-                Description = "Complete dining room set with table and chairs featuring traditional Eastern woodwork and mother-of-pearl details.",
-                Technique = "Wood Carving & Inlay",
-                Materials = "Oak Wood, Mother-of-Pearl, Brass Accents",
-                Location = "Damascus, Syria",
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-20),
+                Client = "Private Collector",
+                Dimensions = new Dimension(3, 1.5m, 8),
+                Duration = TimeSpan.FromDays(30 * 4),
+                MainImage = images[9],
+                GalleryImages = [images[9], images[10], images[11], images[12], images[13]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Private Villa Dining Set",
+                        Excerpt = "Bespoke dining set with Eastern woodwork and mother-of-pearl detailing.",
+                        Description =
+                            "Complete dining room set comprising a large table and eight chairs, hand-carved with arabesque motifs and refined inlay borders. Designed for heirloom longevity, the set integrates ergonomic considerations with museum-grade finishes.",
+                        Technique = "Wood Carving & Inlay",
+                        Materials = "Oak Wood, Mother-of-Pearl, Brass Accents",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "طقم طعام لفيلا خاصة",
+                        Excerpt = "طقم طعام فاخر بزخارف خشبية شرقية وتفاصيل تطعيم بالصدف.",
+                        Description =
+                            "طقم كامل لغرفة الطعام يتضمن طاولة كبيرة وثماني كراسٍ بنقوش عربية دقيقة وحدود تطعيم راقية. صُمم للدوام عبر الأجيال مع تشطيبات عالية الجودة واعتبارات مريحة.",
+                        Technique = "نحت الخشب والتطعيم",
+                        Materials = "خشب بلوط، صدف، لمسات نحاسية",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
             },
-            new WorkProjectTranslation() {
-                LanguageCode = LanguageCode.Ar,
-                Title = "طقم طعام لفيلا خاصة",
-                Description = "طقم كامل لغرفة الطعام مع طاولة وكراسي تتميز بأعمال خشبية شرقية تقليدية وتفاصيل من الصدف.",
-                Technique = "نحت الخشب والتطعيم",
-                Materials = "خشب بلوط، صدف، لمسات نحاسية",
-                Location = "دمشق، سوريا",
+            // New seeded projects
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-365),
+                Client = "Al-Omari Mosque",
+                Dimensions = new Dimension(4.5m, 2.2m, 0.3m),
+                Duration = TimeSpan.FromDays(30 * 6),
+                MainImage = images[12],
+                GalleryImages = [images[12], images[13], images[0], images[1]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Mihrab Inlay Restoration",
+                        Excerpt = "Restoration of a historic mihrab with stone mosaic and inlaid mother-of-pearl.",
+                        Description = "Structural stabilization and re-inlaying of mihrab surfaces with marble tesserae and mother-of-pearl stars. Conservation-grade adhesives and reversible methods used per ICOM standards.",
+                        Technique = "Stone Mosaic & Inlay",
+                        Materials = "Marble, Mother-of-Pearl, Lime Mortar",
+                        Location = "Homs, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "ترميم محراب مزخرف",
+                        Excerpt = "ترميم محراب تاريخي بفسيفساء حجرية وتطعيم بالصدف.",
+                        Description = "تدعيم بنيوي وإعادة تطعيم أسطح المحراب بقطع رخامية ونجوم من الصدف. استخدمت مواد لاصقة ذات جودة حفظية وطرق قابلة للعكس وفق معايير ICOM.",
+                        Technique = "فسيفساء حجرية وتطعيم",
+                        Materials = "رخام، صدف، ملاط كلسي",
+                        Location = "حمص، سوريا",
+                    }
+                ]
+            },
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-780),
+                Client = "Boutique Hotel",
+                Dimensions = new Dimension(10, 3, 0.2m),
+                Duration = TimeSpan.FromDays(30 * 7),
+                MainImage = images[11],
+                GalleryImages = [images[11], images[10], images[9], images[8]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Lobby Marquetry Panels",
+                        Excerpt = "Custom marquetry panels with geometric tessellations for hotel lobby.",
+                        Description = "A series of veneered panels combining walnut, maple, and ebony veneers cut with precision jigs. Installed with concealed mounts to create a floating-wall effect.",
+                        Technique = "Marquetry & Veneering",
+                        Materials = "Walnut, Maple, Ebony, Adhesives",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "ألواح تطعيم لردهة فندق",
+                        Excerpt = "ألواح تطعيم مخصصة بأنساق هندسية لردهة فندق.",
+                        Description = "مجموعة من الألواح المغشاة تجمع بين قشور الجوز والقيقب والأبنوس بقطع دقيقة. تم التركيب بمثبتات مخفية لإظهار تأثير الجدار العائم.",
+                        Technique = "تطعيم وقشرة خشبية",
+                        Materials = "جوز، قيقب، أبنوس، لواصق",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
+            },
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-120),
+                Client = "National Heritage Museum",
+                Dimensions = new Dimension(6, 2.4m, 0.6m),
+                Duration = TimeSpan.FromDays(30 * 3),
+                MainImage = images[5],
+                GalleryImages = [images[5], images[4], images[3]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Museum Display Cases",
+                        Excerpt = "Handcrafted display cases with UV-protective glazing and inlay borders.",
+                        Description = "Museum-grade cases built with controlled ventilation, microclimate seals, and inlaid borders to echo exhibit themes. Includes discrete LED lighting and anti-reflective glass.",
+                        Technique = "Cabinetry & Inlay",
+                        Materials = "Oak, Brass, AR Glass, LEDs",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "خزائن عرض متحفية",
+                        Excerpt = "خزائن عرض يدوية بزجاج مقاوم للأشعة وتطعيم محيط.",
+                        Description = "خزائن عالية المواصفات بتهوية مضبوطة وأختام مناخية دقيقة وحدود تطعيم تعكس موضوع المعروضات. تتضمن إضاءة LED خفية وزجاجاً مضاداً للانعكاس.",
+                        Technique = "خزائن خشبية وتطعيم",
+                        Materials = "بلوط، نحاس، زجاج مضاد للانعكاس، LED",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
+            },
+            new WorkProject()
+            {
+                CompletionDate = DateTime.UtcNow.AddDays(-15),
+                Client = "Private Commission",
+                Dimensions = new Dimension(0.6m, 0.6m, 0.1m),
+                Duration = TimeSpan.FromDays(30 * 1),
+                MainImage = images[2],
+                GalleryImages = [images[2], images[1], images[0]],
+                WorkProjectTranslations =
+                [
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.En,
+                        Title = "Inlaid Chess Set",
+                        Excerpt = "Hand-inlaid chessboard and pieces with pearl and hardwoods.",
+                        Description = "A boutique chess set: inlaid board with alternating pearl and hardwood squares, and hand-turned pieces with inlay caps. Supplied in a fitted presentation box.",
+                        Technique = "Turning & Inlay",
+                        Materials = "Mother-of-Pearl, Walnut, Maple",
+                        Location = "Damascus, Syria",
+                    },
+                    new WorkProjectTranslation()
+                    {
+                        LanguageCode = LanguageCode.Ar,
+                        Title = "طقم شطرنج مطعّم",
+                        Excerpt = "رقعة شطرنج وقطع مطعّمة بالصدف والأخشاب الصلبة.",
+                        Description = "طقم شطرنج فاخر: رقعة مطعّمة بمربعات من الصدف والأخشاب الصلبة، وقطع خشبية مُشكّلة يدوياً مع تيجان مطعّمة. يُقدّم ضمن صندوق عرض مبطن.",
+                        Technique = "خراطة وتطعيم",
+                        Materials = "صدف، جوز، قيقب",
+                        Location = "دمشق، سوريا",
+                    }
+                ]
             }
-        ]
-    }
         ];
 
         await context.WorkProjects.AddRangeAsync(workProjects);
@@ -485,11 +608,12 @@ public static class DbInitializer
         {
             await SeedWorkProjects(serviceScope);
         }
+
         return;
     }
 }
 
-/* 
+/*
 
    this.blogPosts = [
    {

@@ -21,6 +21,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { TeamComponent } from './pages/team/team.component';
 import { GalleryComponent } from './pages/gallery/gallery.component';
 import { WorkComponent } from './pages/work/work.component';
+import { WorkViewComponent } from './pages/work-view/work-view.component';
 import { BlogComponent } from './pages/blog/blog.component';
 import { NotfoundComponent } from './pages/notfound/notfound.component';
 import { BannerComponent } from './components/banner/banner.component';
@@ -58,6 +59,7 @@ import { GalleryService } from './services/gallery.service';
     TeamComponent,
     GalleryComponent,
     WorkComponent,
+    WorkViewComponent,
     BlogComponent,
     NotfoundComponent,
     BannerComponent,

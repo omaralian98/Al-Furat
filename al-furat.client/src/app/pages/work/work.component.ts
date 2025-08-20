@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { WorkProject } from '../../models/WorkProject';
 import { WorkProjectService } from '../../services/work-project.service';
+import {TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-work',
@@ -11,7 +12,7 @@ import { WorkProjectService } from '../../services/work-project.service';
 export class WorkComponent implements OnInit {
   projects: WorkProject[] = [];
 
-  constructor(private workProjectService: WorkProjectService) {
+  constructor(private workProjectService: WorkProjectService, private translate: TranslateService) {
   }
 
   ngOnInit(): void {
@@ -32,7 +33,6 @@ export class WorkComponent implements OnInit {
     });
   }
 
-  //TODO Add Localization
   formatTime(durationInDays: number | undefined): string {
     if (!durationInDays) {
       return '0';
@@ -43,9 +43,9 @@ export class WorkComponent implements OnInit {
     const days = Math.floor(remainingDaysAfterYears % 30);
 
     const parts = [];
-    if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
-    if (months > 0) parts.push(`${months} ${months === 1 ? 'month' : 'months'}`);
-    if (days > 0 || parts.length === 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
+    if (years > 0) parts.push(`${years} ${this.translate.instant(years === 1 ? 'COMMON.TIME.YEAR' : 'COMMON.TIME.YEARS')}`);
+    if (months > 0) parts.push(`${months} ${this.translate.instant(months === 1 ? 'COMMON.TIME.MONTH' : 'COMMON.TIME.MONTHS')}`);
+    if (days > 0 || parts.length === 0) parts.push(`${days} ${this.translate.instant(days === 1 ? 'COMMON.TIME.DAY' : 'COMMON.TIME.DAYS')}`);
 
     return parts.join(' ');
   }

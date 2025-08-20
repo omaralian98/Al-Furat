@@ -17,7 +17,7 @@ export class WorkProjectService extends ApiService {
   }
 
   getById(id: number): Observable<WorkProject> {
-    return this.get<WorkProject>(`${this.BaseUrl}${id}`);
+    return this.get<WorkProject>(`${this.BaseUrl}/${id}`);
   }
 
   create(workProject: Partial<WorkProject>): Observable<WorkProject> {
@@ -25,10 +25,10 @@ export class WorkProjectService extends ApiService {
   }
 
   update(id: number, workProject: Partial<WorkProject>): Observable<WorkProject> {
-    return this.put<WorkProject>(`${this.BaseUrl}${id}`, workProject);
+    return this.put<WorkProject>(`${this.BaseUrl}/${id}`, workProject);
   }
 
   deleteWorkProject(id: number): Observable<void> {
-    return this.delete<void>(`${this.BaseUrl}${id}`);
+    return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
 } 

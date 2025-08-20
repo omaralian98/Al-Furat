@@ -65,4 +65,39 @@
     <None Include="wwwroot\images\gallery\9.jpg" />
   </ItemGroup>
 
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\10_20250818_124907_39979d05.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\10_20250818_151319_1e19ad82.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\11_20250818_124907_26e318e3.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\11_20250818_151320_33918cce.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\12_20250818_124907_30e12eaa.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\12_20250818_151320_8b28ead7.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\13_20250818_124907_c58af9be.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\13_20250818_151320_5dae17c8.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\14_20250818_124907_686da82e.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\14_20250818_151320_7e4268d5.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\15_20250818_124907_f4ea07a8.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\15_20250818_151320_68cf3485.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\2_20250818_124907_bf871bdc.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\2_20250818_151319_ce2415d2.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\3_20250818_124907_26dbf3f1.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\3_20250818_151319_09613b24.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\4_20250818_124907_0091eddd.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\4_20250818_151319_578b5c7c.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\5_20250818_124907_fa1e56ac.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\5_20250818_151319_fcf01958.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\6_20250818_124907_6a6b0e9c.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\6_20250818_151319_13978f1a.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\7_20250818_124907_f730e154.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\7_20250818_151319_07c7f0c1.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\8_20250818_124907_66a62f2f.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\8_20250818_151319_5167b993.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\9_20250818_124907_3634389d.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\9_20250818_151319_11b64fca.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\saeed_20250818_124907_65bcaaf5.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\salim_20250818_124907_7d827a42.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\samir_20250818_124907_9a303a18.jpg" />
+    <_ContentIncludedByDefault Remove="wwwroot\images\uploads\suleiman_20250818_124907_e520fcd0.jpg" />
+  </ItemGroup>
+
 </Project>

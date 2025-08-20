@@ -21,24 +21,26 @@
     <div class="container">
         <div class="projects-section">
             <div class="projects-grid">
-                <article *ngFor="let project of projects" class="work-project">
+                <article *ngFor="let project of projects" class="work-project" [routerLink]="'/work/' + project.id">
                     <div class="project-image">
                         <img [src]="getMainImageUrl(project)" [alt]="getMainImageAlt(project)">
-                        <div class="project-overlay">
-                            <app-button class="view-project-btn" text="{{'WORK.VIEW_DETAILS' | translate}}"></app-button>
-                        </div>
+                        <div class="project-overlay"></div>
                     </div>
                     <div class="project-content">
                         <div class="project-meta">
                             <span class="project-technique">{{project.technique}}</span>
                             <span class="project-date">{{formatDate(project.completionDate)}}</span>
-                            <span class="project-duration" *ngIf="project.durationInDays">{{formatTime(project.durationInDays)}}</span>
                         </div>
                         <h3 class="project-title">{{project.title}}</h3>
-                        <p class="project-description">{{project.description}}</p>
+                        <p class="project-description">{{project.excerpt}}</p>
+                        <p class="project-break-line"></p>
                         <div class="project-materials">
                             <strong>{{'WORK.MATERIALS' | translate}}:</strong>
                             <span> {{project.materials}}</span>
+                        </div>
+                        <div class="project-materials" *ngIf="project.durationInDays">
+                          <strong>{{'WORK.DURATION' | translate}}: </strong>
+                          <span>{{formatTime(project.durationInDays) | translate}}</span>
                         </div>
                     </div>
                 </article>

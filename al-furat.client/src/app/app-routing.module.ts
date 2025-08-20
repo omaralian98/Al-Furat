@@ -7,6 +7,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { WorkComponent } from './pages/work/work.component';
 import { BlogComponent } from './pages/blog/blog.component';
 import { NotfoundComponent } from './pages/notfound/notfound.component';
+import { WorkViewComponent } from './pages/work-view/work-view.component';
 import { TeamComponent } from './pages/team/team.component';
 import { DefaultLayoutComponent } from './layouts/default-layout/default-layout.component';
 import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
@@ -21,6 +22,7 @@ const routes: Routes =
         { path: 'contact', component: ContactComponent },
         { path: 'gallery', component: GalleryComponent },
         { path: 'work', component: WorkComponent },
+        { path: 'work/:id', component: WorkViewComponent },
         { path: 'blog', component: BlogComponent }
       ],
       component: DefaultLayoutComponent

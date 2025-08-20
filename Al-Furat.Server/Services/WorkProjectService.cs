@@ -122,6 +122,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
             workProject.GalleryImages.Select(ImageDto.Convert).ToList() ?? [],
             requestedCultureCode.ToString(),
             translation?.Title ?? "",
+            translation?.Excerpt ?? "",
             translation?.Description,
             translation?.Technique,
             translation?.Materials,

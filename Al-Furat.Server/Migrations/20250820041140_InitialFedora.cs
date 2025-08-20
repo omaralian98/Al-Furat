@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Al_Furat.Server.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class InitialFedora : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

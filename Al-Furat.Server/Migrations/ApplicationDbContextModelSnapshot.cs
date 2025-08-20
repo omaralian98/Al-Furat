@@ -485,8 +485,12 @@ namespace Al_Furat.Server.Migrations
                                 .HasColumnType("timestamp with time zone");
 
                             b1.Property<string>("Description")
-                                .HasMaxLength(2000)
-                                .HasColumnType("character varying(2000)");
+                                .HasMaxLength(10000)
+                                .HasColumnType("character varying(10000)");
+
+                            b1.Property<string>("Excerpt")
+                                .HasMaxLength(500)
+                                .HasColumnType("character varying(500)");
 
                             b1.Property<int>("LanguageCode")
                                 .HasColumnType("integer");

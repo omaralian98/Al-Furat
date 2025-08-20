@@ -17,7 +17,16 @@
     "PREVIOUS": "Previous",
     "LOADING": "Loading...",
     "ERROR": "Error",
-    "SUCCESS": "Success"
+    "SUCCESS": "Success",
+    "NOT_SET": "Not set",
+    "TIME": {
+      "YEAR": "Year",
+      "YEARS": "Years",
+      "MONTH": "Month",
+      "MONTHS": "Months",
+      "DAY": "Day",
+      "DAYS": "Days"
+    }
   },
   "NAVIGATION": {
     "HOME": "Home",

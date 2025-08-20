@@ -14,7 +14,10 @@ public class WorkProjectTranslation : Entity
     [StringLength(200)]
     public string Title { get; set; } = string.Empty;
     
-    [StringLength(2000)]
+    [StringLength(500)]
+    public string? Excerpt { get; set; }
+    
+    [StringLength(10000)]
     public string? Description { get; set; }
     
     [StringLength(200)]

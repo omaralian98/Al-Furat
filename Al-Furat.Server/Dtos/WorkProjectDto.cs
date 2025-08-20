@@ -12,6 +12,7 @@ public record WorkProjectDto(
     List<ImageDto?> GalleryImages,
     string LanguageCode,
     string Title,
+    string? Excerpt,
     string? Description,
     string? Technique,
     string? Materials,

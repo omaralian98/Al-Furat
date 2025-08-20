@@ -17,7 +17,16 @@
     "PREVIOUS": "السابق",
     "LOADING": "جاري التحميل...",
     "ERROR": "خطأ",
-    "SUCCESS": "نجح"
+    "SUCCESS": "نجح",
+    "NOT_SET": "غير محدد",
+    "TIME": {
+      "YEAR": "سنة",
+      "YEARS": "سنين",
+      "MONTH": "شهر",
+      "MONTHS": "شهور",
+      "DAY": "يوم",
+      "DAYS": "ايام"
+    }
   },
   "NAVIGATION": {
     "HOME": "الرئيسية",
