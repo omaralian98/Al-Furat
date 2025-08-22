@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Models;
 
-[Owned]
 [Index(nameof(Technique))]
 public class WorkProjectTranslation : Entity
 {
@@ -28,4 +27,7 @@ public class WorkProjectTranslation : Entity
     
     [StringLength(200)]
     public string? Location { get; set; }
+    
+    public int? WorkProjectContentId { get; set; }
+    public virtual WorkProjectContent? WorkProjectContent { get; set; }
 }

@@ -17,9 +17,14 @@
         <div class="image-viewer">
           <img class="hero-image" [src]="getMainImageUrl()" [alt]="project.title" />
         </div>
-        <div class="thumbs" *ngIf="project.galleryImages?.length">
-          <img class="thumb" [class.selected]="selectedIndex === 0" [src]="project.mainImage?.url || getMainImageUrl()" (click)="selectImage(0)" [alt]="project.title" />
-          <img class="thumb" *ngFor="let img of project.galleryImages; index as i" [class.selected]="selectedIndex === i + 1" [src]="img.url" (click)="selectImage(i + 1)" [alt]="img.altText || project.title" />
+        <div class="thumbs" *ngIf="imageList.length > 0">
+          <figure class="thumb" *ngFor="let img of imageList; index as i" [class.selected]="selectedIndex === i" (click)="selectImage(i)">
+            <img loading="lazy" class="main-image cover-effect" [src]="img.url"
+                 [alt]="img.altText || project.title"/>
+            <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="img.url"
+                 [alt]="img.altText || project.title"/>
+          </figure>
+<!--          <img class="thumb" *ngFor="let img of imageList; index as i" [class.selected]="selectedIndex === i" [src]="img.url" (click)="selectImage(i)" [alt]="img.altText || project.title" />-->
         </div>
         <div class="meta-grid">
           <div class="meta-item" *ngIf="project.technique">
@@ -53,11 +58,24 @@
         </div>
       </div>
 
-      <div class="gallery" *ngIf="project.galleryImages?.length">
-        <app-gallery-item *ngFor="let img of project.galleryImages"
-                          [item]="{ id: img.id, createdAt: project.createdAt, updatedAt: project.updatedAt, displayOrder: 0, galleryImage: img }">
-        </app-gallery-item>
+      <div class="content-blocks" *ngIf="project.contentBlocks?.length">
+        <ng-container *ngFor="let block of project.contentBlocks">
+          <div *ngIf="block.blockType === 'Text'" class="block-text">
+            <p class="paragraph" [innerHTML]="block.content"></p>
+          </div>
+          <div *ngIf="block.blockType === 'Link'" class="block-link">
+            <a class="link" [href]="block.content" target="_blank" rel="noopener noreferrer">{{ block.content }}</a>
+          </div>
+          <div *ngIf="block.blockType === 'VideoLink'" class="block-video">
+            <iframe *ngIf="block.content" class="video" [src]="block.content | safeUrl" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div *ngIf="block.blockType === 'Image'" class="block-image">
+            <img [src]="block.image?.url" [alt]="block.image?.altText || project.title"/>
+          </div>
+        </ng-container>
       </div>
+
+
     </div>
   </div>
 </section>

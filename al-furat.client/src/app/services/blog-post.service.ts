@@ -10,24 +10,24 @@ export class BlogPostService extends ApiService {
 
   private BaseUrl: string = "/BlogPosts";
 
-  getAll(pagination?: PaginationParams): Observable<BlogPost[]> {
+  getBlogPosts(pagination?: PaginationParams): Observable<BlogPost[]> {
     let params = this.createHttpParams({...pagination });
     return this.get<BlogPost[]>(this.BaseUrl, params);
   }
 
-  getById(id: number): Observable<BlogPost> {
-    return this.get<BlogPost>(`${this.BaseUrl}${id}`);
+  getBlogPostById(id: number): Observable<BlogPost> {
+    return this.get<BlogPost>(`${this.BaseUrl}/${id}`);
   }
 
-  create(blogPost: Partial<BlogPost>): Observable<BlogPost> {
+  createBlogPost(blogPost: Partial<BlogPost>): Observable<BlogPost> {
     return this.post<BlogPost>(this.BaseUrl, blogPost);
   }
 
-  update(id: number, blogPost: Partial<BlogPost>): Observable<BlogPost> {
-    return this.put<BlogPost>(`${this.BaseUrl}${id}`, blogPost);
+  updateBlogPost(blogPost: Partial<BlogPost>): Observable<BlogPost> {
+    return this.put<BlogPost>(`${this.BaseUrl}/${blogPost.id}`, blogPost);
   }
 
   deleteBlogPost(id: number): Observable<void> {
-    return this.delete<void>(`${this.BaseUrl}${id}`);
+    return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
 } 

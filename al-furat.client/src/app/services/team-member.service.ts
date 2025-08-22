@@ -11,20 +11,20 @@ export class TeamMemberService extends ApiService {
 
   private BaseUrl: string = "/TeamMembers"
 
-  getAll(): Observable<TeamMember[]> {
+  getTeamMembers(): Observable<TeamMember[]> {
     return this.get<TeamMember[]>(this.BaseUrl);
   }
 
-  getById(id: number): Observable<TeamMember> {
+  getTeamMemberById(id: number): Observable<TeamMember> {
     return this.get<TeamMember>(`${this.BaseUrl}/${id}`);
   }
 
-  create(teamMember: Partial<TeamMember>): Observable<TeamMember> {
+  createTeamMember(teamMember: Partial<TeamMember>): Observable<TeamMember> {
     return this.post<TeamMember>(this.BaseUrl, teamMember);
   }
 
-  update(id: number, teamMember: Partial<TeamMember>): Observable<TeamMember> {
-    return this.put<TeamMember>(`${this.BaseUrl}/${id}`, teamMember);
+  updateTeamMember(teamMember: Partial<TeamMember>): Observable<TeamMember> {
+    return this.put<TeamMember>(`${this.BaseUrl}/${teamMember.id}`, teamMember);
   }
 
   deleteTeamMember(id: number): Observable<void> {

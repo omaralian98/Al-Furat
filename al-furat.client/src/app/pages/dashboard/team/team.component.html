@@ -1,0 +1,139 @@
+<div class="team-container">
+  <div class="page-header">
+    <h1>Team Members Management</h1>
+    <button class="add-button" (click)="showAddMemberForm()">
+      <i class="fas fa-plus"></i>
+      Add New Member
+    </button>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-overlay" *ngIf="showAddForm">
+    <div class="form-modal">
+      <div class="form-header">
+        <h2>{{ editingMember ? 'Edit Team Member' : 'Add New Team Member' }}</h2>
+        <button class="close-button" (click)="cancelForm()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form class="team-form" (ngSubmit)="saveMember()">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="newMember.name"
+            name="name"
+            required
+            placeholder="Enter member name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role *</label>
+          <input
+            type="text"
+            id="role"
+            [(ngModel)]="newMember.role"
+            name="role"
+            required
+            placeholder="Enter member role"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea
+            id="bio"
+            [(ngModel)]="newMember.bio"
+            name="bio"
+            rows="4"
+            placeholder="Enter member bio"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="newMember.email"
+            name="email"
+            required
+            placeholder="Enter member email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            [(ngModel)]="newMember.phone"
+            name="phone"
+            placeholder="Enter member phone"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="cancelForm()">
+            Cancel
+          </button>
+          <button type="submit" class="save-button">
+            {{ editingMember ? 'Update' : 'Create' }} Member
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Team Members List -->
+  <div class="team-content" *ngIf="!isLoading">
+    <div class="team-grid" *ngIf="teamMembers.length > 0">
+      <div class="team-card" *ngFor="let member of teamMembers">
+        <div class="team-image">
+          <img [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'" [alt]="member.name" />
+
+        </div>
+        
+        <div class="team-content">
+          <h3 class="team-name">{{ member.name }}</h3>
+          <p class="team-role">{{ member.role }}</p>
+          <p class="team-bio">{{ member.bio }}</p>
+          <div class="team-contact">
+            <span class="contact-info">{{ member.email }}</span>
+            <span class="contact-info" *ngIf="member.phone">{{ member.phone }}</span>
+          </div>
+          
+          <div class="team-actions">
+            <button class="edit-button" (click)="showEditMemberForm(member)">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="delete-button" (click)="deleteMember(member.id!)">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="teamMembers.length === 0">
+      <i class="fas fa-users"></i>
+      <h3>No Team Members Found</h3>
+      <p>Get started by adding your first team member.</p>
+      <button class="add-button" (click)="showAddMemberForm()">
+        <i class="fas fa-plus"></i>
+        Add Your First Member
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading team members...</p>
+  </div>
+</div>

@@ -14,6 +14,7 @@ import { Subscription } from 'rxjs';
 export class WorkViewComponent implements OnInit, OnDestroy {
   project?: WorkProject;
   selectedIndex: number = 0;
+  imageList: { url: string; altText?: string }[] = [];
   private sub?: Subscription;
 
   constructor(
@@ -31,10 +32,11 @@ export class WorkViewComponent implements OnInit, OnDestroy {
         this.router.navigate(['/work']);
         return;
       }
-      this.workProjectService.getById(id).subscribe({
+      this.workProjectService.getWorkProjectById(id).subscribe({
         next: (proj) => {
           this.project = proj;
           this.selectedIndex = 0;
+          this.imageList = this.buildImageList();
         },
         error: () => this.router.navigate(['/work'])
       });
@@ -59,10 +61,11 @@ export class WorkViewComponent implements OnInit, OnDestroy {
 
   getCurrentImage(): { url: string; altText?: string } | undefined {
     if (!this.project) return undefined;
-    if (this.selectedIndex === 0) return this.project.mainImage || undefined;
-    const index = this.selectedIndex - 1;
-    if (!this.project.galleryImages || index < 0 || index >= this.project.galleryImages.length) return this.project.mainImage || undefined;
-    return this.project.galleryImages[index] || this.project.mainImage || undefined;
+    if (this.imageList.length === 0) {
+      return this.project.mainImage || undefined;
+    }
+    const index = Math.max(0, Math.min(this.selectedIndex, this.imageList.length - 1));
+    return this.imageList[index];
   }
 
   selectImage(i: number): void {
@@ -70,14 +73,22 @@ export class WorkViewComponent implements OnInit, OnDestroy {
   }
 
   formatDimensions(): string {
-    const d = this.project?.dimensions as any;
-    if (!d) return this.translate.instant('WORK.DIMENSIONS') + ': ' + this.translate.instant('COMMON.NOT_SET');
-    const x = Number(d.x || 0);
-    const y = Number(d.y || 0);
-    const z = Number(d.z || 0);
-    if (x === 0 && y === 0 && z === 0) return this.translate.instant('WORK.DIMENSIONS') + ': ' + this.translate.instant('COMMON.NOT_SET');
-    if (z === 0) return `${x} × ${y}`;
-    return `${x} × ${y} × ${z}`;
+    const dimensions = this.project?.dimensions;
+    if (!dimensions) return this.translate.instant('WORK.DIMENSIONS') + ': ' + this.translate.instant('COMMON.NOT_SET');
+    return dimensions;
+  }
+
+  private buildImageList(): { url: string; altText?: string }[] {
+    if (!this.project) return [];
+    const list: { url: string; altText?: string }[] = [];
+    if (this.project.mainImage?.url) {
+      list.push({ url: this.project.mainImage.url, altText: this.project.title });
+    }
+    const blocks = (this.project.contentBlocks || []).filter(b => b.blockType === 'Image' && b.image?.url);
+    for (const b of blocks) {
+      if (b.image?.url) list.push({ url: b.image.url, altText: b.image.altText });
+    }
+    return list;
   }
 
   formatTime(durationInDays?: number): string {

@@ -15,7 +15,7 @@ export class OurTeamComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.teamMemberService.getAll()
+    this.teamMemberService.getTeamMembers()
       .subscribe(
         teamMembers => {
           this.members.set(teamMembers);

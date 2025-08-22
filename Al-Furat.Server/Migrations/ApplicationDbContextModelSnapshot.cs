@@ -151,9 +151,6 @@ namespace Al_Furat.Server.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int?>("WorkProjectId")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("Category");
@@ -161,8 +158,6 @@ namespace Al_Furat.Server.Migrations
                     b.HasIndex("EntityId");
 
                     b.HasIndex("EntityType");
-
-                    b.HasIndex("WorkProjectId");
 
                     b.ToTable("Images");
                 });
@@ -269,6 +264,128 @@ namespace Al_Furat.Server.Migrations
                     b.ToTable("WorkProjects");
                 });
 
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectContent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("WorkProjectTranslationId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkProjectTranslationId")
+                        .IsUnique();
+
+                    b.ToTable("WorkProjectContent");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectContentBlock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(5000)
+                        .HasColumnType("character varying(5000)");
+
+                    b.Property<int>("ContentBlockType")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ImageId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("WorkProjectContentId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ImageId");
+
+                    b.HasIndex("WorkProjectContentId");
+
+                    b.ToTable("WorkProjectContentBlocks");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectTranslation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(10000)
+                        .HasColumnType("character varying(10000)");
+
+                    b.Property<string>("Excerpt")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("LanguageCode")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Materials")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Technique")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("WorkProjectContentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("WorkProjectId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Technique");
+
+                    b.HasIndex("WorkProjectId");
+
+                    b.ToTable("WorkProjectTranslation");
+                });
+
             modelBuilder.Entity("Al_Furat.Server.Models.BlogPost", b =>
                 {
                     b.HasOne("Al_Furat.Server.Models.Image", "FeaturedImage")
@@ -370,13 +487,6 @@ namespace Al_Furat.Server.Migrations
                     b.Navigation("GalleryItemTranslations");
                 });
 
-            modelBuilder.Entity("Al_Furat.Server.Models.Image", b =>
-                {
-                    b.HasOne("Al_Furat.Server.Models.WorkProject", null)
-                        .WithMany("GalleryImages")
-                        .HasForeignKey("WorkProjectId");
-                });
-
             modelBuilder.Entity("Al_Furat.Server.Models.SocialLink", b =>
                 {
                     b.HasOne("Al_Furat.Server.Models.TeamMember", "TeamMember")
@@ -453,14 +563,9 @@ namespace Al_Furat.Server.Migrations
                             b1.Property<int>("WorkProjectId")
                                 .HasColumnType("integer");
 
-                            b1.Property<decimal>("X")
-                                .HasColumnType("numeric");
-
-                            b1.Property<decimal>("Y")
-                                .HasColumnType("numeric");
-
-                            b1.Property<decimal>("Z")
-                                .HasColumnType("numeric");
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("text");
 
                             b1.HasKey("WorkProjectId");
 
@@ -470,66 +575,45 @@ namespace Al_Furat.Server.Migrations
                                 .HasForeignKey("WorkProjectId");
                         });
 
-                    b.OwnsMany("Al_Furat.Server.Models.WorkProjectTranslation", "WorkProjectTranslations", b1 =>
-                        {
-                            b1.Property<int>("WorkProjectId")
-                                .HasColumnType("integer");
-
-                            b1.Property<int>("Id")
-                                .ValueGeneratedOnAdd()
-                                .HasColumnType("integer");
-
-                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
-
-                            b1.Property<DateTime>("CreatedAt")
-                                .HasColumnType("timestamp with time zone");
-
-                            b1.Property<string>("Description")
-                                .HasMaxLength(10000)
-                                .HasColumnType("character varying(10000)");
-
-                            b1.Property<string>("Excerpt")
-                                .HasMaxLength(500)
-                                .HasColumnType("character varying(500)");
-
-                            b1.Property<int>("LanguageCode")
-                                .HasColumnType("integer");
-
-                            b1.Property<string>("Location")
-                                .HasMaxLength(200)
-                                .HasColumnType("character varying(200)");
-
-                            b1.Property<string>("Materials")
-                                .HasMaxLength(500)
-                                .HasColumnType("character varying(500)");
-
-                            b1.Property<string>("Technique")
-                                .HasMaxLength(200)
-                                .HasColumnType("character varying(200)");
-
-                            b1.Property<string>("Title")
-                                .IsRequired()
-                                .HasMaxLength(200)
-                                .HasColumnType("character varying(200)");
-
-                            b1.Property<DateTime?>("UpdatedAt")
-                                .HasColumnType("timestamp with time zone");
-
-                            b1.HasKey("WorkProjectId", "Id");
-
-                            b1.HasIndex("Technique");
-
-                            b1.ToTable("WorkProjectTranslation");
-
-                            b1.WithOwner()
-                                .HasForeignKey("WorkProjectId");
-                        });
-
                     b.Navigation("Dimensions");
 
                     b.Navigation("MainImage");
+                });
 
-                    b.Navigation("WorkProjectTranslations");
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectContent", b =>
+                {
+                    b.HasOne("Al_Furat.Server.Models.WorkProjectTranslation", "WorkProjectTranslation")
+                        .WithOne("WorkProjectContent")
+                        .HasForeignKey("Al_Furat.Server.Models.WorkProjectContent", "WorkProjectTranslationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("WorkProjectTranslation");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectContentBlock", b =>
+                {
+                    b.HasOne("Al_Furat.Server.Models.Image", "Image")
+                        .WithMany()
+                        .HasForeignKey("ImageId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Al_Furat.Server.Models.WorkProjectContent", "WorkProjectContent")
+                        .WithMany("WorkProjectContentBlocks")
+                        .HasForeignKey("WorkProjectContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Image");
+
+                    b.Navigation("WorkProjectContent");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectTranslation", b =>
+                {
+                    b.HasOne("Al_Furat.Server.Models.WorkProject", null)
+                        .WithMany("WorkProjectTranslations")
+                        .HasForeignKey("WorkProjectId");
                 });
 
             modelBuilder.Entity("Al_Furat.Server.Models.GalleryItem", b =>
@@ -544,7 +628,17 @@ namespace Al_Furat.Server.Migrations
 
             modelBuilder.Entity("Al_Furat.Server.Models.WorkProject", b =>
                 {
-                    b.Navigation("GalleryImages");
+                    b.Navigation("WorkProjectTranslations");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectContent", b =>
+                {
+                    b.Navigation("WorkProjectContentBlocks");
+                });
+
+            modelBuilder.Entity("Al_Furat.Server.Models.WorkProjectTranslation", b =>
+                {
+                    b.Navigation("WorkProjectContent");
                 });
 #pragma warning restore 612, 618
         }

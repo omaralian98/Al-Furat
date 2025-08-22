@@ -16,6 +16,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         return await DbSet
             .Include(g => g.SubItems)
+            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .OrderBy(g => g.DisplayOrder)
             .Select(x => Convert(x, httpContextAccessor))
@@ -26,6 +27,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var entity = await DbSet
             .Include(g => g.SubItems)
+            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == id);
 
@@ -36,6 +38,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var parent = await DbSet
             .Include(g => g.SubItems)
+            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == parentId);
 
@@ -72,6 +75,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var item = await DbSet
             .Include(g => g.SubItems)
+            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == itemId);
 
@@ -90,6 +94,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
     {
         var item = await DbSet
             .Include(g => g.SubItems)
+            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == itemId);
 

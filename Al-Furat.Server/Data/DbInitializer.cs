@@ -322,22 +322,55 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-5),
                 Client = "Syrian Ministry of Culture",
-                Dimensions = new Dimension(15, 3, 0),
+                Dimensions = new Dimension("15 × 3"),
                 Duration = TimeSpan.FromDays(30 * 5),
                 MainImage = images[0],
-                GalleryImages = [images[0], images[1], images[2], images[3], images[4]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.En,
                         Title = "Damascus Palace Restoration",
-                        Excerpt = "Restoration of a historic Damascus palace mosaic with geometric patterns and calligraphy.",
+                        Excerpt =
+                            "Restoration of a historic Damascus palace mosaic with geometric patterns and calligraphy.",
                         Description =
                             "Complete restoration of traditional mosaic work in a historic Damascus palace. The project included documenting original patterns, sourcing period-appropriate materials, and in-situ conservation. Our team re-laid missing tesserae, stabilized weakened substrates, and re-gilded calligraphic inlays, ensuring historical accuracy and longevity.",
                         Technique = "Traditional Damascus Mosaic",
                         Materials = "Marble, Mother-of-Pearl, Ebony Wood, Gold Leaf",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "For centuries, Damascus mosaic has embodied the patience and precision of Eastern craftsmanship. In this project, we began by surveying the site and documenting every surviving motif, border, and calligraphic detail. This record became the foundation for ethical conservation—minimizing intervention and maximizing authenticity."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[1] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Material selection adhered to historical compatibility. Marble tesserae were chosen to match the chromatic spectrum of the original palette, while mother‑of‑pearl inserts were cut with micro‑chisels to retain the sparkle without overwhelming adjacent fields. Reversible, conservation‑grade binders were used to ensure future maintainability."
+                                },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 4, ContentBlockType = ContentBlockType.Link,
+                                    Content = "https://en.wikipedia.org/wiki/Damascus"
+                                },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 5, ContentBlockType = ContentBlockType.VideoLink,
+                                    Content = "https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 6, ContentBlockType = ContentBlockType.Image, Image = images[2] },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
@@ -356,10 +389,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-2000),
                 Client = "Damascus Cultural Center",
-                Dimensions = new Dimension(25, 25, 0),
+                Dimensions = new Dimension("25 × 25"),
                 Duration = TimeSpan.FromDays(30 * 8),
                 MainImage = images[3],
-                GalleryImages = [images[3], images[4], images[5], images[6], images[7]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -372,16 +405,64 @@ public static class DbInitializer
                         Technique = "Contemporary Mosaic Art",
                         Materials = "Various Stones, Glass, Metal Accents",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "The cultural center commission required a narrative that flows across 25 meters without visual fatigue. We divided the wall into epochs—each with its own tessellation logic—yet maintained a unifying rhythm through repeating anchor motifs and a restrained metallic accent layer."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[4] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Installation was phased to preserve alignment tolerances. Dry‑fitted templates preceded each section. Custom spacers maintained grout corridors, preventing creep in long runs. Lighting studies were performed to reduce glare, especially over high‑contrast fields."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 4, ContentBlockType = ContentBlockType.Image, Image = images[5] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 5, ContentBlockType = ContentBlockType.Link,
+                                    Content = "https://example.com/cultural-center-spec"
+                                },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.Ar,
                         Title = "تركيب جدار لمركز ثقافي",
                         Excerpt = "جدارية فسيفساء كبيرة تروي مسيرة الحرف الشرقية عبر العصور.",
-                        Description = "تركيب فسيفساء جدارية كبيرة تصور تاريخ الحرفية الشرقية عبر عصور مختلفة. قمنا بتصميم لوحات موضوعية ودمج خامات متعددة وإجراء التركيب الموقعي مع محاذاة دقيقة على امتداد 25 متراً، بحيث يجمع العمل بين مشاهد سردية ومساحات هندسية بتناغم بصري واحد.",
+                        Description =
+                            "تركيب فسيفساء جدارية كبيرة تصور تاريخ الحرفية الشرقية عبر عصور مختلفة. قمنا بتصميم لوحات موضوعية ودمج خامات متعددة وإجراء التركيب الموقعي مع محاذاة دقيقة على امتداد 25 متراً، بحيث يجمع العمل بين مشاهد سردية ومساحات هندسية بتناغم بصري واحد.",
                         Technique = "فن الفسيفساء المعاصر",
                         Materials = "أحجار متنوعة، زجاج، لمسات معدنية",
                         Location = "دمشق، سوريا",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "This executive desk balances discrete engineering with classical ornament. Drawer carcasses ride on concealed runners; tolerances were tuned after finishing to avoid seasonal binding. Secret compartments are articulated with magnetic latches hidden behind inlay medallions."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[7] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "The inlay field adopts a star lattice proportioned on simple ratios to maintain calm repetition. Mother‑of‑pearl was book‑matched for consistent iridescence across the writing surface. Coats of oil‑varnish were burnished to a satin that resists fingerprints yet honors the grain."
+                                },
+                            ]
+                        }
                     }
                 ]
             },
@@ -389,10 +470,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-56),
                 Client = "Business Executive",
-                Dimensions = new Dimension(2, 1, 0.8m),
+                Dimensions = new Dimension("2 × 1 × 0.8"),
                 Duration = TimeSpan.FromDays(30 * 2),
                 MainImage = images[6],
-                GalleryImages = [images[6], images[7], images[8], images[9]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -405,13 +486,35 @@ public static class DbInitializer
                         Technique = "Traditional Joinery & Inlay",
                         Materials = "Mahogany, Mother-of-Pearl, Brass Hardware",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                // Project 4 blocks
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "The dining suite revisits Levantine arabesque without pastiche. Chair backs were carved with relief shallow enough to avoid snagging fabrics, and seat ergonomics were refined from cardboard mockups to hardwood prototypes before carving."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[10] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Edges received inlay borders that echo the table’s central panel; this ensured thematic continuity without overwhelming the room. Final finishes were cured under controlled humidity to harden fully before delivery."
+                                },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.Ar,
                         Title = "مكتب تنفيذي",
                         Excerpt = "مكتب يدوي الصنع مع أدراج سرية وتطعيم دقيق بالصدف.",
-                        Description = "مكتب يدوي الصنع يتميز بوصلات نجارة دقيقة وآليات إغلاق ناعمة وأدراج مخفية. يتضمن السطح زخارف فسيفسائية من الصدف بإطارات نحاسية رفيعة، مع تشطيب زيتي متين للاستخدام اليومي في بيئة مكتبية.",
+                        Description =
+                            "مكتب يدوي الصنع يتميز بوصلات نجارة دقيقة وآليات إغلاق ناعمة وأدراج مخفية. يتضمن السطح زخارف فسيفسائية من الصدف بإطارات نحاسية رفيعة، مع تشطيب زيتي متين للاستخدام اليومي في بيئة مكتبية.",
                         Technique = "نجارة تقليدية وتطعيم",
                         Materials = "ماهوجني، صدف، إكسسوارات نحاسية",
                         Location = "دمشق، سوريا",
@@ -422,10 +525,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-20),
                 Client = "Private Collector",
-                Dimensions = new Dimension(3, 1.5m, 8),
+                Dimensions = new Dimension("3 × 1.5 × 8"),
                 Duration = TimeSpan.FromDays(30 * 4),
                 MainImage = images[9],
-                GalleryImages = [images[9], images[10], images[11], images[12], images[13]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -438,6 +541,26 @@ public static class DbInitializer
                         Technique = "Wood Carving & Inlay",
                         Materials = "Oak Wood, Mother-of-Pearl, Brass Accents",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                // Project 5 blocks
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Mihrab consolidation began with a condition report and salt mapping. After desalination rounds, friable mortar was injected with lime‑based grouts compatible with the historic substrate. Missing stars were recut and keyed to lock without stressing adjacent pieces."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[13] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.Link,
+                                    Content = "https://icom.museum/en/"
+                                },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
@@ -457,10 +580,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-365),
                 Client = "Al-Omari Mosque",
-                Dimensions = new Dimension(4.5m, 2.2m, 0.3m),
+                Dimensions = new Dimension("4.5 × 2.2 × 0.3"),
                 Duration = TimeSpan.FromDays(30 * 6),
                 MainImage = images[12],
-                GalleryImages = [images[12], images[13], images[0], images[1]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -468,17 +591,34 @@ public static class DbInitializer
                         LanguageCode = LanguageCode.En,
                         Title = "Mihrab Inlay Restoration",
                         Excerpt = "Restoration of a historic mihrab with stone mosaic and inlaid mother-of-pearl.",
-                        Description = "Structural stabilization and re-inlaying of mihrab surfaces with marble tesserae and mother-of-pearl stars. Conservation-grade adhesives and reversible methods used per ICOM standards.",
+                        Description =
+                            "Structural stabilization and re-inlaying of mihrab surfaces with marble tesserae and mother-of-pearl stars. Conservation-grade adhesives and reversible methods used per ICOM standards.",
                         Technique = "Stone Mosaic & Inlay",
                         Materials = "Marble, Mother-of-Pearl, Lime Mortar",
                         Location = "Homs, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                // Project 6 blocks
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Marquetry panels combined walnut, maple, and ebony veneers. Patterns were cut on a chevalet‑style saw for tight seams; seams were hot‑ironed to level before pressing. Concealed cleats allow seasonal movement while keeping panels visually floating."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[11] },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.Ar,
                         Title = "ترميم محراب مزخرف",
                         Excerpt = "ترميم محراب تاريخي بفسيفساء حجرية وتطعيم بالصدف.",
-                        Description = "تدعيم بنيوي وإعادة تطعيم أسطح المحراب بقطع رخامية ونجوم من الصدف. استخدمت مواد لاصقة ذات جودة حفظية وطرق قابلة للعكس وفق معايير ICOM.",
+                        Description =
+                            "تدعيم بنيوي وإعادة تطعيم أسطح المحراب بقطع رخامية ونجوم من الصدف. استخدمت مواد لاصقة ذات جودة حفظية وطرق قابلة للعكس وفق معايير ICOM.",
                         Technique = "فسيفساء حجرية وتطعيم",
                         Materials = "رخام، صدف، ملاط كلسي",
                         Location = "حمص، سوريا",
@@ -489,10 +629,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-780),
                 Client = "Boutique Hotel",
-                Dimensions = new Dimension(10, 3, 0.2m),
+                Dimensions = new Dimension("10 × 3 × 0.2"),
                 Duration = TimeSpan.FromDays(30 * 7),
                 MainImage = images[11],
-                GalleryImages = [images[11], images[10], images[9], images[8]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -500,17 +640,34 @@ public static class DbInitializer
                         LanguageCode = LanguageCode.En,
                         Title = "Lobby Marquetry Panels",
                         Excerpt = "Custom marquetry panels with geometric tessellations for hotel lobby.",
-                        Description = "A series of veneered panels combining walnut, maple, and ebony veneers cut with precision jigs. Installed with concealed mounts to create a floating-wall effect.",
+                        Description =
+                            "A series of veneered panels combining walnut, maple, and ebony veneers cut with precision jigs. Installed with concealed mounts to create a floating-wall effect.",
                         Technique = "Marquetry & Veneering",
                         Materials = "Walnut, Maple, Ebony, Adhesives",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                // Project 7 blocks
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "Display cases were designed as protective instruments first. The shell isolates microclimate, while AR glass preserves clarity. Inlay borders use subdued contrast to avoid stealing attention from artifacts."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[5] },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.Ar,
                         Title = "ألواح تطعيم لردهة فندق",
                         Excerpt = "ألواح تطعيم مخصصة بأنساق هندسية لردهة فندق.",
-                        Description = "مجموعة من الألواح المغشاة تجمع بين قشور الجوز والقيقب والأبنوس بقطع دقيقة. تم التركيب بمثبتات مخفية لإظهار تأثير الجدار العائم.",
+                        Description =
+                            "مجموعة من الألواح المغشاة تجمع بين قشور الجوز والقيقب والأبنوس بقطع دقيقة. تم التركيب بمثبتات مخفية لإظهار تأثير الجدار العائم.",
                         Technique = "تطعيم وقشرة خشبية",
                         Materials = "جوز، قيقب، أبنوس، لواصق",
                         Location = "دمشق، سوريا",
@@ -521,10 +678,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-120),
                 Client = "National Heritage Museum",
-                Dimensions = new Dimension(6, 2.4m, 0.6m),
+                Dimensions = new Dimension("6 × 2.4 × 0.6"),
                 Duration = TimeSpan.FromDays(30 * 3),
                 MainImage = images[5],
-                GalleryImages = [images[5], images[4], images[3]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -532,17 +689,39 @@ public static class DbInitializer
                         LanguageCode = LanguageCode.En,
                         Title = "Museum Display Cases",
                         Excerpt = "Handcrafted display cases with UV-protective glazing and inlay borders.",
-                        Description = "Museum-grade cases built with controlled ventilation, microclimate seals, and inlaid borders to echo exhibit themes. Includes discrete LED lighting and anti-reflective glass.",
+                        Description =
+                            "Museum-grade cases built with controlled ventilation, microclimate seals, and inlaid borders to echo exhibit themes. Includes discrete LED lighting and anti-reflective glass.",
                         Technique = "Cabinetry & Inlay",
                         Materials = "Oak, Brass, AR Glass, LEDs",
                         Location = "Damascus, Syria",
+                        WorkProjectContent = new WorkProjectContent()
+                        {
+                            WorkProjectContentBlocks =
+                            [
+                                // Project 8 blocks
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 1, ContentBlockType = ContentBlockType.Text,
+                                    Content =
+                                        "A boutique chess set: the board’s squares are alternated between pearl and hardwood, and the turned pieces receive capped inlays. The set ships in a fitted presentation case with felted cradles."
+                                },
+                                new WorkProjectContentBlock
+                                    { DisplayOrder = 2, ContentBlockType = ContentBlockType.Image, Image = images[2] },
+                                new WorkProjectContentBlock
+                                {
+                                    DisplayOrder = 3, ContentBlockType = ContentBlockType.VideoLink,
+                                    Content = "https://www.youtube.com/embed/5NV6Rdv1a3I"
+                                },
+                            ]
+                        }
                     },
                     new WorkProjectTranslation()
                     {
                         LanguageCode = LanguageCode.Ar,
                         Title = "خزائن عرض متحفية",
                         Excerpt = "خزائن عرض يدوية بزجاج مقاوم للأشعة وتطعيم محيط.",
-                        Description = "خزائن عالية المواصفات بتهوية مضبوطة وأختام مناخية دقيقة وحدود تطعيم تعكس موضوع المعروضات. تتضمن إضاءة LED خفية وزجاجاً مضاداً للانعكاس.",
+                        Description =
+                            "خزائن عالية المواصفات بتهوية مضبوطة وأختام مناخية دقيقة وحدود تطعيم تعكس موضوع المعروضات. تتضمن إضاءة LED خفية وزجاجاً مضاداً للانعكاس.",
                         Technique = "خزائن خشبية وتطعيم",
                         Materials = "بلوط، نحاس، زجاج مضاد للانعكاس، LED",
                         Location = "دمشق، سوريا",
@@ -553,10 +732,10 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-15),
                 Client = "Private Commission",
-                Dimensions = new Dimension(0.6m, 0.6m, 0.1m),
+                Dimensions = new Dimension("0.6 × 0.6 × 0.1"),
                 Duration = TimeSpan.FromDays(30 * 1),
                 MainImage = images[2],
-                GalleryImages = [images[2], images[1], images[0]],
+
                 WorkProjectTranslations =
                 [
                     new WorkProjectTranslation()
@@ -564,7 +743,8 @@ public static class DbInitializer
                         LanguageCode = LanguageCode.En,
                         Title = "Inlaid Chess Set",
                         Excerpt = "Hand-inlaid chessboard and pieces with pearl and hardwoods.",
-                        Description = "A boutique chess set: inlaid board with alternating pearl and hardwood squares, and hand-turned pieces with inlay caps. Supplied in a fitted presentation box.",
+                        Description =
+                            "A boutique chess set: inlaid board with alternating pearl and hardwood squares, and hand-turned pieces with inlay caps. Supplied in a fitted presentation box.",
                         Technique = "Turning & Inlay",
                         Materials = "Mother-of-Pearl, Walnut, Maple",
                         Location = "Damascus, Syria",
@@ -574,7 +754,8 @@ public static class DbInitializer
                         LanguageCode = LanguageCode.Ar,
                         Title = "طقم شطرنج مطعّم",
                         Excerpt = "رقعة شطرنج وقطع مطعّمة بالصدف والأخشاب الصلبة.",
-                        Description = "طقم شطرنج فاخر: رقعة مطعّمة بمربعات من الصدف والأخشاب الصلبة، وقطع خشبية مُشكّلة يدوياً مع تيجان مطعّمة. يُقدّم ضمن صندوق عرض مبطن.",
+                        Description =
+                            "طقم شطرنج فاخر: رقعة مطعّمة بمربعات من الصدف والأخشاب الصلبة، وقطع خشبية مُشكّلة يدوياً مع تيجان مطعّمة. يُقدّم ضمن صندوق عرض مبطن.",
                         Technique = "خراطة وتطعيم",
                         Materials = "صدف، جوز، قيقب",
                         Location = "دمشق، سوريا",
@@ -585,12 +766,17 @@ public static class DbInitializer
 
         await context.WorkProjects.AddRangeAsync(workProjects);
         await context.SaveChangesAsync();
+
+        await context.SaveChangesAsync();
+
+
+
         fileStreams.ForEach(stream => stream.Dispose());
     }
 
     public static async Task Initialize(IServiceScope serviceScope)
     {
-        using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
         await context.Database.EnsureCreatedAsync();
 

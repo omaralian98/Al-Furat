@@ -1,0 +1,149 @@
+<div class="blog-container">
+  <div class="page-header">
+    <h1>Blog Management</h1>
+    <button class="add-button" (click)="showAddPostForm()">
+      <i class="fas fa-plus"></i>
+      Add New Post
+    </button>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-overlay" *ngIf="showAddForm">
+    <div class="form-modal">
+      <div class="form-header">
+        <h2>{{ editingPost ? 'Edit Blog Post' : 'Add New Blog Post' }}</h2>
+        <button class="close-button" (click)="cancelForm()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form class="blog-form" (ngSubmit)="savePost()">
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input
+            type="text"
+            id="title"
+            [(ngModel)]="newPost.title"
+            name="title"
+            required
+            placeholder="Enter post title"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="content">Content *</label>
+          <textarea
+            id="content"
+            [(ngModel)]="newPost.content"
+            name="content"
+            rows="8"
+            required
+            placeholder="Enter post content"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="excerpt">Excerpt</label>
+          <textarea
+            id="excerpt"
+            [(ngModel)]="newPost.excerpt"
+            name="excerpt"
+            rows="3"
+            placeholder="Enter post excerpt"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="author">Author *</label>
+          <input
+            type="text"
+            id="author"
+            [(ngModel)]="newPost.author"
+            name="author"
+            required
+            placeholder="Enter author name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="publishDate">Publish Date</label>
+          <input
+            type="date"
+            id="publishDate"
+            [(ngModel)]="newPost.publishDate"
+            name="publishDate"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="readTimeInMinutes">Read Time (minutes)</label>
+          <input
+            type="number"
+            id="readTimeInMinutes"
+            [(ngModel)]="newPost.readTimeInMinutes"
+            name="readTimeInMinutes"
+            min="1"
+            placeholder="Enter read time in minutes"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="cancelForm()">
+            Cancel
+          </button>
+          <button type="submit" class="save-button">
+            {{ editingPost ? 'Update' : 'Create' }} Post
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Blog Posts List -->
+  <div class="blog-content" *ngIf="!isLoading">
+    <div class="blog-grid" *ngIf="blogPosts.length > 0">
+      <div class="blog-card" *ngFor="let post of blogPosts">
+        <div class="blog-image">
+          <img [src]="post.featuredImage?.url || '/assets/images/No_Image.jpg'" [alt]="post.title" />
+
+        </div>
+        
+        <div class="blog-content">
+          <h3 class="blog-title">{{ post.title }}</h3>
+          <p class="blog-excerpt">{{ post.excerpt || (post.content | slice:0:150) }}...</p>
+          <div class="blog-details">
+            <span class="detail-tag">By: {{ post.author }}</span>
+            <span class="detail-tag">{{ post.readTimeInMinutes }} min read</span>
+          </div>
+          
+          <div class="blog-actions">
+            <button class="edit-button" (click)="showEditPostForm(post)">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="delete-button" (click)="deletePost(post.id!)">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="blogPosts.length === 0">
+      <i class="fas fa-blog"></i>
+      <h3>No Blog Posts Found</h3>
+      <p>Get started by adding your first blog post.</p>
+      <button class="add-button" (click)="showAddPostForm()">
+        <i class="fas fa-plus"></i>
+        Add Your First Post
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading blog posts...</p>
+  </div>
+</div>

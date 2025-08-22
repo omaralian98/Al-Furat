@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
+import {faGlobe} from '@fortawesome/free-solid-svg-icons';
 import { LanguageService } from '../../services/language.service';
+import {IconDefinition} from '@fortawesome/free-brands-svg-icons';
 
 interface Language {
   code: string;
@@ -15,6 +17,8 @@ interface Language {
 })
 
 export class LanguageSwitcherComponent {
+  @Input() icon?: IconDefinition;
+
   languages: Language[] = [
     { code: 'en', display: 'English', flag: 'assets/flags/en.png' },
     { code: 'ar', display: 'العربية', flag: 'assets/flags/ar.png' }
@@ -23,6 +27,7 @@ export class LanguageSwitcherComponent {
   selectedLang!: Language;
 
   constructor(private languageService: LanguageService) {
+    let test = faGlobe;
     let lang = languageService.getCurrentLang();
     if (lang == 'en') {
       this.selectedLang = this.languages[0];

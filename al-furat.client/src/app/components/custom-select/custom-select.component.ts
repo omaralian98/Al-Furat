@@ -1,5 +1,6 @@
 import { Component, ContentChildren, QueryList, AfterContentInit, Output, EventEmitter, Input } from '@angular/core';
 import { CustomSelectItemComponent } from '../custom-select-item/custom-select-item.component';
+import {IconDefinition} from '@fortawesome/free-brands-svg-icons';
 
 @Component({
   selector: 'app-custom-select',
@@ -10,7 +11,8 @@ import { CustomSelectItemComponent } from '../custom-select-item/custom-select-i
 export class CustomSelectComponent<T> implements AfterContentInit {
   @ContentChildren(CustomSelectItemComponent) items!: QueryList<CustomSelectItemComponent<T>>;
   @Output() onSelect: EventEmitter<T> = new EventEmitter<T>();
-  @Input() selected?: T; 
+  @Input() selected?: T;
+  @Input() icon?: IconDefinition;
 
   dropdownOpen = false;
   selectedItem?: CustomSelectItemComponent<T>;
@@ -31,7 +33,7 @@ export class CustomSelectComponent<T> implements AfterContentInit {
   }
 
   selectItem(item: CustomSelectItemComponent<T>): void {
-    this.selectedItem = item; 
+    this.selectedItem = item;
     this.dropdownOpen = false;
     this.onSelect?.emit(item.value);
   }

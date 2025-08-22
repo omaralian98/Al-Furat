@@ -1,0 +1,76 @@
+<div class="dashboard-overview">
+  <div class="welcome-section">
+    <h1>Welcome to Al-Furat Admin Dashboard</h1>
+    <p>Manage your website content and monitor your data</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!isLoading">
+    <div class="stat-card">
+      <div class="stat-icon work-projects">
+        <i class="fas fa-briefcase"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.workProjects }}</h3>
+        <p>Work Projects</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon gallery">
+        <i class="fas fa-images"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.galleryItems }}</h3>
+        <p>Gallery Items</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blog">
+        <i class="fas fa-blog"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.blogPosts }}</h3>
+        <p>Blog Posts</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon team">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.teamMembers }}</h3>
+        <p>Team Members</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/dashboard/work-projects" class="action-card">
+        <i class="fas fa-plus"></i>
+        <span>Add Work Project</span>
+      </a>
+      <a routerLink="/dashboard/gallery" class="action-card">
+        <i class="fas fa-plus"></i>
+        <span>Add Gallery Item</span>
+      </a>
+      <a routerLink="/dashboard/blog" class="action-card">
+        <i class="fas fa-plus"></i>
+        <span>Add Blog Post</span>
+      </a>
+      <a routerLink="/dashboard/team" class="action-card">
+        <i class="fas fa-plus"></i>
+        <span>Add Team Member</span>
+      </a>
+    </div>
+  </div>
+</div>
+

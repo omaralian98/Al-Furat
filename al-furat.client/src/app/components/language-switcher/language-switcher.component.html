@@ -1,4 +1,4 @@
-<app-custom-select [selected]="selectedLang" (onSelect)="onLanguageSelect($event)">
+<app-custom-select [icon]="icon" [selected]="selectedLang" (onSelect)="onLanguageSelect($event)">
     <app-custom-select-item *ngFor="let language of languages"
                             [image]="language.flag"
                             [text]="language.display"

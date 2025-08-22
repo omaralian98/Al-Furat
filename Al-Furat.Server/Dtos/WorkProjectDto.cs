@@ -6,15 +6,23 @@ public record WorkProjectDto(
     int Id,
     DateTime? CompletionDate,
     string? Client,
-    Dimension? Dimensions,
+    string? Dimensions,
     int? DurationInDays,
     ImageDto? MainImage,
-    List<ImageDto?> GalleryImages,
     string LanguageCode,
     string Title,
     string? Excerpt,
     string? Description,
     string? Technique,
     string? Materials,
-    string? Location
+    string? Location,
+    List<WorkProjectContentBlockDto> ContentBlocks
+);
+
+public record WorkProjectContentBlockDto(
+    int Id,
+    int DisplayOrder,
+    string BlockType,
+    ImageDto? Image,
+    string? Content
 );

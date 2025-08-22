@@ -16,7 +16,7 @@ export class GalleryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.galleryService.getAll()
+    this.galleryService.getGalleryItems()
       .subscribe(galleryItems => {
         galleryItems.sort();
         this.items.set(galleryItems);

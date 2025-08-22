@@ -9,7 +9,6 @@ public class WorkProject : Entity
     [StringLength(200)]
     public string? Client { get; set; }
     
-    [StringLength(100)]
     public Dimension? Dimensions { get; set; }
     
     [StringLength(100)]
@@ -18,6 +17,5 @@ public class WorkProject : Entity
     public int? MainImageId { get; set; }
     public virtual Image? MainImage { get; set; }
 
-    public virtual ICollection<Image> GalleryImages { get; set; } = [];
     public virtual ICollection<WorkProjectTranslation> WorkProjectTranslations { get; set; } = [];
 }

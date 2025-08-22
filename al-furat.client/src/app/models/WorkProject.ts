@@ -10,8 +10,17 @@ export interface WorkProject extends BaseEntity {
   location?: string;
   completionDate?: Date;
   client?: string;
-  dimensions?: { x: number; y: number; z: number };
+  dimensions?: string;
   durationInDays?: number;
   galleryImages: Image[];
   mainImage?: Image;
+  contentBlocks: WorkProjectContentBlock[];
+}
+
+export interface WorkProjectContentBlock {
+  id: number;
+  displayOrder: number;
+  blockType: 'Text' | 'Image' | 'Link' | 'VideoLink';
+  image?: Image;
+  content?: string;
 }

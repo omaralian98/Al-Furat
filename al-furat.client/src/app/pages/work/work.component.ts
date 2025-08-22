@@ -16,7 +16,7 @@ export class WorkComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.workProjectService.getAll()
+    this.workProjectService.getWorkProjects()
       .subscribe(workProjects => {
         this.projects = workProjects;
       });

@@ -10,24 +10,24 @@ export class GalleryService extends ApiService {
 
   private BaseUrl: string = "/Gallery"
 
-  getAll(pagination?: PaginationParams): Observable<GalleryItem[]> {
+  getGalleryItems(pagination?: PaginationParams): Observable<GalleryItem[]> {
     let params = this.createHttpParams({...pagination });
     return this.get<GalleryItem[]>(this.BaseUrl, params);
   }
 
-  getById(id: number): Observable<GalleryItem> {
+  getGalleryItemById(id: number): Observable<GalleryItem> {
     return this.get<GalleryItem>(`/Gallery/${id}`);
   }
 
-  create(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
+  createGalleryItem(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
     return this.post<GalleryItem>(this.BaseUrl, galleryItem);
   }
 
-  update(id: number, galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
-    return this.put<GalleryItem>(`${this.BaseUrl}${id}`, galleryItem);
+  updateGalleryItem(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
+    return this.put<GalleryItem>(`${this.BaseUrl}/${galleryItem.id}`, galleryItem);
   }
 
   deleteGalleryItem(id: number): Observable<void> {
-    return this.delete<void>(`${this.BaseUrl}${id}`);
+    return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
 } 

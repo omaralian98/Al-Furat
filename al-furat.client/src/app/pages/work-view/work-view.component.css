@@ -13,25 +13,30 @@
 
 .project-view {
   display: flex;
+  align-items: center;
   flex-direction: column;
-  gap: 2rem;
+  padding: 0 15dvw;
 }
 
 .project-hero {
   background: white;
-  border-radius: 12px;
+  width: 100%;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   overflow: hidden;
 }
 
 .image-viewer {
+  background-color: black;
   position: relative;
 }
 
 .hero-image {
   width: 100%;
   height: 420px;
-  object-fit: cover;
+  max-height: 600px;
+  object-fit: contain;
   display: block;
 }
 
@@ -43,13 +48,50 @@
 }
 
 .thumb {
-  width: 80px;
+  max-width: 80px;
   height: 60px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 6px;
   cursor: pointer;
   opacity: 0.8;
   border: 2px solid transparent;
+}
+
+figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border: 1px solid black;
+  border-radius: 5px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  transition: transform 400ms ease;
+  cursor: pointer;
+}
+
+figure:hover {
+  transform: translateY(-5px);
+}
+
+.main-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.contain-effect {
+  object-fit: contain;
+  z-index: 1;
+}
+
+.cover-effect {
+  object-fit: cover;
+  filter: blur(5px);
+  transform: scale(1.2);
+  overflow: clip;
 }
 
 .thumb.selected, .thumb:hover {
@@ -86,6 +128,41 @@
   gap: 1rem;
 }
 
+.content-blocks {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+}
+
+.block-text .paragraph {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.25rem;
+  line-height: 1.8;
+  color: #444;
+  white-space: pre-wrap;
+}
+
+.block-image img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  border-radius: 25px;
+}
+
+
+.block-video {
+  width: 100%;
+  height: 400px;
+}
+
+.block-video iframe {
+  width: 100%;
+  height: 100%;
+}
 @media (max-width: 768px) {
   .hero-image {
     height: 260px;

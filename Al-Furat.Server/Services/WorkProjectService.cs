@@ -15,8 +15,11 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     public override async Task<List<WorkProjectDto>> GetAllAsync()
     {
         return await DbSet
-            .Include(w => w.GalleryImages)
             .Include(w => w.MainImage)
+            .Include(w => w.WorkProjectTranslations)
+                .ThenInclude(t => t.WorkProjectContent)
+                    .ThenInclude(c => c.WorkProjectContentBlocks)
+                        .ThenInclude(b => b.Image)
             .Select(x => Convert(x, httpContextAccessor))
             .ToListAsync();
     }
@@ -24,55 +27,19 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     public override async Task<WorkProjectDto?> GetByIdAsync(int id)
     {
         var entity = await DbSet
-            .Include(w => w.GalleryImages)
             .Include(w => w.MainImage)
+            .Include(w => w.WorkProjectTranslations)
+                .ThenInclude(t => t.WorkProjectContent)
+                    .ThenInclude(c => c.WorkProjectContentBlocks)
+                        .ThenInclude(b => b.Image)
             .FirstOrDefaultAsync(w => w.Id == id);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
-    public async Task<WorkProjectDto> AddGalleryImageAsync(int projectId, ImageUploadDto image)
-    {
-        var project = await DbSet
-            .Include(w => w.GalleryImages)
-            .Include(w => w.MainImage)
-            .FirstOrDefaultAsync(w => w.Id == projectId);
-
-        if (project is null)
-        {
-            throw new ArgumentException("Work project not found");
-        }
-
-        var uploadedImage = await imageService.UploadImageAsyncReturnImage(image);
-
-        project.GalleryImages.Add(uploadedImage);
-        await _context.SaveChangesAsync();
-
-        return Convert(project, httpContextAccessor);
-    }
-
-    public async Task<bool> RemoveGalleryImageAsync(int projectId, int imageId)
-    {
-        var project = await DbSet
-            .Include(w => w.GalleryImages)
-            .Include(w => w.MainImage)
-            .FirstOrDefaultAsync(w => w.Id == projectId);
-
-        var image = project?.GalleryImages.FirstOrDefault(i => i.Id == imageId);
-        if (image is null)
-        {
-            return false;
-        }
-
-        project?.GalleryImages.Remove(image);
-        await _context.SaveChangesAsync();
-        return true;
-    }
-
     public async Task<WorkProjectDto> AddWorkProjectTranslationAsync(int projectId, WorkProjectTranslation content)
     {
         var project = await DbSet
-            .Include(w => w.GalleryImages)
             .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
@@ -90,7 +57,6 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
     public async Task<bool> RemoveWorkProjectTranslationAsync(int projectId, int contentId)
     {
         var project = await DbSet
-            .Include(w => w.GalleryImages)
             .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
@@ -112,21 +78,31 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
         var translation = workProject.WorkProjectTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
                           workProject.WorkProjectTranslations.FirstOrDefault();
 
+        List<WorkProjectContentBlockDto> blocks = translation?.WorkProjectContent?.WorkProjectContentBlocks
+            ?.OrderBy(b => b.DisplayOrder)
+            .Select(b => new WorkProjectContentBlockDto(
+                b.Id,
+                b.DisplayOrder,
+                b.ContentBlockType.ToString(),
+                ImageDto.Convert(b.Image),
+                b.Content
+            )).ToList() ?? [];
+
         return new WorkProjectDto(
             workProject.Id,
             workProject.CompletionDate,
             workProject.Client,
-            workProject.Dimensions,
-            System.Convert.ToInt32(workProject.Duration.HasValue ? workProject.Duration.Value.TotalDays : -1),
+            workProject.Dimensions?.Value,
+            System.Convert.ToInt32(workProject.Duration?.TotalDays ?? -1),
             ImageDto.Convert(workProject.MainImage),
-            workProject.GalleryImages.Select(ImageDto.Convert).ToList() ?? [],
             requestedCultureCode.ToString(),
             translation?.Title ?? "",
             translation?.Excerpt ?? "",
             translation?.Description,
             translation?.Technique,
             translation?.Materials,
-            translation?.Location
+            translation?.Location,
+            blocks
         );
     }
 }

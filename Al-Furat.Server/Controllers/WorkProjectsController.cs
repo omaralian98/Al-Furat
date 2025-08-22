@@ -59,32 +59,6 @@ public class WorkProjectsController(IWorkProjectService workProjectService) : Co
         return NoContent();
     }
 
-    [HttpPost("{id}/gallery-images")]
-    public async Task<ActionResult<WorkProject>> AddGalleryImage(int id, ImageUploadDto image)
-    {
-        try
-        {
-            var project = await workProjectService.AddGalleryImageAsync(id, image);
-            return Ok(project);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
-
-    [HttpDelete("{id}/gallery-images/{imageId}")]
-    public async Task<IActionResult> RemoveGalleryImage(int id, int imageId)
-    {
-        var result = await workProjectService.RemoveGalleryImageAsync(id, imageId);
-        if (result == false)
-        {
-            return NotFound();
-        }
-
-        return NoContent();
-    }
-
     [HttpPost("{id}/localized-content")]
     public async Task<ActionResult<WorkProject>> AddWorkProjectTranslation(int id, WorkProjectTranslation content)
     {

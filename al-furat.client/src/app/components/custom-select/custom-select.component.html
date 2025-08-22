@@ -1,24 +1,36 @@
-<div class="custom-select" [class.open]="dropdownOpen">
+<div class="custom-select" [class.open]="dropdownOpen" [class.icon-only]="icon">
     <div class="selected" (click)="toggleDropdown()">
-        <ng-container *ngIf="selectedItem; else placeholder">
-            <ng-container *ngIf="selectedItem.image; else textOnlySelected">
-                <img [src]="selectedItem.image" alt="{{ selectedItem.text }}">
-            </ng-container>
-            <ng-template #textOnlySelected></ng-template>
-            <span>{{ selectedItem.text }}</span>
+        <ng-container *ngIf="icon; else normalSelected">
+            <fa-icon [icon]="icon"></fa-icon>
         </ng-container>
-        <ng-template #placeholder>
-            <span>Select an option</span>
+        <ng-template #normalSelected>
+            <ng-container *ngIf="selectedItem; else placeholder">
+                <ng-container *ngIf="selectedItem.image; else textOnlySelected">
+                    <img [src]="selectedItem.image" alt="{{ selectedItem.text }}">
+                </ng-container>
+                <ng-template #textOnlySelected></ng-template>
+                <span>{{ selectedItem.text }}</span>
+            </ng-container>
+            <ng-template #placeholder>
+                <span>Select an option</span>
+            </ng-template>
         </ng-template>
         <i class="arrow" [class.open]="dropdownOpen"></i>
     </div>
     <ul class="options" *ngIf="dropdownOpen">
         <li *ngFor="let item of items" (click)="selectItem(item)">
+          <ng-container *ngIf="icon; else normalItem">
+            <ng-container *ngIf="item.image;">
+              <img [src]="item.image" alt="{{ item.text }}">
+            </ng-container>
+          </ng-container>
+          <ng-template #normalItem>
             <ng-container *ngIf="item.image; else itemTextOnly">
-                <img [src]="item.image" alt="{{ item.text }}">
+              <img [src]="item.image" alt="{{ item.text }}">
             </ng-container>
             <ng-template #itemTextOnly></ng-template>
             <span>{{ item.text }}</span>
+          </ng-template>
         </li>
     </ul>
 </div>

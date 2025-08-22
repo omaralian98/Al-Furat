@@ -9,6 +9,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     
     public DbSet<SocialLink> SocialLinks { get; set; }
     public DbSet<WorkProject> WorkProjects { get; set; }
+    public DbSet<WorkProjectContentBlock> WorkProjectContentBlocks { get; set; }
     public DbSet<BlogPost> BlogPosts { get; set; }
     public DbSet<GalleryItem> GalleryItems { get; set; }
     public DbSet<Image> Images { get; set; }
@@ -27,6 +28,26 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasOne(w => w.MainImage)
             .WithMany()
             .HasForeignKey(w => w.MainImageId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Owned<Dimension>();
+
+        modelBuilder.Entity<WorkProjectTranslation>()
+            .HasOne(t => t.WorkProjectContent)
+            .WithOne(c => c.WorkProjectTranslation)
+            .HasForeignKey<WorkProjectContent>(t => t.WorkProjectTranslationId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<WorkProjectContentBlock>()
+            .HasOne(b => b.WorkProjectContent)
+            .WithMany(c => c.WorkProjectContentBlocks)
+            .HasForeignKey(b => b.WorkProjectContentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<WorkProjectContentBlock>()
+            .HasOne(b => b.Image)
+            .WithMany()
+            .HasForeignKey(b => b.ImageId)
             .OnDelete(DeleteBehavior.SetNull);
 
         modelBuilder.Entity<BlogPost>()

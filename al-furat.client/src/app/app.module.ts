@@ -1,6 +1,7 @@
 import { HttpClientModule } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -33,6 +34,15 @@ import { OurTeamCardComponent } from './components/our-team-card/our-team-card.c
 import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
 import { GalleryItemComponent } from './components/gallery-item/gallery-item.component';
 
+// Dashboard Components
+import { LoginComponent } from './pages/login/login.component';
+import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-layout.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { WorkProjectsComponent } from './pages/dashboard/work-projects/work-projects.component';
+import { GalleryComponent as DashboardGalleryComponent } from './pages/dashboard/gallery/gallery.component';
+import { BlogComponent as DashboardBlogComponent } from './pages/dashboard/blog/blog.component';
+import { TeamComponent as DashboardTeamComponent } from './pages/dashboard/team/team.component';
+
 // Services
 import { LanguageService } from './services/language.service';
 import { DataLoadingService } from './services/data-loading.service';
@@ -40,6 +50,8 @@ import { TeamMemberService } from './services/team-member.service';
 import { WorkProjectService } from './services/work-project.service';
 import { BlogPostService } from './services/blog-post.service';
 import { GalleryService } from './services/gallery.service';
+import { AuthService } from './services/auth.service';
+import { SafeUrlPipe } from './pages/work-view/safe-url.pipe';
 
 @NgModule({
   declarations: [
@@ -69,14 +81,25 @@ import { GalleryService } from './services/gallery.service';
     OurTeamComponent,
     OurTeamCardComponent,
     UnderConstructionComponent,
-    GalleryItemComponent
+    GalleryItemComponent,
+    // Dashboard Components
+    LoginComponent,
+    DashboardLayoutComponent,
+    DashboardComponent,
+    WorkProjectsComponent,
+    DashboardGalleryComponent,
+    DashboardBlogComponent,
+    DashboardTeamComponent
   ],
   imports: [
     BrowserModule,
     HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
     AppRoutingModule,
     FontAwesomeModule,
-    AppLocalizationModule
+    AppLocalizationModule,
+    SafeUrlPipe
   ],
   providers: [
     LanguageService,
@@ -84,7 +107,8 @@ import { GalleryService } from './services/gallery.service';
     TeamMemberService,
     WorkProjectService,
     BlogPostService,
-    GalleryService
+    GalleryService,
+    AuthService
   ],
   bootstrap: [AppComponent]
 })
