@@ -26,13 +26,30 @@
       "MONTHS": "Months",
       "DAY": "Day",
       "DAYS": "Days"
+    },
+    "RETRY": "Retry",
+    "ENTER": "Enter",
+    "ADD": "Add",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "REMOVE": "Remove",
+    "UPDATE": "Update",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm",
+    "CREATE": "Create",
+    "SAVING": "Saving...",
+    "TOAST": {
+      "SUCCESS": "Success",
+      "ERROR": "Error",
+      "WARNING": "Warning",
+      "INFO": "Information"
     }
   },
   "NAVIGATION": {
     "HOME": "Home",
     "ABOUT": "About",
     "GALLERY": "Gallery",
-    "WORK": "Work",
+    "OUR_WORK": "Our Work",
     "BLOG": "Blog",
     "TEAM": "Team",
     "CONTACT": "Contact"
@@ -165,5 +182,83 @@
     "ADDRESS": "Damascus, Syria",
     "PHONE": "+963 11 123 4567",
     "EMAIL": "info@al-furat.com"
+  },
+  "DASHBOARD": {
+    "DASHBOARD": "Dashboard",
+    "TEAM_MEMBERS": "Team Members",
+    "USERS": "Users",
+    "LOGOUT": "Logout",
+    "WELCOME": "Welcome",
+    "WORK_PROJECTS": "Work Projects",
+    "GALLERY_ITEMS": "Gallery Items",
+    "BLOG_POSTS": "Blog Posts",
+    "TEAM_MEMBER": "Team Member",
+    "WORK_PROJECT": "Work Project",
+    "GALLERY_ITEM": "Gallery Item",
+    "BLOG_POST": "Blog Post",
+    "HOME": {
+      "WELCOME_TITLE": "Welcome to Al-Furat Admin Dashboard",
+      "WELCOME_SUBTITLE": "Manage your website content and monitor your data",
+      "QUICK_ACTIONS": "Quick Actions"
+    },
+    "TEAM": {
+      "TITLE": "Team Members Management",
+      "ADD_NEW_MEMBER": "Add New Member",
+      "EDIT_MEMBER": "Edit Member",
+      "NO_TEAM_TITLE": "No Team Members Found",
+      "NO_TEAM_SUBTITLE": "Get started by adding your first team member.",
+      "NO_TEAM_BUTTON": "Add Your First Member",
+      "NAME": "Name",
+      "ROLE": "Role",
+      "BIO": "Bio",
+      "EMAIL": "Email",
+      "PHONE": "Phone",
+      "PROFILE_IMAGE": "Profile Image",
+      "UPLOAD_IMAGE": "Upload Image",
+      "TRANSLATIONS": "Translations",
+      "ADD_TRANSLATION": "Add Translation",
+      "TRANSLATION": "Translation",
+      "LANGUAGE": "Language",
+      "SOCIAL_LINKS": "Social Links",
+      "ADD_SOCIAL_LINK": "Add Social Link",
+      "PLATFORM": "Platform",
+      "URL": "URL",
+      "NO_SOCIAL_LINKS": "No social links added yet",
+      "PLATFORMS": {
+        "OTHER": "Other",
+        "FACEBOOK": "Facebook",
+        "WHATSAPP": "WhatsApp",
+        "INSTAGRAM": "Instagram",
+        "LINKEDIN": "LinkedIn",
+        "TELEGRAM": "Telegram",
+        "TWITTER": "Twitter"
+      },
+      "LANGUAGES": {
+        "ENGLISH": "English",
+        "ARABIC": "Arabic"
+      },
+      "MESSAGES": {
+        "CREATED_SUCCESS": "Team member created successfully!",
+        "UPDATED_SUCCESS": "Team member updated successfully!",
+        "DELETED_SUCCESS": "Team member deleted successfully!",
+        "CREATE_ERROR": "Failed to create team member. Please try again.",
+        "UPDATE_ERROR": "Failed to update team member. Please try again.",
+        "DELETE_ERROR": "Failed to delete team member. Please try again.",
+        "LOAD_ERROR": "Failed to load team members. Please refresh the page."
+      }
+    }
+  },
+  "LOGIN": {
+    "TITLE": "Admin Dashboard",
+    "SUBTITLE": "Sign in to access the management panel",
+    "USERNAME": "Username",
+    "USERNAME_PLACEHOLDER": "Enter your username",
+    "USERNAME_REQUIRED_ERROR_MESSAGE": "Username is required",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter your password",
+    "PASSWORD_REQUIRED_ERROR_MESSAGE": "Password is required",
+    "PASSWORD_LENGTH_ERROR_MESSAGE": "Password must be at least 8 characters",
+    "SIGN_IN": "Sign In",
+    "SIGNING_IN": "Signing In...."
   }
 }

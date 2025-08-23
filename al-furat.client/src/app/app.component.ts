@@ -1,6 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import {TeamMemberService} from './services/team-member.service';
+import { Component } from '@angular/core';
+import {LanguageService} from './services';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +8,6 @@ import {TeamMemberService} from './services/team-member.service';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-
+  constructor(private languageService: LanguageService) {
+  }
 }

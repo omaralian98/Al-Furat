@@ -8,30 +8,48 @@ using Microsoft.EntityFrameworkCore;
 namespace Al_Furat.Server.Services;
 
 public class BlogPostService(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor)
-    : GenericService<BlogPost, BlogPostDto>(context, post => Convert(post, httpContextAccessor)), IBlogPostService
+    : IBlogPostService
 {
-    private readonly ApplicationDbContext _context = context;
-
-    public override async Task<List<BlogPostDto>> GetAllAsync()
+    public async Task<List<BlogPostDto>> GetAllAsync()
     {
-        return await DbSet
+        return await context.BlogPosts
             .OrderByDescending(b => b.PublishDate)
             .Select(x => Convert(x, httpContextAccessor))
             .ToListAsync();
     }
 
-    public override async Task<BlogPostDto?> GetByIdAsync(int id)
+    public async Task<BlogPostDto?> GetByIdAsync(int id)
     {
-        var entity = await DbSet
+        var entity = await context.BlogPosts
             .Include(b => b.BlogPostTranslations)
             .FirstOrDefaultAsync(b => b.Id == id);
         
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
+    public Task<BlogPostDto> CreateAsync(BlogPost createDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<BlogPostDto> UpdateAsync(BlogPost updateDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> DeleteAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> ExistsAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<BlogPostDto> AddBlogPostTranslationAsync(int postId, BlogPostTranslation content)
     {
-        var post = await DbSet.FirstOrDefaultAsync(x => x.Id == postId);
+        var post = await context.BlogPosts.FirstOrDefaultAsync(x => x.Id == postId);
         if (post is null)
         {
             throw new ArgumentException("Blog post not found");
@@ -39,15 +57,15 @@ public class BlogPostService(ApplicationDbContext context, IHttpContextAccessor 
         
         
         post.BlogPostTranslations.Add(content);
-        DbSet.Update(post);
-        await _context.SaveChangesAsync();
+        context.BlogPosts.Update(post);
+        await context.SaveChangesAsync();
         
         return Convert(post, httpContextAccessor);
     }
 
     public async Task<bool> RemoveBlogPostTranslationAsync(int postId, int contentId)
     {
-        var post = await DbSet.FirstOrDefaultAsync(x => x.Id == postId);
+        var post = await context.BlogPosts.FirstOrDefaultAsync(x => x.Id == postId);
 
         var content = post?.BlogPostTranslations.FirstOrDefault(c => c.Id == contentId);
         if (content is null)
@@ -56,8 +74,8 @@ public class BlogPostService(ApplicationDbContext context, IHttpContextAccessor 
         }
 
         post?.BlogPostTranslations.Remove(content);
-        DbSet.Update(post!);
-        await _context.SaveChangesAsync();
+        context.BlogPosts.Update(post!);
+        await context.SaveChangesAsync();
         return true;
     }
 

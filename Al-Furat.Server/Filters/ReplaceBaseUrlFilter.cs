@@ -11,8 +11,11 @@ public class ReplaceBaseUrlFilter(IHttpContextAccessor httpContextAccessor) : IA
 {
     public async Task OnResultExecutionAsync(ResultExecutingContext context, ResultExecutionDelegate next)
     {
+        // var baseUrl =
+        //     $"{httpContextAccessor.HttpContext!.Request.Scheme}://{httpContextAccessor.HttpContext.Request.Host}";        
+        
         var baseUrl =
-            $"{httpContextAccessor.HttpContext!.Request.Scheme}://{httpContextAccessor.HttpContext.Request.Host}";
+            $"{httpContextAccessor.HttpContext!.Request.Scheme}://192.168.1.21:{httpContextAccessor.HttpContext.Request.Host.Port}";
 
         if (context.Result is ObjectResult objectResult)
         {

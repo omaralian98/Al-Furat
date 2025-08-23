@@ -8,13 +8,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Al_Furat.Server.Services;
 
 public class GalleryService(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor)
-    : GenericService<GalleryItem, GalleryItemDto>(context, item => Convert(item, httpContextAccessor)), IGalleryService
+    : IGalleryService
 {
-    private readonly ApplicationDbContext _context = context;
-
-    public override async Task<List<GalleryItemDto>> GetAllAsync()
+    public async Task<List<GalleryItemDto>> GetAllAsync()
     {
-        return await DbSet
+        return await context.GalleryItems
             .Include(g => g.SubItems)
             .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
@@ -23,9 +21,9 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
             .ToListAsync();
     }
 
-    public override async Task<GalleryItemDto?> GetByIdAsync(int id)
+    public async Task<GalleryItemDto?> GetByIdAsync(int id)
     {
-        var entity = await DbSet
+        var entity = await context.GalleryItems
             .Include(g => g.SubItems)
             .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
@@ -34,9 +32,29 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
+    public async Task<GalleryItemDto> CreateAsync(GalleryItem createDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<GalleryItemDto> UpdateAsync(GalleryItem updateDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<GalleryItemDto> AddSubItemAsync(int parentId, GalleryItem subItem)
     {
-        var parent = await DbSet
+        var parent = await context.GalleryItems
             .Include(g => g.SubItems)
             .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
@@ -48,14 +66,14 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
         }
 
         parent.SubItems.Add(subItem);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
 
         return Convert(subItem, httpContextAccessor);
     }
 
     public async Task<bool> RemoveSubItemAsync(int parentId, int subItemId)
     {
-        var parent = await DbSet
+        var parent = await context.GalleryItems
             .Include(g => g.SubItems)
             .Include(g => g.GalleryImage)
             .FirstOrDefaultAsync(g => g.Id == parentId);
@@ -67,13 +85,13 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
         }
 
         parent?.SubItems.Remove(subItem);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
         return true;
     }
 
     public async Task<GalleryItemDto> AddGalleryItemTranslationAsync(int itemId, GalleryItemTranslation content)
     {
-        var item = await DbSet
+        var item = await context.GalleryItems
             .Include(g => g.SubItems)
             .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
@@ -85,14 +103,14 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
         }
 
         item.GalleryItemTranslations.Add(content);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
 
         return Convert(item, httpContextAccessor);
     }
 
     public async Task<bool> RemoveGalleryItemTranslationAsync(int itemId, int contentId)
     {
-        var item = await DbSet
+        var item = await context.GalleryItems
             .Include(g => g.SubItems)
             .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
@@ -105,7 +123,7 @@ public class GalleryService(ApplicationDbContext context, IHttpContextAccessor h
         }
 
         item?.GalleryItemTranslations.Remove(content);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
         return true;
     }
 

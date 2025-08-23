@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { WorkProjectService } from '../../services/work-project.service';
-import { GalleryService } from '../../services/gallery.service';
-import { BlogPostService } from '../../services/blog-post.service';
-import { TeamMemberService } from '../../services/team-member.service';
+import {faBriefcase, faImages, faBlog, faUsers, faPlus} from '@fortawesome/free-solid-svg-icons';
+import { DashboardService, DashboardStats } from '../../services';
 
 @Component({
   selector: 'app-dashboard',
@@ -11,7 +9,7 @@ import { TeamMemberService } from '../../services/team-member.service';
   standalone: false
 })
 export class DashboardComponent implements OnInit {
-  stats = {
+  stats: DashboardStats = {
     workProjects: 0,
     galleryItems: 0,
     blogPosts: 0,
@@ -19,12 +17,11 @@ export class DashboardComponent implements OnInit {
   };
 
   isLoading = true;
+  hasError = false;
+  errorMessage = '';
 
   constructor(
-    private workProjectService: WorkProjectService,
-    private galleryService: GalleryService,
-    private blogPostService: BlogPostService,
-    private teamMemberService: TeamMemberService
+    private dashboardService: DashboardService
   ) {}
 
   ngOnInit(): void {
@@ -33,47 +30,31 @@ export class DashboardComponent implements OnInit {
 
   loadStats(): void {
     this.isLoading = true;
+    this.hasError = false;
+    this.errorMessage = '';
 
-    // Load work projects count
-    this.workProjectService.getWorkProjects().subscribe({
-      next: (projects) => {
-        this.stats.workProjects = projects.length;
-      },
-      error: (error) => {
-        console.error('Error loading work projects:', error);
-      }
-    });
-
-    // Load gallery items count
-    this.galleryService.getGalleryItems().subscribe({
-      next: (items) => {
-        this.stats.galleryItems = items.length;
-      },
-      error: (error) => {
-        console.error('Error loading gallery items:', error);
-      }
-    });
-
-    // Load blog posts count
-    this.blogPostService.getBlogPosts().subscribe({
-      next: (posts) => {
-        this.stats.blogPosts = posts.length;
-      },
-      error: (error) => {
-        console.error('Error loading blog posts:', error);
-      }
-    });
-
-    // Load team members count
-    this.teamMemberService.getTeamMembers().subscribe({
-      next: (members) => {
-        this.stats.teamMembers = members.length;
+    this.dashboardService.loadStats().subscribe({
+      next: (stats) => {
+        this.stats = stats;
         this.isLoading = false;
+        this.hasError = false;
       },
       error: (error) => {
-        console.error('Error loading team members:', error);
+        console.error('Error loading dashboard stats:', error);
         this.isLoading = false;
+        this.hasError = true;
+        this.errorMessage = error.message || 'Failed to load dashboard statistics';
       }
     });
   }
+
+  retryLoad(): void {
+    this.loadStats();
+  }
+
+  protected readonly workProjectsIcon = faBriefcase;
+  protected readonly galleryImagesIcon = faImages;
+  protected readonly blogIcon = faBlog;
+  protected readonly usersIcon = faUsers;
+  protected readonly addIcon = faPlus;
 }

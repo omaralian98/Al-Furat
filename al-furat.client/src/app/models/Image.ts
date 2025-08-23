@@ -6,3 +6,9 @@ export interface Image extends BaseEntity {
   contentType: string;
   caption?: string;
 } 
+
+export interface UploadImage {
+  file: File;
+  altText?: string;
+  caption?: string;
+} 

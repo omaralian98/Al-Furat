@@ -2,6 +2,7 @@ using Al_Furat.Server.Data;
 using Al_Furat.Server.Filters;
 using Al_Furat.Server.Interfaces;
 using Al_Furat.Server.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server;
@@ -11,6 +12,13 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        
+        // builder.WebHost.ConfigureKestrel(options =>
+        // {
+        //     options.ListenAnyIP(5000); 
+        //     options.ListenAnyIP(5001, o => o.UseHttps());
+        // });
+        
         builder.AddServiceDefaults();
 
         // Add services to the container.
@@ -49,6 +57,13 @@ public class Program
 
         var app = builder.Build();
 
+        app.UseForwardedHeaders(new ForwardedHeadersOptions
+        {
+            ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                               ForwardedHeaders.XForwardedProto |
+                               ForwardedHeaders.XForwardedHost
+        });
+        
         // Initialize Database
         using (var scope = app.Services.CreateScope())
         {

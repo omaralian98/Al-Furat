@@ -1,22 +1,25 @@
+using Al_Furat.Server.Dtos;
+using Al_Furat.Server.Dtos.TeamMembers;
 using Al_Furat.Server.Interfaces;
 using Al_Furat.Server.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 namespace Al_Furat.Server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class TeamMembersController(ITeamMemberService teamMemberService) : ControllerBase
+public class TeamMembersController(ITeamMemberService teamMemberService, ILogger<TeamMembersController> logger) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<TeamMember>>> GetTeamMembers()
+    public async Task<ActionResult<IEnumerable<TeamMemberDto>>> GetTeamMembers()
     {
         var members = await teamMemberService.GetAllAsync();
         return Ok(members);
     }
     
     [HttpGet("{id}")]
-    public async Task<ActionResult<TeamMember>> GetTeamMember(int id)
+    public async Task<ActionResult<TeamMemberDto>> GetTeamMember(int id)
     {
         var member = await teamMemberService.GetByIdAsync(id);
         if (member is null)
@@ -28,21 +31,16 @@ public class TeamMembersController(ITeamMemberService teamMemberService) : Contr
     }
 
     [HttpPost]
-    public async Task<ActionResult<TeamMember>> CreateTeamMember(TeamMember member)
+    public async Task<ActionResult<TeamMemberDto>> CreateTeamMember([FromForm] CreateTeamMemberDto createDto)
     {
-        var createdMember = await teamMemberService.CreateAsync(member);
+        var createdMember = await teamMemberService.CreateAsync(createDto);
         return CreatedAtAction(nameof(GetTeamMember), new { id = createdMember.Id }, createdMember);
     }
 
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateTeamMember(int id, TeamMember member)
+    [HttpPut]
+    public async Task<IActionResult> UpdateTeamMember([FromForm] UpdateTeamMemberDto updateDto)
     {
-        if (id != member.Id)
-        {
-            return BadRequest();
-        }
-
-        var updatedMember = await teamMemberService.UpdateAsync(member);
+        var updatedMember = await teamMemberService.UpdateAsync(updateDto);
         return Ok(updatedMember);
     }
 
@@ -59,7 +57,7 @@ public class TeamMembersController(ITeamMemberService teamMemberService) : Contr
     }
 
     [HttpPost("{id}/localized-content")]
-    public async Task<ActionResult<TeamMember>> AddTeamMemberTranslation(int id, TeamMemberTranslation content)
+    public async Task<ActionResult<TeamMemberDto>> AddTeamMemberTranslation(int id, TeamMemberTranslation content)
     {
         try
         {

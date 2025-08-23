@@ -1,74 +1,87 @@
 <div class="dashboard-overview">
   <div class="welcome-section">
-    <h1>Welcome to Al-Furat Admin Dashboard</h1>
-    <p>Manage your website content and monitor your data</p>
+    <h1>{{'DASHBOARD.HOME.WELCOME_TITLE' | translate}}</h1>
+    <p>{{'DASHBOARD.HOME.WELCOME_SUBTITLE' | translate}}</p>
   </div>
 
-  <div class="stats-grid" *ngIf="!isLoading">
+  <!-- Stats Grid - Show when not loading and no errors -->
+  <div class="stats-grid" *ngIf="!isLoading && !hasError">
     <div class="stat-card">
       <div class="stat-icon work-projects">
-        <i class="fas fa-briefcase"></i>
+        <fa-icon class="icon" [icon]="workProjectsIcon"></fa-icon>
       </div>
       <div class="stat-content">
         <h3>{{ stats.workProjects }}</h3>
-        <p>Work Projects</p>
+        <p>{{"DASHBOARD.WORK_PROJECTS" | translate}}</p>
       </div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon gallery">
-        <i class="fas fa-images"></i>
+        <fa-icon class="icon" [icon]="galleryImagesIcon"></fa-icon>
       </div>
       <div class="stat-content">
         <h3>{{ stats.galleryItems }}</h3>
-        <p>Gallery Items</p>
+        <p>{{"DASHBOARD.GALLERY_ITEMS" | translate}}</p>
       </div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon blog">
-        <i class="fas fa-blog"></i>
+        <fa-icon class="icon" [icon]="blogIcon"></fa-icon>
       </div>
       <div class="stat-content">
         <h3>{{ stats.blogPosts }}</h3>
-        <p>Blog Posts</p>
+        <p>{{"DASHBOARD.BLOG_POSTS" | translate}}</p>
       </div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon team">
-        <i class="fas fa-users"></i>
+        <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
       </div>
       <div class="stat-content">
         <h3>{{ stats.teamMembers }}</h3>
-        <p>Team Members</p>
+        <p>{{"DASHBOARD.TEAM_MEMBERS" | translate}}</p>
       </div>
     </div>
   </div>
 
+  <!-- Loading State -->
   <div class="loading-spinner" *ngIf="isLoading">
     <div class="spinner"></div>
-    <p>Loading dashboard data...</p>
+    <p>{{"COMMON.LOADING" | translate}}</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="hasError">
+    <fa-icon class="icon" [icon]="workProjectsIcon"></fa-icon>
+    <h3>{{'COMMON.ERROR' | translate}}</h3>
+    <p>{{ errorMessage }}</p>
+    <button class="retry-button" (click)="retryLoad()">
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{'COMMON.RETRY' | translate}}
+    </button>
   </div>
 
   <div class="quick-actions">
-    <h2>Quick Actions</h2>
+    <h2>{{'DASHBOARD.HOME.QUICK_ACTIONS' | translate}}</h2>
     <div class="actions-grid">
       <a routerLink="/dashboard/work-projects" class="action-card">
-        <i class="fas fa-plus"></i>
-        <span>Add Work Project</span>
+        <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+        <span>{{"COMMON.ADD" | translate}} {{"DASHBOARD.WORK_PROJECT" | translate}}</span>
       </a>
       <a routerLink="/dashboard/gallery" class="action-card">
-        <i class="fas fa-plus"></i>
-        <span>Add Gallery Item</span>
+        <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+        <span>{{"COMMON.ADD" | translate}} {{"DASHBOARD.GALLERY_ITEM" | translate}}</span>
       </a>
       <a routerLink="/dashboard/blog" class="action-card">
-        <i class="fas fa-plus"></i>
-        <span>Add Blog Post</span>
+        <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+        <span>{{"COMMON.ADD" | translate}} {{"DASHBOARD.BLOG_POSTS" | translate}}</span>
       </a>
       <a routerLink="/dashboard/team" class="action-card">
-        <i class="fas fa-plus"></i>
-        <span>Add Team Member</span>
+        <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+        <span>{{"COMMON.ADD" | translate}} {{"DASHBOARD.TEAM_MEMBER" | translate}}</span>
       </a>
     </div>
   </div>

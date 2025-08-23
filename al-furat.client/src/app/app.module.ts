@@ -52,6 +52,9 @@ import { BlogPostService } from './services/blog-post.service';
 import { GalleryService } from './services/gallery.service';
 import { AuthService } from './services/auth.service';
 import { SafeUrlPipe } from './pages/work-view/safe-url.pipe';
+import { ToastComponent } from './components/toast/toast.component';
+import { ToastService } from './services/toast.service';
+import { DashboardService } from './services/dashboard.service';
 
 @NgModule({
   declarations: [
@@ -89,7 +92,8 @@ import { SafeUrlPipe } from './pages/work-view/safe-url.pipe';
     WorkProjectsComponent,
     DashboardGalleryComponent,
     DashboardBlogComponent,
-    DashboardTeamComponent
+    DashboardTeamComponent,
+    ToastComponent
   ],
   imports: [
     BrowserModule,
@@ -108,7 +112,9 @@ import { SafeUrlPipe } from './pages/work-view/safe-url.pipe';
     WorkProjectService,
     BlogPostService,
     GalleryService,
-    AuthService
+    AuthService,
+    ToastService,
+    DashboardService
   ],
   bootstrap: [AppComponent]
 })

@@ -1,37 +1,37 @@
 <div class="login-container">
   <div class="login-card">
     <div class="login-header">
-      <h1>Admin Dashboard</h1>
-      <p>Sign in to access the management panel</p>
+      <h1>{{'LOGIN.TITLE' | translate}}</h1>
+      <p>{{'LOGIN.SUBTITLE' | translate}}</p>
     </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
       <div class="form-group">
-        <label for="username">Username</label>
+        <label for="username">{{'LOGIN.USERNAME' | translate}}</label>
         <input
           type="text"
           id="username"
           formControlName="username"
-          placeholder="Enter your username"
+          [placeholder]="'LOGIN.USERNAME_PLACEHOLDER' | translate"
           [class.error]="username?.invalid && username?.touched"
         />
         <div class="error-message" *ngIf="username?.invalid && username?.touched">
-          <span *ngIf="username?.errors?.['required']">Username is required</span>
+          <span *ngIf="username?.errors?.['required']">{{'LOGIN.USERNAME_REQUIRED_ERROR_MESSAGE' | translate}}</span>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="password">Password</label>
+        <label for="password">{{'LOGIN.PASSWORD' | translate}}</label>
         <input
           type="password"
           id="password"
           formControlName="password"
-          placeholder="Enter your password"
+          [placeholder]="'LOGIN.PASSWORD_PLACEHOLDER' | translate"
           [class.error]="password?.invalid && password?.touched"
         />
         <div class="error-message" *ngIf="password?.invalid && password?.touched">
-          <span *ngIf="password?.errors?.['required']">Password is required</span>
-          <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+          <span *ngIf="password?.errors?.['required']">{{'LOGIN.PASSWORD_REQUIRED_ERROR_MESSAGE' | translate}}</span>
+          <span *ngIf="password?.errors?.['minlength']">{{'LOGIN.PASSWORD_LENGTH_ERROR_MESSAGE' | translate}}</span>
         </div>
       </div>
 
@@ -44,14 +44,14 @@
         [disabled]="loginForm.invalid || isLoading"
         class="login-button"
       >
-        <span *ngIf="!isLoading">Sign In</span>
-        <span *ngIf="isLoading">Signing In...</span>
+        <span *ngIf="!isLoading">{{'LOGIN.SIGN_IN' | translate}}</span>
+        <span *ngIf="isLoading">{{'LOGIN.SINGING_IN' | translate}}</span>
       </button>
     </form>
 
-    <div class="login-footer">
-      <p>footer place holder</p>
-    </div>
+<!--    <div class="login-footer">-->
+<!--      <p>footer place holder</p>-->
+<!--    </div>-->
   </div>
 </div>
 

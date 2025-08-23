@@ -26,13 +26,30 @@
       "MONTHS": "شهور",
       "DAY": "يوم",
       "DAYS": "ايام"
+    },
+    "RETRY": "اعد المحاولة",
+    "ENTER": "أدخل",
+    "ADD": "أضف",
+    "EDIT": "تعديل",
+    "DELETE": "حذف",
+    "REMOVE": "إزالة",
+    "UPDATE": "تحديث",
+    "CANCEL": "إلغاء",
+    "CONFIRM": "تأكيد",
+    "CREATE": "إنشاء",
+    "SAVING": "جاري الحفظ...",
+    "TOAST": {
+      "SUCCESS": "نجح",
+      "ERROR": "خطأ",
+      "WARNING": "تحذير",
+      "INFO": "معلومات"
     }
   },
   "NAVIGATION": {
     "HOME": "الرئيسية",
     "ABOUT": "حولنا",
     "GALLERY": "المعرض",
-    "WORK": "أعمالنا",
+    "OUR_WORK": "أعمالنا",
     "BLOG": "المدونة",
     "TEAM": "فريق",
     "CONTACT": "تواصل معنا"
@@ -165,5 +182,83 @@
     "ADDRESS": "دمشق، سوريا",
     "PHONE": "+963 11 123 4567",
     "EMAIL": "info@al-furat.com"
+  },
+  "DASHBOARD": {
+    "DASHBOARD": "لوحة التحكم",
+    "TEAM_MEMBERS": "اعضاء الفريق",
+    "USERS": "المستخدمين",
+    "LOGOUT": "تسجيل خروج",
+    "WELCOME": "مرحبا",
+    "WORK_PROJECTS": "مشاريع أعمال",
+    "GALLERY_ITEMS": "صور بالمعرض",
+    "BLOG_POSTS": "منشورات في المدونة",
+    "TEAM_MEMBER": "عضو فريق",
+    "WORK_PROJECT": "مشروع أعمال",
+    "GALLERY_ITEM": "صورة بالمعرض",
+    "BLOG_POST": "منشور في المدونة",
+    "HOME": {
+      "WELCOME_TITLE": "مرحبا بك في لوحة التحكم الخاصة بموقع الفرات للشرقيات",
+      "WELCOME_SUBTITLE": "تحكم بمحتوى الموقع وراقب البيانات",
+      "QUICK_ACTIONS": "إجراءات سريعة"
+    },
+    "TEAM": {
+      "TITLE": "إدارة معلومات الفريق",
+      "ADD_NEW_MEMBER": "إضف عضو للفريق",
+      "EDIT_MEMBER": "تعديل العضو",
+      "NO_TEAM_TITLE": "لا يوجد إعضاء",
+      "NO_TEAM_SUBTITLE": "ابدأ بإضافة أول عضو.",
+      "NO_TEAM_BUTTON": "أضف أول عضو",
+      "NAME": "الأسم",
+      "ROLE": "الوظيفة",
+      "BIO": "السيرة الذاتية",
+      "EMAIL": "الإيميل",
+      "PHONE": "رقم الهاتف",
+      "PROFILE_IMAGE": "صورة الملف الشخصي",
+      "UPLOAD_IMAGE": "رفع صورة",
+      "TRANSLATIONS": "الترجمات",
+      "ADD_TRANSLATION": "إضافة ترجمة",
+      "TRANSLATION": "ترجمة",
+      "LANGUAGE": "اللغة",
+      "SOCIAL_LINKS": "روابط التواصل الاجتماعي",
+      "ADD_SOCIAL_LINK": "إضافة رابط تواصل اجتماعي",
+      "PLATFORM": "المنصة",
+      "URL": "الرابط",
+      "NO_SOCIAL_LINKS": "لم يتم إضافة روابط تواصل اجتماعي بعد",
+      "PLATFORMS": {
+        "OTHER": "أخرى",
+        "FACEBOOK": "فيسبوك",
+        "WHATSAPP": "واتساب",
+        "INSTAGRAM": "إنستغرام",
+        "LINKEDIN": "لينكد إن",
+        "TELEGRAM": "تليجرام",
+        "TWITTER": "تويتر"
+      },
+      "LANGUAGES": {
+        "ENGLISH": "الإنجليزية",
+        "ARABIC": "العربية"
+      },
+      "MESSAGES": {
+        "CREATED_SUCCESS": "تم إنشاء عضو الفريق بنجاح!",
+        "UPDATED_SUCCESS": "تم تحديث عضو الفريق بنجاح!",
+        "DELETED_SUCCESS": "تم حذف عضو الفريق بنجاح!",
+        "CREATE_ERROR": "فشل في إنشاء عضو الفريق. يرجى المحاولة مرة أخرى.",
+        "UPDATE_ERROR": "فشل في تحديث عضو الفريق. يرجى المحاولة مرة أخرى.",
+        "DELETE_ERROR": "فشل في حذف عضو الفريق. يرجى المحاولة مرة أخرى.",
+        "LOAD_ERROR": "فشل في تحميل أعضاء الفريق. يرجى تحديث الصفحة."
+      }
+    }
+  },
+  "LOGIN": {
+    "TITLE": "لوحة تحكم المسؤول",
+    "SUBTITLE": "سجل دخول لتتمكن من الوصول إلى لوحة الأدارة",
+    "USERNAME": "اسم المستخدم",
+    "USERNAME_PLACEHOLDER": "أدخل اسم المستخدم",
+    "USERNAME_REQUIRED_ERROR_MESSAGE": "اسم المستخدم مطلوب",
+    "PASSWORD": "كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "أدخل كلمة المرور",
+    "PASSWORD_REQUIRED_ERROR_MESSAGE": "كلمة المرور مطلوبة",
+    "PASSWORD_LENGTH_ERROR_MESSAGE": "كلمة السر يجب أن تكون أطول من 8 أحرف",
+    "SIGN_IN": "سجل دخول",
+    "SIGNING_IN": "جاري تسجيل الدخول"
   }
 }

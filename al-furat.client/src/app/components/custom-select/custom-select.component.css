@@ -26,6 +26,13 @@
   gap: 10px;
 }
 
+.custom-select.icon-only .selected {
+  padding: 0;
+  width: 35px;
+  height: 35px;
+  justify-content: center;
+}
+
 img {
   width: 35px;
   height: auto;

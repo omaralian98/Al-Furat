@@ -11,6 +11,7 @@ public class BlogPostsController(IBlogPostService blogPostService) : ControllerB
     [HttpGet]
     public async Task<ActionResult<List<BlogPost>>> GetBlogPosts()
     {
+        return BadRequest();
         var posts = await blogPostService.GetAllAsync();
         return Ok(posts);
     }

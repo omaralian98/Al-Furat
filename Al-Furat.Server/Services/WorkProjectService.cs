@@ -8,13 +8,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Al_Furat.Server.Services;
 
 public class WorkProjectService(ApplicationDbContext context, IImageService imageService, IHttpContextAccessor httpContextAccessor)
-    : GenericService<WorkProject, WorkProjectDto>(context, project => Convert(project, httpContextAccessor)), IWorkProjectService
+    : IWorkProjectService
 {
-    private readonly ApplicationDbContext _context = context;
-
-    public override async Task<List<WorkProjectDto>> GetAllAsync()
+    public async Task<List<WorkProjectDto>> GetAllAsync()
     {
-        return await DbSet
+        return await context.WorkProjects
             .Include(w => w.MainImage)
             .Include(w => w.WorkProjectTranslations)
                 .ThenInclude(t => t.WorkProjectContent)
@@ -24,9 +22,9 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
             .ToListAsync();
     }
 
-    public override async Task<WorkProjectDto?> GetByIdAsync(int id)
+    public async Task<WorkProjectDto?> GetByIdAsync(int id)
     {
-        var entity = await DbSet
+        var entity = await context.WorkProjects
             .Include(w => w.MainImage)
             .Include(w => w.WorkProjectTranslations)
                 .ThenInclude(t => t.WorkProjectContent)
@@ -37,9 +35,29 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
+    public async Task<WorkProjectDto> CreateAsync(WorkProject createDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<WorkProjectDto> UpdateAsync(WorkProject updateDto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<bool> ExistsAsync(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<WorkProjectDto> AddWorkProjectTranslationAsync(int projectId, WorkProjectTranslation content)
     {
-        var project = await DbSet
+        var project = await context.WorkProjects
             .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
@@ -49,14 +67,14 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
         }
 
         project.WorkProjectTranslations.Add(content);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
 
         return Convert(project, httpContextAccessor);
     }
 
     public async Task<bool> RemoveWorkProjectTranslationAsync(int projectId, int contentId)
     {
-        var project = await DbSet
+        var project = await context.WorkProjects
             .Include(w => w.MainImage)
             .FirstOrDefaultAsync(w => w.Id == projectId);
 
@@ -67,7 +85,7 @@ public class WorkProjectService(ApplicationDbContext context, IImageService imag
         }
 
         project?.WorkProjectTranslations.Remove(content);
-        await _context.SaveChangesAsync();
+        await context.SaveChangesAsync();
         return true;
     }
 

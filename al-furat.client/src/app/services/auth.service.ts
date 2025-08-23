@@ -77,7 +77,7 @@ export class AuthService {
   private checkAuthStatus(): void {
     const token = localStorage.getItem('auth_token');
     const user = localStorage.getItem('current_user');
-    
+
     if (token && user) {
       this.isAuthenticatedSubject.next(true);
       this.currentUserSubject.next(JSON.parse(user));

@@ -1,0 +1,23 @@
+<div class="toast-container">
+  <div
+    *ngFor="let toast of toasts"
+    [class]="getToastClass(toast.type)"
+    class="toast-item"
+  >
+    <div class="toast-content">
+      <i [class]="getIconClass(toast.type)" class="toast-icon"></i>
+      <div class="toast-message">
+        <div class="toast-title" *ngIf="toast.title">{{ toast.title }}</div>
+        <div class="toast-text">{{ toast.message }}</div>
+      </div>
+      <button
+        class="toast-close"
+        (click)="removeToast(toast.id)"
+        aria-label="Close toast"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="toast-progress" *ngIf="(toast.duration && toast.duration > 0)"></div>
+  </div>
+</div>

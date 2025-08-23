@@ -1,87 +1,211 @@
 <div class="team-container">
   <div class="page-header">
-    <h1>Team Members Management</h1>
+    <h1>{{'DASHBOARD.TEAM.TITLE' | translate}}</h1>
     <button class="add-button" (click)="showAddMemberForm()">
-      <i class="fas fa-plus"></i>
-      Add New Member
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{'DASHBOARD.TEAM.ADD_NEW_MEMBER' | translate}}
     </button>
   </div>
 
   <!-- Add/Edit Form -->
-  <div class="form-overlay" *ngIf="showAddForm">
-    <div class="form-modal">
+  <div class="form-overlay" (click)="cancelForm()" *ngIf="showAddForm">
+    <div class="form-modal no-scrollbar" onclick="event.stopImmediatePropagation()">
       <div class="form-header">
-        <h2>{{ editingMember ? 'Edit Team Member' : 'Add New Team Member' }}</h2>
+        <h2>{{ (editingMember ? 'DASHBOARD.TEAM.EDIT_MEMBER' : 'DASHBOARD.TEAM.ADD_NEW_MEMBER') | translate }}</h2>
         <button class="close-button" (click)="cancelForm()">
-          <i class="fas fa-times"></i>
+          <fa-icon class="icon" [icon]="closeIcon"></fa-icon>
         </button>
       </div>
 
+      <!-- Form Errors -->
+      <div class="form-errors" *ngIf="formErrors.length > 0">
+        <div class="error-item" *ngFor="let error of formErrors">
+          {{ error }}
+        </div>
+      </div>
+
       <form class="team-form" (ngSubmit)="saveMember()">
+        <!-- Profile Image Upload -->
         <div class="form-group">
-          <label for="name">Name *</label>
-          <input
-            type="text"
-            id="name"
-            [(ngModel)]="newMember.name"
-            name="name"
-            required
-            placeholder="Enter member name"
-          />
+          <label>{{'DASHBOARD.TEAM.PROFILE_IMAGE' | translate}}</label>
+                  <div class="image-upload-container">
+          <div class="current-image" *ngIf="imagePreviewUrl">
+            <img [src]="imagePreviewUrl" alt="Profile Image" />
+            <button type="button" class="remove-image-btn" (click)="removeProfileImage()">
+              <fa-icon [icon]="closeIcon"></fa-icon>
+            </button>
+          </div>
+          <div class="upload-area" *ngIf="!imagePreviewUrl">
+              <input 
+                type="file" 
+                id="profileImage" 
+                accept="image/*" 
+                (change)="onImageUpload($event)"
+                style="display: none;"
+              />
+              <label for="profileImage" class="upload-label">
+                <fa-icon [icon]="uploadIcon"></fa-icon>
+                <span>{{'DASHBOARD.TEAM.UPLOAD_IMAGE' | translate}}</span>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="role">Role *</label>
-          <input
-            type="text"
-            id="role"
-            [(ngModel)]="newMember.role"
-            name="role"
-            required
-            placeholder="Enter member role"
-          />
+        <!-- Contact Information -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">{{'DASHBOARD.TEAM.EMAIL' | translate}} *</label>
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="newMember.email"
+              name="email"
+              required
+              placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.EMAIL' | translate}}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">{{'DASHBOARD.TEAM.PHONE' | translate}}</label>
+            <input
+              type="tel"
+              id="phone"
+              [(ngModel)]="newMember.phone"
+              name="phone"
+              placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.PHONE' | translate}}"
+            />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="bio">Bio</label>
-          <textarea
-            id="bio"
-            [(ngModel)]="newMember.bio"
-            name="bio"
-            rows="4"
-            placeholder="Enter member bio"
-          ></textarea>
+        <!-- Translations Section -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>{{'DASHBOARD.TEAM.TRANSLATIONS' | translate}}</h3>
+            <button type="button" class="add-translation-btn" (click)="addTranslation()">
+              <fa-icon [icon]="addIcon"></fa-icon>
+              {{'DASHBOARD.TEAM.ADD_TRANSLATION' | translate}}
+            </button>
+          </div>
+          
+          <div class="translations-container">
+            <div class="translation-item" *ngFor="let translation of newMember.translations; let i = index">
+              <div class="translation-header">
+                <h4>{{'DASHBOARD.TEAM.TRANSLATION' | translate}} {{ i + 1 }}</h4>
+                <button 
+                  type="button" 
+                  class="remove-translation-btn" 
+                  (click)="removeTranslation(i)"
+                  *ngIf="newMember.translations!.length > 1"
+                >
+                  <fa-icon [icon]="closeIcon"></fa-icon>
+                </button>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.LANGUAGE' | translate}}</label>
+                  <select [(ngModel)]="translation.languageCode" [name]="'lang_' + i">
+                    <option [value]="LanguageCode.En">{{'DASHBOARD.TEAM.LANGUAGES.ENGLISH' | translate}}</option>
+                    <option [value]="LanguageCode.Ar">{{'DASHBOARD.TEAM.LANGUAGES.ARABIC' | translate}}</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.NAME' | translate}} *</label>
+                  <input
+                    type="text"
+                    [(ngModel)]="translation.name"
+                    [name]="'name_' + i"
+                    required
+                    placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.NAME' | translate}}"
+                  />
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.ROLE' | translate}}</label>
+                  <input
+                    type="text"
+                    [(ngModel)]="translation.role"
+                    [name]="'role_' + i"
+                    placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.ROLE' | translate}}"
+                  />
+                </div>
+                
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.BIO' | translate}}</label>
+                  <textarea
+                    [(ngModel)]="translation.bio"
+                    [name]="'bio_' + i"
+                    rows="3"
+                    placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.BIO' | translate}}"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="email">Email *</label>
-          <input
-            type="email"
-            id="email"
-            [(ngModel)]="newMember.email"
-            name="email"
-            required
-            placeholder="Enter member email"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="phone">Phone</label>
-          <input
-            type="tel"
-            id="phone"
-            [(ngModel)]="newMember.phone"
-            name="phone"
-            placeholder="Enter member phone"
-          />
+        <!-- Social Links Section -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>{{'DASHBOARD.TEAM.SOCIAL_LINKS' | translate}}</h3>
+            <button type="button" class="add-social-btn" (click)="addSocialLink()">
+              <fa-icon [icon]="linkIcon"></fa-icon>
+              {{'DASHBOARD.TEAM.ADD_SOCIAL_LINK' | translate}}
+            </button>
+          </div>
+          
+          <div class="social-links-container">
+            <div class="social-link-item" *ngFor="let link of newMember.socialLinks; let i = index">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.PLATFORM' | translate}}</label>
+                  <select [(ngModel)]="link.platform" [name]="'platform_' + i">
+                    <option [value]="Platform.Other">{{'DASHBOARD.TEAM.PLATFORMS.OTHER' | translate}}</option>
+                    <option [value]="Platform.Facebook">{{'DASHBOARD.TEAM.PLATFORMS.FACEBOOK' | translate}}</option>
+                    <option [value]="Platform.WhatsApp">{{'DASHBOARD.TEAM.PLATFORMS.WHATSAPP' | translate}}</option>
+                    <option [value]="Platform.Instagram">{{'DASHBOARD.TEAM.PLATFORMS.INSTAGRAM' | translate}}</option>
+                    <option [value]="Platform.LinkedIn">{{'DASHBOARD.TEAM.PLATFORMS.LINKEDIN' | translate}}</option>
+                    <option [value]="Platform.Telegram">{{'DASHBOARD.TEAM.PLATFORMS.TELEGRAM' | translate}}</option>
+                    <option [value]="Platform.Twitter">{{'DASHBOARD.TEAM.PLATFORMS.TWITTER' | translate}}</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label>{{'DASHBOARD.TEAM.URL' | translate}}</label>
+                  <input
+                    type="url"
+                    [(ngModel)]="link.url"
+                    [name]="'url_' + i"
+                    placeholder="https://..."
+                  />
+                </div>
+                
+                <button 
+                  type="button" 
+                  class="remove-social-btn" 
+                  (click)="removeSocialLink(i)"
+                >
+                  <fa-icon [icon]="closeIcon"></fa-icon>
+                </button>
+              </div>
+            </div>
+            
+            <div class="empty-social-links" *ngIf="newMember.socialLinks!.length === 0">
+              <p>{{'DASHBOARD.TEAM.NO_SOCIAL_LINKS' | translate}}</p>
+            </div>
+          </div>
         </div>
 
         <div class="form-actions">
-          <button type="button" class="cancel-button" (click)="cancelForm()">
-            Cancel
+          <button type="button" class="cancel-button" (click)="cancelForm()" [disabled]="isSubmitting">
+            {{'COMMON.CANCEL' | translate}}
           </button>
-          <button type="submit" class="save-button">
-            {{ editingMember ? 'Update' : 'Create' }} Member
+          <button type="submit" class="save-button" [disabled]="isSubmitting">
+            <span *ngIf="!isSubmitting">{{ (editingMember ? 'COMMON.UPDATE' : 'COMMON.CREATE') | translate }}</span>
+            <span *ngIf="isSubmitting">{{'COMMON.SAVING' | translate}}</span>
           </button>
         </div>
       </form>
@@ -89,44 +213,64 @@
   </div>
 
   <!-- Team Members List -->
-  <div class="team-content" *ngIf="!isLoading">
+  <div class="team-content" *ngIf="!isLoading && !hasError">
     <div class="team-grid" *ngIf="teamMembers.length > 0">
       <div class="team-card" *ngFor="let member of teamMembers">
-        <div class="team-image">
-          <img [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'" [alt]="member.name" />
-
+        <div class="team-image-container">
+          <figure class="team-image">
+            <img loading="lazy" class="main-image cover-effect" [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'"
+                 [alt]="member.name || 'Member Name'"/>
+            <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'"
+                 [alt]="member.name || 'Member Name'"/>
+          </figure>
         </div>
-        
+
         <div class="team-content">
           <h3 class="team-name">{{ member.name }}</h3>
-          <p class="team-role">{{ member.role }}</p>
-          <p class="team-bio">{{ member.bio }}</p>
-          <div class="team-contact">
-            <span class="contact-info">{{ member.email }}</span>
-            <span class="contact-info" *ngIf="member.phone">{{ member.phone }}</span>
-          </div>
+          <p class="team-role" *ngIf="member.role">{{ member.role }}</p>
+          <p class="team-bio" *ngIf="member.bio">{{ member.bio }}</p>
           
+          <div class="team-contact">
+            <span class="contact-info" *ngIf="member.email">
+              <strong>Email:</strong> {{ member.email }}
+            </span>
+            <span class="contact-info" *ngIf="member.phone">
+              <strong>Phone:</strong> {{ member.phone }}
+            </span>
+          </div>
+
+          <!-- Social Links Display -->
+          <div class="team-social-links" *ngIf="member.socialLinks && member.socialLinks.length > 0">
+            <div class="social-link" *ngFor="let link of member.socialLinks">
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                <fa-icon [icon]="globeIcon"></fa-icon>
+                {{ getPlatformName(link.platform) }}
+              </a>
+            </div>
+          </div>
+
           <div class="team-actions">
             <button class="edit-button" (click)="showEditMemberForm(member)">
-              <i class="fas fa-edit"></i>
-              Edit
+              <fa-icon class="icon" [icon]="editIcon"></fa-icon>
+              {{'COMMON.EDIT' | translate}}
             </button>
             <button class="delete-button" (click)="deleteMember(member.id!)">
-              <i class="fas fa-trash"></i>
-              Delete
+              <fa-icon class="icon" [icon]="deleteIcon"></fa-icon>
+              {{'COMMON.DELETE' | translate}}
             </button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Empty State - No team members found -->
     <div class="empty-state" *ngIf="teamMembers.length === 0">
-      <i class="fas fa-users"></i>
-      <h3>No Team Members Found</h3>
-      <p>Get started by adding your first team member.</p>
+      <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+      <h3>{{'DASHBOARD.TEAM.NO_TEAM_TITLE' | translate}}</h3>
+      <p>{{'DASHBOARD.TEAM.NO_TEAM_SUBTITLE' | translate}}</p>
       <button class="add-button" (click)="showAddMemberForm()">
-        <i class="fas fa-plus"></i>
-        Add Your First Member
+        <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+        {{'DASHBOARD.TEAM.NO_TEAM_BUTTON' | translate}}
       </button>
     </div>
   </div>
@@ -134,6 +278,17 @@
   <!-- Loading State -->
   <div class="loading-spinner" *ngIf="isLoading">
     <div class="spinner"></div>
-    <p>Loading team members...</p>
+    <p>{{'COMMON.LOADING' | translate}}</p>
+  </div>
+
+  <!-- Error State - API not responding -->
+  <div class="error-state" *ngIf="hasError">
+    <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+    <h3>{{'COMMON.ERROR' | translate}}</h3>
+    <p>{{ errorMessage }}</p>
+    <button class="retry-button" (click)="retryLoad()">
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{'COMMON.RETRY' | translate}}
+    </button>
   </div>
 </div>
