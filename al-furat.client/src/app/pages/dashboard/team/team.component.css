@@ -3,10 +3,6 @@
   margin: 0 auto;
 }
 
-.team-form {
-  padding: 30px;
-}
-
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

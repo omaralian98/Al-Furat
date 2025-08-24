@@ -1,60 +1,65 @@
-import { HttpClientModule } from '@angular/common/http';
-import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {HttpClientModule} from '@angular/common/http';
+import {NgModule} from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {NgxMasonryModule} from 'ngx-masonry';
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { HeaderComponent } from './components/header/header.component';
-import { LogoComponent } from './components/logo/logo.component';
-import { HomeComponent } from './pages/home/home.component';
-import { AboutComponent } from './pages/about/about.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { ButtonComponent } from './components/button/button.component';
-import { NavigationComponent } from './components/navigation/navigation.component';
-import { NavigationItemComponent } from './components/navigation-item/navigation-item.component';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { HeroComponent } from './components/hero/hero.component';
-import { CtaComponent } from './components/cta/cta.component';
-import { AppLocalizationModule } from './app-localization-module';
-import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
-import { ContactComponent } from './pages/contact/contact.component';
-import { TeamComponent } from './pages/team/team.component';
-import { GalleryComponent } from './pages/gallery/gallery.component';
-import { WorkComponent } from './pages/work/work.component';
-import { WorkViewComponent } from './pages/work-view/work-view.component';
-import { BlogComponent } from './pages/blog/blog.component';
-import { NotfoundComponent } from './pages/notfound/notfound.component';
-import { BannerComponent } from './components/banner/banner.component';
-import { CustomSelectComponent } from './components/custom-select/custom-select.component';
-import { CustomSelectItemComponent } from './components/custom-select-item/custom-select-item.component';
-import { DefaultLayoutComponent } from './layouts/default-layout/default-layout.component';
-import { OurTeamComponent } from './components/our-team/our-team.component';
-import { OurTeamCardComponent } from './components/our-team-card/our-team-card.component';
-import { UnderConstructionComponent } from './pages/under-construction/under-construction.component';
-import { GalleryItemComponent } from './components/gallery-item/gallery-item.component';
+import {AppRoutingModule} from './app-routing.module';
+import {AppComponent} from './app.component';
+import {HeaderComponent} from './components/header/header.component';
+import {LogoComponent} from './components/logo/logo.component';
+import {HomeComponent} from './pages/home/home.component';
+import {AboutComponent} from './pages/about/about.component';
+import {FooterComponent} from './components/footer/footer.component';
+import {ButtonComponent} from './components/button/button.component';
+import {NavigationComponent} from './components/navigation/navigation.component';
+import {NavigationItemComponent} from './components/navigation-item/navigation-item.component';
+import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
+import {HeroComponent} from './components/hero/hero.component';
+import {CtaComponent} from './components/cta/cta.component';
+import {AppLocalizationModule} from './app-localization-module';
+import {LanguageSwitcherComponent} from './components/language-switcher/language-switcher.component';
+import {ContactComponent} from './pages/contact/contact.component';
+import {TeamComponent} from './pages/team/team.component';
+import {GalleryComponent} from './pages/gallery/gallery.component';
+import {WorkComponent} from './pages/work/work.component';
+import {WorkViewComponent} from './pages/work-view/work-view.component';
+import {BlogComponent} from './pages/blog/blog.component';
+import {NotfoundComponent} from './pages/notfound/notfound.component';
+import {BannerComponent} from './components/banner/banner.component';
+import {CustomSelectComponent} from './components/custom-select/custom-select.component';
+import {CustomSelectItemComponent} from './components/custom-select-item/custom-select-item.component';
+import {DefaultLayoutComponent} from './layouts/default-layout/default-layout.component';
+import {OurTeamComponent} from './components/our-team/our-team.component';
+import {OurTeamCardComponent} from './components/our-team-card/our-team-card.component';
+import {UnderConstructionComponent} from './pages/under-construction/under-construction.component';
+import {GalleryItemComponent} from './components/gallery-item/gallery-item.component';
 
 // Dashboard Components
-import { LoginComponent } from './pages/login/login.component';
-import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-layout.component';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { WorkProjectsComponent } from './pages/dashboard/work-projects/work-projects.component';
-import { GalleryComponent as DashboardGalleryComponent } from './pages/dashboard/gallery/gallery.component';
-import { BlogComponent as DashboardBlogComponent } from './pages/dashboard/blog/blog.component';
-import { TeamComponent as DashboardTeamComponent } from './pages/dashboard/team/team.component';
+import {LoginComponent} from './pages/login/login.component';
+import {DashboardLayoutComponent} from './layouts/dashboard-layout/dashboard-layout.component';
+import {DashboardComponent} from './pages/dashboard/dashboard.component';
+import {WorkProjectsComponent} from './pages/dashboard/work-projects/work-projects.component';
+import {GalleryComponent as DashboardGalleryComponent} from './pages/dashboard/gallery/gallery.component';
+import {BlogComponent as DashboardBlogComponent} from './pages/dashboard/blog/blog.component';
+import {TeamComponent as DashboardTeamComponent} from './pages/dashboard/team/team.component';
 
 // Services
-import { LanguageService } from './services/language.service';
-import { DataLoadingService } from './services/data-loading.service';
-import { TeamMemberService } from './services/team-member.service';
-import { WorkProjectService } from './services/work-project.service';
-import { BlogPostService } from './services/blog-post.service';
-import { GalleryService } from './services/gallery.service';
-import { AuthService } from './services/auth.service';
-import { SafeUrlPipe } from './pages/work-view/safe-url.pipe';
-import { ToastComponent } from './components/toast/toast.component';
-import { ToastService } from './services/toast.service';
-import { DashboardService } from './services/dashboard.service';
+import {
+  LanguageService,
+  DataLoadingService,
+  TeamMemberService,
+  WorkProjectService,
+  BlogPostService,
+  GalleryService,
+  AuthService,
+  ToastService,
+  DashboardService
+} from './services';
+import {SafeUrlPipe} from './pages/work-view/safe-url.pipe';
+import {ToastComponent} from './components/toast/toast.component';
+import {provideAnimations} from '@angular/platform-browser/animations';
+
 
 @NgModule({
   declarations: [
@@ -103,6 +108,7 @@ import { DashboardService } from './services/dashboard.service';
     AppRoutingModule,
     FontAwesomeModule,
     AppLocalizationModule,
+    NgxMasonryModule,
     SafeUrlPipe
   ],
   providers: [
@@ -114,8 +120,10 @@ import { DashboardService } from './services/dashboard.service';
     GalleryService,
     AuthService,
     ToastService,
-    DashboardService
+    DashboardService,
+    provideAnimations(),
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

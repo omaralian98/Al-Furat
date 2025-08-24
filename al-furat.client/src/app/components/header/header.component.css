@@ -3,7 +3,7 @@ header {
   justify-content: space-between;
   align-items: center;
   position: relative;
-  background: white;
+  background: transparent;
   padding: var(--header-horizontial-margin);
   margin: 0 var(--header-horizontial-margin);
   padding-bottom: 0;

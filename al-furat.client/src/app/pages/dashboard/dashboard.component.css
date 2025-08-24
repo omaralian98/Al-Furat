@@ -73,11 +73,19 @@
 }
 
 .form-header {
+  position: sticky;
+  top: 0;
+  background: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 20px 30px;
   border-bottom: 1px solid #e9ecef;
+  z-index: 1000;
+}
+
+.team-form {
+  padding: 0 15px;
 }
 
 .form-header h2 {
@@ -279,7 +287,7 @@
 }
 
 .upload-label {
-  display: flex;
+  display: flex !important;
   flex-direction: column;
   align-items: center;
   gap: 10px;
@@ -389,10 +397,13 @@
 }
 
 .form-actions {
+  position: sticky;
+  bottom: 0;
+  background: white;
   display: flex;
   gap: 15px;
   justify-content: flex-end;
-  margin-top: 30px;
+  padding: 15px 0;
 }
 
 .cancel-button {
@@ -677,56 +688,6 @@
   margin: 0 0 30px 0;
 }
 
-/* Error State */
-.error-state {
-  text-align: center;
-  padding: 60px 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  border: 2px solid #dc3545;
-}
-
-.error-state .icon,
-.error-state fa-icon {
-  font-size: 28px;
-}
-
-.error-state h3 {
-  color: #dc3545;
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0 0 10px 0;
-}
-
-.error-state p {
-  color: #6c757d;
-  font-size: 16px;
-  margin: 0 0 30px 0;
-}
-
-.retry-button {
-  background: #dc3545;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 auto;
-  transition: all 0.3s ease;
-}
-
-.retry-button:hover {
-  background: #c82333;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
-}
-
 /* Loading State */
 .loading-spinner {
   text-align: center;
@@ -763,10 +724,6 @@
 
   .dashboard-grid {
     grid-template-columns: 1fr;
-  }
-
-  .form-actions {
-    flex-direction: column;
   }
 
   .card-actions {
@@ -907,8 +864,8 @@
 /* Error State */
 .error-state {
   text-align: center;
-  padding: 60px 20px;
   background: white;
+  padding: 60px 5px;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   border: 2px solid #dc3545;

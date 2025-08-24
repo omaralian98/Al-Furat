@@ -1,5 +1,30 @@
-<section class="first">
-    <div class="gallery prevent-select">
-        <app-gallery-item *ngFor="let item of items()" [item]="item"></app-gallery-item>
+<div class="gallery-page">
+  <div class="gallery-content">
+    <!-- Loading -->
+    <div class="loading" *ngIf="isLoading()">
+      <div class="spinner"></div>
+      <p>Loading...</p>
     </div>
-</section>
+
+    <!-- Masonry Gallery -->
+    <div class="masonry-wrapper" *ngIf="!isLoading() && items().length > 0">
+      <ngx-masonry
+        [options]="masonryOptions"
+        (error)="reloadLayout()"
+        [ordered]="true">
+        <div
+          ngxMasonryItem
+          [style.width]="masonryOptions.columnWidth + 'px'"
+          [style.margin-bottom]="masonryOptions.gutter + 'px'"
+          *ngFor="let item of items()">
+          <app-gallery-item [item]="item"></app-gallery-item>
+        </div>
+      </ngx-masonry>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading() && items().length === 0">
+      <p>No images found</p>
+    </div>
+  </div>
+</div>
