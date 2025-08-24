@@ -5,7 +5,7 @@ import { BlogPost } from '../../../models/BlogPost';
 @Component({
   selector: 'app-blog',
   templateUrl: './blog.component.html',
-  styleUrls: ['./blog.component.css'],
+  styleUrls: ['./blog.component.css', '../dashboard.component.css'],
   standalone: false
 })
 export class BlogComponent implements OnInit {

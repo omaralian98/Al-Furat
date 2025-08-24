@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { GalleryService } from '../../../services/gallery.service';
-import { GalleryItem } from '../../../models/GalleryItem';
+import { GalleryService } from '../../../services';
+import { GalleryItem } from '../../../models';
 
 @Component({
   selector: 'app-gallery',
   templateUrl: './gallery.component.html',
-  styleUrls: ['./gallery.component.css'],
+  styleUrls: ['./gallery.component.css', '../dashboard.component.css'],
   standalone: false
 })
 export class GalleryComponent implements OnInit {

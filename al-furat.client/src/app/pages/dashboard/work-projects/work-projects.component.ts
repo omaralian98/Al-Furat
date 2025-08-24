@@ -5,7 +5,7 @@ import { WorkProject } from '../../../models/WorkProject';
 @Component({
   selector: 'app-work-projects',
   templateUrl: './work-projects.component.html',
-  styleUrls: ['./work-projects.component.css'],
+  styleUrls: ['./work-projects.component.css', '../dashboard.component.css'],
   standalone: false
 })
 export class WorkProjectsComponent implements OnInit {

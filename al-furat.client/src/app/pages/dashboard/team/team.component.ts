@@ -9,7 +9,7 @@ import { ToastService } from '../../../services/toast.service';
 @Component({
   selector: 'app-team',
   templateUrl: './team.component.html',
-  styleUrls: ['./team.component.css'],
+  styleUrls: ['./team.component.css', '../dashboard.component.css'],
   standalone: false
 })
 export class TeamComponent implements OnInit {
@@ -55,7 +55,7 @@ export class TeamComponent implements OnInit {
     this.isLoading = true;
     this.hasError = false;
     this.errorMessage = '';
-    
+
     this.teamMemberService.getTeamMembers().subscribe({
       next: (members) => {
         this.teamMembers = members;
