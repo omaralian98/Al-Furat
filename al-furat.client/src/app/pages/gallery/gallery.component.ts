@@ -1,7 +1,11 @@
-import { Component, OnInit, signal, ViewChild } from '@angular/core';
-import { GalleryItem } from '../../models';
+import {Component, OnInit, signal, ViewChild} from '@angular/core';
+import {GalleryItem} from '../../models';
 import {GalleryService, ToastService} from '../../services';
-import { NgxMasonryComponent, NgxMasonryOptions } from 'ngx-masonry';
+import {NgxMasonryComponent, NgxMasonryOptions} from 'ngx-masonry';
+import {of} from 'rxjs';
+import {catchError, tap} from 'rxjs/operators';
+import {PagedResult} from '../../models/PagedResult';
+import {AfterViewInit, OnDestroy} from '@angular/core';
 
 @Component({
   selector: 'app-gallery',
@@ -9,7 +13,7 @@ import { NgxMasonryComponent, NgxMasonryOptions } from 'ngx-masonry';
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
-export class GalleryComponent implements OnInit {
+export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild(NgxMasonryComponent) masonry!: NgxMasonryComponent;
 
   items = signal<GalleryItem[]>([]);
@@ -17,35 +21,96 @@ export class GalleryComponent implements OnInit {
 
   masonryOptions: NgxMasonryOptions | undefined;
 
-  constructor(private galleryService: GalleryService, private toastService: ToastService) {}
+  page = 1;
+  readonly pageSize = 20;
+  isLoadingMore = signal<boolean>(false);
+  endReached = signal<boolean>(false);
+
+  @ViewChild('infiniteScrollAnchor', {static: false}) infiniteScrollAnchor: any;
+  private io?: IntersectionObserver;
+
+  constructor(private galleryService: GalleryService, private toastService: ToastService) {
+  }
 
   ngOnInit(): void {
-    this.loadGallery();
-    this.galleryService.getGalleryConfiguration().subscribe({
-      next: (config) => {
+    this.isLoading.set(true);
+
+    this.galleryService.getGalleryConfiguration().pipe(
+      tap((config) => {
         this.masonryOptions = config;
+      }),
+      catchError((err) => {
+        this.toastService.showError(err?.toString?.() ?? 'Failed to load gallery configuration');
+        return of(undefined);
+      })
+    ).subscribe(() => {
+      this.isLoading.set(false);
+      this.loadNextPage();
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.setupIntersectionObserver();
+  }
+
+  ngOnDestroy(): void {
+    if (this.io) {
+      this.io.disconnect();
+      this.io = undefined;
+    }
+  }
+
+  loadNextPage(): void {
+    if (this.isLoadingMore() || this.endReached()) return;
+
+    this.isLoadingMore.set(true);
+
+    this.galleryService.getGalleryItems({pageNumber: this.page, pageSize: this.pageSize}).subscribe({
+      next: (resp: PagedResult<GalleryItem>) => {
+        const incoming: GalleryItem[] = resp.items ?? [];
+
+        if (incoming.length === 0) {
+          this.endReached.set(true);
+          return;
+        }
+
+        this.items.set([...this.items(), ...incoming]);
+
+        if (incoming.length < this.pageSize) {
+          this.endReached.set(true);
+        } else {
+          this.page += 1;
+        }
+
+        setTimeout(() => this.reloadLayout(), 250);
+      },
+      error: (error) => {
+        this.toastService.showError(error.toString());
       },
       complete: () => {
-        this.isLoading.set(false);
+        this.isLoadingMore.set(false);
       }
     });
   }
 
-  loadGallery(): void {
-    this.galleryService.getGalleryItems().subscribe({
-      next: (items) => {
-        const sortedItems = items.sort((a, b) => {
-          const orderA = a.displayOrder ?? Infinity;
-          const orderB = b.displayOrder ?? Infinity;
-          return orderA - orderB;
-        });
+  private setupIntersectionObserver(): void {
+    if (this.io) {
+      this.io.disconnect();
+    }
+    if (!this.infiniteScrollAnchor?.nativeElement) return;
 
-        this.items.set(sortedItems);
-      },
-      error: (error) => {
-        this.toastService.showError(error.toString());
+    this.io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry.isIntersecting) {
+        this.loadNextPage();
       }
+    }, {
+      root: null,
+      rootMargin: '800px 0px',
+      threshold: 0.01
     });
+
+    this.io.observe(this.infiniteScrollAnchor.nativeElement);
   }
 
   reloadLayout(): void {
@@ -54,11 +119,16 @@ export class GalleryComponent implements OnInit {
       this.masonry.layout();
     }
   }
+
   isReloaded: boolean = false;
+
   loaded(): void {
-    if(!this.isReloaded) {
+    if (!this.isReloaded) {
       setTimeout(() => {
         this.reloadLayout();
+        if (!this.io) {
+          this.setupIntersectionObserver();
+        }
       }, 500);
       this.isReloaded = true;
     }

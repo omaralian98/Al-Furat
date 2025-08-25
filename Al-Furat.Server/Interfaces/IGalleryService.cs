@@ -5,6 +5,8 @@ namespace Al_Furat.Server.Interfaces;
 
 public interface IGalleryService : IGenericService<GalleryItem, GalleryItemDto, UploadGalleryItemDto, CreateGalleryItemDto>
 {
-    public Task<GalleryConfigurationDto?> GetGalleryConfiguration();
-    public Task<GalleryConfigurationDto> SetGalleryConfiguration(GalleryConfigurationDto  galleryConfigurationDto);
+    public Task<GalleryConfigurationDto?> GetGalleryConfigurationAsync(CancellationToken cancellationToken = default);
+
+    public Task<GalleryConfigurationDto> SetGalleryConfigurationAsync(GalleryConfigurationDto galleryConfigurationDto,
+        CancellationToken cancellationToken = default);
 }

@@ -14,24 +14,37 @@ public class TeamMemberService(
     IHttpContextAccessor httpContextAccessor)
     : ITeamMemberService
 {
-    public async Task<List<TeamMemberDto>> GetAllAsync()
+    public async Task<PagedResultDto<TeamMemberDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
-        return await context.TeamMembers
+        var parameters = QueryParametersDto.Create(queryParametersDto);
+        
+        var items = await context.TeamMembers
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
             .Select(x => Convert(x, httpContextAccessor))
+            .Skip((parameters.PageNumber - 1) * parameters.PageSize)
+            .Take(parameters.PageSize)
             .AsNoTracking()
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
+
+        var total = await context.TeamMembers.CountAsync(cancellationToken);
+
+        return PagedResultDto<TeamMemberDto>.Create(
+            items,
+            total,
+            parameters.PageNumber,
+            parameters.PageSize
+        );
     }
 
-    public async Task<TeamMemberDto?> GetByIdAsync(int id)
+    public async Task<TeamMemberDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var member = await GetTeamMemberByIdOrDefault(id);
+        var member = await GetTeamMemberByIdOrDefault(id, cancellationToken);
 
         return member is null ? null : Convert(member, httpContextAccessor);
     }
 
-    public async Task<TeamMemberDto> CreateAsync(CreateTeamMemberDto createDto)
+    public async Task<TeamMemberDto> CreateAsync(CreateTeamMemberDto createDto, CancellationToken cancellationToken = default)
     {
         var member = new TeamMember()
         {
@@ -105,15 +118,15 @@ public class TeamMemberService(
             }
         }
 
-        await context.TeamMembers.AddAsync(member);
-        await context.SaveChangesAsync();
+        await context.TeamMembers.AddAsync(member, cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
 
         return Convert(member, httpContextAccessor);
     }
 
-    public async Task<TeamMemberDto> UpdateAsync(UpdateTeamMemberDto updateDto)
+    public async Task<TeamMemberDto> UpdateAsync(UpdateTeamMemberDto updateDto, CancellationToken cancellationToken = default)
     {
-        var member = await GetTeamMemberByIdOrDefault(updateDto.Id);
+        var member = await GetTeamMemberByIdOrDefault(updateDto.Id, cancellationToken);
         if (member is null)
         {
             throw new ArgumentException("Team member not found");
@@ -180,7 +193,7 @@ public class TeamMemberService(
         }
 
         context.TeamMembers.Update(member);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(cancellationToken);
 
         if (imageIdToDelete.HasValue)
         {
@@ -190,31 +203,31 @@ public class TeamMemberService(
         return Convert(member, httpContextAccessor);
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var member = await GetTeamMemberByIdOrDefault(id);
+        var member = await GetTeamMemberByIdOrDefault(id, cancellationToken);
         if (member is null)
         {
             return false;
         }
 
         context.Remove(member);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(cancellationToken);
 
         return true;
     }
 
-    public async Task<bool> ExistsAsync(int id)
+    public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
-        return (await GetTeamMemberByIdOrDefault(id)) is not null;
+        return (await GetTeamMemberByIdOrDefault(id, cancellationToken)) is not null;
     }
     
-    private async Task<TeamMember?> GetTeamMemberByIdOrDefault(int id)
+    private async Task<TeamMember?> GetTeamMemberByIdOrDefault(int id, CancellationToken cancellationToken = default)
     {
         return await context.TeamMembers
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
-            .FirstOrDefaultAsync(t => t.Id == id);
+            .FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
     }
 
     private static TeamMemberDto Convert(TeamMember teamMember, IHttpContextAccessor httpContextAccessor)

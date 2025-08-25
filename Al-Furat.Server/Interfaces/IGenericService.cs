@@ -1,3 +1,4 @@
+using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Models;
 
 namespace Al_Furat.Server.Interfaces;
@@ -8,10 +9,10 @@ public interface IGenericService<in TEntity, TReturnDto, in TUpdateDto> : IGener
 
 public interface IGenericService<in TEntity, TReturnDto, in TUpdateDto, in TCreateDto> where TEntity : Entity
 {
-    public Task<List<TReturnDto>> GetAllAsync();
-    public Task<TReturnDto?> GetByIdAsync(int id);
-    public Task<TReturnDto> CreateAsync(TCreateDto createDto);
-    public Task<TReturnDto> UpdateAsync(TUpdateDto updateDto);
-    public Task<bool> DeleteAsync(int id);
-    public Task<bool> ExistsAsync(int id);
+    public Task<PagedResultDto<TReturnDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default);
+    public Task<TReturnDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    public Task<TReturnDto> CreateAsync(TCreateDto createDto, CancellationToken cancellationToken = default);
+    public Task<TReturnDto> UpdateAsync(TUpdateDto updateDto, CancellationToken cancellationToken = default);
+    public Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+    public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default);
 } 

@@ -1,3 +1,4 @@
+using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.TeamMembers;
 using Al_Furat.Server.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -9,9 +10,9 @@ namespace Al_Furat.Server.Controllers;
 public class TeamMembersController(ITeamMemberService teamMemberService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<TeamMemberDto>>> GetTeamMembers()
+    public async Task<ActionResult<PagedResultDto<TeamMemberDto>>> GetTeamMembers([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
-        var members = await teamMemberService.GetAllAsync();
+        var members = await teamMemberService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(members);
     }
     
@@ -28,23 +29,23 @@ public class TeamMembersController(ITeamMemberService teamMemberService) : Contr
     }
 
     [HttpPost]
-    public async Task<ActionResult<TeamMemberDto>> CreateTeamMember([FromForm] CreateTeamMemberDto createDto)
+    public async Task<ActionResult<TeamMemberDto>> CreateTeamMember([FromForm] CreateTeamMemberDto createDto, CancellationToken cancellationToken = default)
     {
-        var createdMember = await teamMemberService.CreateAsync(createDto);
+        var createdMember = await teamMemberService.CreateAsync(createDto, cancellationToken);
         return CreatedAtAction(nameof(GetTeamMember), new { id = createdMember.Id }, createdMember);
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateTeamMember([FromForm] UpdateTeamMemberDto updateDto)
+    public async Task<IActionResult> UpdateTeamMember([FromForm] UpdateTeamMemberDto updateDto, CancellationToken cancellationToken = default)
     {
-        var updatedMember = await teamMemberService.UpdateAsync(updateDto);
+        var updatedMember = await teamMemberService.UpdateAsync(updateDto, cancellationToken);
         return Ok(updatedMember);
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteTeamMember(int id)
+    public async Task<IActionResult> DeleteTeamMember(int id, CancellationToken cancellationToken = default)
     {
-        var result = await teamMemberService.DeleteAsync(id);
+        var result = await teamMemberService.DeleteAsync(id, cancellationToken);
         if (result == false)
         {
             return NotFound();

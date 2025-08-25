@@ -21,18 +21,19 @@ export class DashboardService {
   ) {}
 
   loadStats(): Observable<DashboardStats> {
-    return forkJoin({
-      workProjects: this.workProjectService.getWorkProjects(),
-      galleryItems: this.galleryService.getGalleryItems(),
-      blogPosts: this.blogPostService.getBlogPosts(),
-      teamMembers: this.teamMemberService.getTeamMembers()
-    }).pipe(
-      map(results => ({
-        workProjects: results.workProjects.length,
-        galleryItems: results.galleryItems.length,
-        blogPosts: results.blogPosts.length,
-        teamMembers: results.teamMembers.length
-      }))
-    );
+    throw Error;
+    // return forkJoin({
+    //   workProjects: this.workProjectService.getWorkProjects(),
+    //   galleryItems: this.galleryService.getGalleryItems(),
+    //   blogPosts: this.blogPostService.getBlogPosts(),
+    //   teamMembers: this.teamMemberService.getTeamMembers()
+    // }).pipe(
+    //   map(results => ({
+    //     workProjects: results.workProjects.length,
+    //     //galleryItems: results.galleryItems.length,
+    //     blogPosts: results.blogPosts.length,
+    //     teamMembers: results.teamMembers.length
+    //   }))
+    // );
   }
 }

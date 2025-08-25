@@ -9,6 +9,7 @@ import { Component , OnInit, Input, Output, EventEmitter } from '@angular/core';
 export class ButtonComponent implements OnInit {
   @Input() text: string = 'No Text';
   @Input() class: string = '';
+  @Input() disabled: boolean = false;
   @Output() onClick: EventEmitter<any> = new EventEmitter<any>();
 
   ngOnInit(): void {

@@ -7,94 +7,79 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
 
-public class WorkProjectService(ApplicationDbContext context, IImageService imageService, IHttpContextAccessor httpContextAccessor)
+public class WorkProjectService(
+    ApplicationDbContext context,
+    IImageService imageService,
+    IHttpContextAccessor httpContextAccessor)
     : IWorkProjectService
 {
-    public async Task<List<WorkProjectDto>> GetAllAsync()
+    public async Task<PagedResultDto<WorkProjectDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null,
+        CancellationToken cancellationToken = default)
     {
-        return await context.WorkProjects
+        var parameters = QueryParametersDto.Create(queryParametersDto);
+
+        var items = await context.WorkProjects
             .Include(w => w.MainImage)
             .Include(w => w.WorkProjectTranslations)
-                .ThenInclude(t => t.WorkProjectContent)
-                    .ThenInclude(c => c.WorkProjectContentBlocks)
-                        .ThenInclude(b => b.Image)
+            .ThenInclude(t => t.WorkProjectContent)
+            .ThenInclude(c => c.WorkProjectContentBlocks)
+            .ThenInclude(b => b.Image)
             .Select(x => Convert(x, httpContextAccessor))
-            .ToListAsync();
+            .Skip((parameters.PageNumber - 1) * parameters.PageSize)
+            .Take(parameters.PageSize)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var total = await context.WorkProjects.CountAsync(cancellationToken);
+
+        return PagedResultDto<WorkProjectDto>.Create(
+            items,
+            total,
+            parameters.PageNumber,
+            parameters.PageSize
+        );
     }
 
-    public async Task<WorkProjectDto?> GetByIdAsync(int id)
+    public async Task<WorkProjectDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await context.WorkProjects
             .Include(w => w.MainImage)
             .Include(w => w.WorkProjectTranslations)
-                .ThenInclude(t => t.WorkProjectContent)
-                    .ThenInclude(c => c.WorkProjectContentBlocks)
-                        .ThenInclude(b => b.Image)
-            .FirstOrDefaultAsync(w => w.Id == id);
+            .ThenInclude(t => t.WorkProjectContent)
+            .ThenInclude(c => c.WorkProjectContentBlocks)
+            .ThenInclude(b => b.Image)
+            .FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
-    public async Task<WorkProjectDto> CreateAsync(WorkProject createDto)
+    public async Task<WorkProjectDto> CreateAsync(WorkProject createDto, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<WorkProjectDto> UpdateAsync(WorkProject updateDto)
+    public async Task<WorkProjectDto> UpdateAsync(WorkProject updateDto, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<bool> ExistsAsync(int id)
+    public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
-    }
-
-    public async Task<WorkProjectDto> AddWorkProjectTranslationAsync(int projectId, WorkProjectTranslation content)
-    {
-        var project = await context.WorkProjects
-            .Include(w => w.MainImage)
-            .FirstOrDefaultAsync(w => w.Id == projectId);
-
-        if (project is null)
-        {
-            throw new ArgumentException("Work project not found");
-        }
-
-        project.WorkProjectTranslations.Add(content);
-        await context.SaveChangesAsync();
-
-        return Convert(project, httpContextAccessor);
-    }
-
-    public async Task<bool> RemoveWorkProjectTranslationAsync(int projectId, int contentId)
-    {
-        var project = await context.WorkProjects
-            .Include(w => w.MainImage)
-            .FirstOrDefaultAsync(w => w.Id == projectId);
-
-        var content = project?.WorkProjectTranslations.FirstOrDefault(c => c.Id == contentId);
-        if (content is null)
-        {
-            return false;
-        }
-
-        project?.WorkProjectTranslations.Remove(content);
-        await context.SaveChangesAsync();
-        return true;
     }
 
     private static WorkProjectDto Convert(WorkProject workProject, IHttpContextAccessor httpContextAccessor)
     {
         LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
 
-        var translation = workProject.WorkProjectTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
-                          workProject.WorkProjectTranslations.FirstOrDefault();
+        var translation =
+            workProject.WorkProjectTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
+            workProject.WorkProjectTranslations.FirstOrDefault();
 
         List<WorkProjectContentBlockDto> blocks = translation?.WorkProjectContent?.WorkProjectContentBlocks
             ?.OrderBy(b => b.DisplayOrder)

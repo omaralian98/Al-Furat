@@ -4,26 +4,23 @@ import {catchError, map, shareReplay} from 'rxjs/operators';
 import {ApiService} from './api.service';
 import {NgxMasonryOptions} from 'ngx-masonry';
 import {GalleryItem} from '../models';
+import {PagedResult} from '../models/PagedResult';
+import {QueryParameters} from '../models/QueryParameters';
+import {HttpParams} from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GalleryService extends ApiService {
-  private galleryItems$?: Observable<GalleryItem[]>;
 
   private BaseUrl: string = "/Gallery"
 
-  getGalleryItems(): Observable<GalleryItem[]> {
-    if (!this.galleryItems$) {
-      this.galleryItems$ = this.get<GalleryItem[]>(`${this.BaseUrl}`).pipe(
-        shareReplay(1)
-      );
-    }
-    return this.galleryItems$;
-  }
+  getGalleryItems(param?: QueryParameters): Observable<PagedResult<GalleryItem>> {
+    let params = new HttpParams()
+      .set('pageNumber', param?.pageNumber?.toString() || '1')
+      .set('pageSize', param?.pageSize?.toString() || '10');
 
-  reloadGalleryItems(): void {
-    this.galleryItems$ = undefined;
+    return  this.get<PagedResult<GalleryItem>>(`${this.BaseUrl}`, params);
   }
 
   getGalleryItemById(id: number): Observable<GalleryItem> {

@@ -12,30 +12,45 @@ public class GalleryService(
     IImageService imageService)
     : IGalleryService
 {
-    public async Task<List<GalleryItemDto>> GetAllAsync()
+    public async Task<PagedResultDto<GalleryItemDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null,
+        CancellationToken cancellationToken = default)
     {
-        return await context.GalleryItems
+        var parameters = QueryParametersDto.Create(queryParametersDto);
+        
+        var items = await context.GalleryItems
             .Include(g => g.GalleryImage)
             .OrderBy(g => g.DisplayOrder)
             .Select(x => Convert(x))
+            .Skip((parameters.PageNumber - 1) * parameters.PageSize)
+            .Take(parameters.PageSize)
             .AsNoTracking()
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
+
+        var total = await context.GalleryItems.CountAsync(cancellationToken);
+
+        return PagedResultDto<GalleryItemDto>.Create(
+            items,
+            total,
+            parameters.PageNumber,
+            parameters.PageSize
+        );
     }
 
-    public async Task<GalleryItemDto?> GetByIdAsync(int id)
+    public async Task<GalleryItemDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id);
+        var entity = await GetGalleryItem(id, cancellationToken);
 
         return entity is null ? null : Convert(entity);
     }
 
-    public async Task<GalleryItemDto> CreateAsync(CreateGalleryItemDto createDto)
+    public async Task<GalleryItemDto> CreateAsync(CreateGalleryItemDto createDto,
+        CancellationToken cancellationToken = default)
     {
         var entity = new GalleryItem()
         {
             DisplayOrder = createDto.DisplayOrder
         };
-        
+
         if (createDto.GalleryImage is not null)
         {
             var newProfileImage =
@@ -44,15 +59,16 @@ public class GalleryService(
             entity.GalleryImageId = newProfileImage.Id;
         }
 
-        await context.GalleryItems.AddAsync(entity);
-        await context.SaveChangesAsync();
+        await context.GalleryItems.AddAsync(entity, cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
 
         return Convert(entity);
     }
 
-    public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto)
+    public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto,
+        CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(updateDto.Id);
+        var entity = await GetGalleryItem(updateDto.Id, cancellationToken);
 
         if (entity is null)
         {
@@ -74,7 +90,7 @@ public class GalleryService(
         }
 
         context.GalleryItems.Update(entity);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(cancellationToken);
 
         if (imageIdToDelete.HasValue)
         {
@@ -84,9 +100,9 @@ public class GalleryService(
         return Convert(entity);
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id);
+        var entity = await GetGalleryItem(id, cancellationToken);
 
         if (entity is null)
         {
@@ -94,23 +110,23 @@ public class GalleryService(
         }
 
         context.GalleryItems.Remove(entity);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(cancellationToken);
 
         return true;
     }
 
-    public async Task<bool> ExistsAsync(int id)
+    public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id);
+        var entity = await GetGalleryItem(id, cancellationToken);
 
         return entity is not null;
     }
 
-    private Task<GalleryItem?> GetGalleryItem(int id)
+    private Task<GalleryItem?> GetGalleryItem(int id, CancellationToken cancellationToken = default)
     {
         return context.GalleryItems
             .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == id);
+            .FirstOrDefaultAsync(g => g.Id == id, cancellationToken);
     }
 
 
@@ -124,9 +140,10 @@ public class GalleryService(
     }
 
 
-    public async Task<GalleryConfigurationDto?> GetGalleryConfiguration()
+    public async Task<GalleryConfigurationDto?> GetGalleryConfigurationAsync(
+        CancellationToken cancellationToken = default)
     {
-        var config = await context.GalleryConfigurations.FirstOrDefaultAsync();
+        var config = await context.GalleryConfigurations.FirstOrDefaultAsync(cancellationToken);
         return config is null
             ? null
             : new GalleryConfigurationDto(
@@ -145,9 +162,10 @@ public class GalleryService(
             );
     }
 
-    public async Task<GalleryConfigurationDto> SetGalleryConfiguration(GalleryConfigurationDto galleryConfigurationDto)
+    public async Task<GalleryConfigurationDto> SetGalleryConfigurationAsync(
+        GalleryConfigurationDto galleryConfigurationDto, CancellationToken cancellationToken = default)
     {
-        var config = await context.GalleryConfigurations.FirstOrDefaultAsync() ?? new GalleryConfiguration();
+        var config = await context.GalleryConfigurations.FirstOrDefaultAsync(cancellationToken) ?? new GalleryConfiguration();
         config.ItemSelector = galleryConfigurationDto.ItemSelector;
         config.ColumnWidth = galleryConfigurationDto.ColumnWidth;
         config.Gutter = galleryConfigurationDto.Gutter;
@@ -162,7 +180,7 @@ public class GalleryService(
         config.HorizontalOrder = galleryConfigurationDto.HorizontalOrder;
 
         context.GalleryConfigurations.Update(config);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(cancellationToken);
 
         return new GalleryConfigurationDto(
             config.ItemSelector,

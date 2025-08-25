@@ -10,16 +10,16 @@ namespace Al_Furat.Server.Controllers;
 public class WorkProjectsController(IWorkProjectService workProjectService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<WorkProject>>> GetWorkProjects()
+    public async Task<ActionResult<IEnumerable<WorkProject>>> GetWorkProjects([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
-        var projects = await workProjectService.GetAllAsync();
+        var projects = await workProjectService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(projects);
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<WorkProject>> GetWorkProject(int id)
+    public async Task<ActionResult<WorkProject>> GetWorkProject(int id, CancellationToken cancellationToken = default)
     {
-        var project = await workProjectService.GetByIdAsync(id);
+        var project = await workProjectService.GetByIdAsync(id, cancellationToken);
         if (project is null)
         {
             return NotFound();
@@ -29,54 +29,28 @@ public class WorkProjectsController(IWorkProjectService workProjectService) : Co
     }
 
     [HttpPost]
-    public async Task<ActionResult<WorkProject>> CreateWorkProject(WorkProject project)
+    public async Task<ActionResult<WorkProject>> CreateWorkProject(WorkProject project, CancellationToken cancellationToken = default)
     {
-        var createdProject = await workProjectService.CreateAsync(project);
+        var createdProject = await workProjectService.CreateAsync(project, cancellationToken);
         return CreatedAtAction(nameof(GetWorkProject), new { id = createdProject.Id }, createdProject);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateWorkProject(int id, WorkProject project)
+    public async Task<IActionResult> UpdateWorkProject(int id, WorkProject project, CancellationToken cancellationToken = default)
     {
         if (id != project.Id)
         {
             return BadRequest();
         }
 
-        var updatedProject = await workProjectService.UpdateAsync(project);
+        var updatedProject = await workProjectService.UpdateAsync(project, cancellationToken);
         return Ok(updatedProject);
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteWorkProject(int id)
+    public async Task<IActionResult> DeleteWorkProject(int id, CancellationToken cancellationToken = default)
     {
-        var result = await workProjectService.DeleteAsync(id);
-        if (result == false)
-        {
-            return NotFound();
-        }
-
-        return NoContent();
-    }
-
-    [HttpPost("{id}/localized-content")]
-    public async Task<ActionResult<WorkProject>> AddWorkProjectTranslation(int id, WorkProjectTranslation content)
-    {
-        try
-        {
-            var project = await workProjectService.AddWorkProjectTranslationAsync(id, content);
-            return Ok(project);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
-
-    [HttpDelete("{id}/localized-content/{contentId}")]
-    public async Task<IActionResult> RemoveWorkProjectTranslation(int id, int contentId)
-    {
-        var result = await workProjectService.RemoveWorkProjectTranslationAsync(id, contentId);
+        var result = await workProjectService.DeleteAsync(id, cancellationToken);
         if (result == false)
         {
             return NotFound();

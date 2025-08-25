@@ -30,3 +30,15 @@
     </div>
   </div>
 </div>
+
+<!-- Fallback "Load more" button -->
+<app-button
+  class="load-more"
+  (onClick)="loadNextPage()"
+  [disabled]="isLoadingMore() || endReached()"
+  [text]="(isLoadingMore() ? 'Loading…' : (endReached() ? 'No more items' : 'Load more'))"
+>
+</app-button>
+
+<!-- Intersection Observer sentinel -->
+<div #infiniteScrollAnchor style="height: 1px;"></div>

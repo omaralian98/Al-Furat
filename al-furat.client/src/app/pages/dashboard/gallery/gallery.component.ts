@@ -31,7 +31,7 @@ export class GalleryComponent implements OnInit {
     this.isLoading = true;
     this.galleryService.getGalleryItems().subscribe({
       next: (items) => {
-        this.galleryItems = items;
+        this.galleryItems = items.items;
         this.isLoading = false;
       },
       error: (error) => {

@@ -74,6 +74,13 @@
   margin: 0;
 }
 
+
+.load-more{
+  display: flex;
+  justify-content: center;
+}
+
+
 /* Responsive */
 @media (max-width: 768px) {
   .gallery-header {

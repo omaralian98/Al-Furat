@@ -1,3 +1,4 @@
+using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.GalleryItems;
 using Al_Furat.Server.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -9,17 +10,19 @@ namespace Al_Furat.Server.Controllers;
 public class GalleryController(IGalleryService galleryService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<GalleryItemDto>>> GetGalleryItems()
+    public async Task<ActionResult<PagedResultDto<GalleryItemDto>>> GetGalleryItems([FromQuery]QueryParametersDto? queryParametersDto = null,
+        CancellationToken cancellationToken = default)
     {
-        var items = await galleryService.GetAllAsync();
+        var items = await galleryService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(items);
     }
 
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<GalleryItemDto>> GetGalleryItem(int id)
+    public async Task<ActionResult<GalleryItemDto>> GetGalleryItem(int id,
+        CancellationToken cancellationToken = default)
     {
-        var item = await galleryService.GetByIdAsync(id);
+        var item = await galleryService.GetByIdAsync(id, cancellationToken);
         if (item is null)
         {
             return NotFound();
@@ -29,23 +32,25 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<GalleryItemDto>> CreateGalleryItem(CreateGalleryItemDto createGalleryItemDto)
+    public async Task<ActionResult<GalleryItemDto>> CreateGalleryItem(CreateGalleryItemDto createGalleryItemDto,
+        CancellationToken cancellationToken = default)
     {
-        var createdItem = await galleryService.CreateAsync(createGalleryItemDto);
+        var createdItem = await galleryService.CreateAsync(createGalleryItemDto, cancellationToken);
         return CreatedAtAction(nameof(GetGalleryItem), new { id = createdItem.Id }, createdItem);
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateGalleryItem(UploadGalleryItemDto uploadGalleryItemDto)
+    public async Task<IActionResult> UpdateGalleryItem(UploadGalleryItemDto uploadGalleryItemDto,
+        CancellationToken cancellationToken = default)
     {
-        var updatedItem = await galleryService.UpdateAsync(uploadGalleryItemDto);
+        var updatedItem = await galleryService.UpdateAsync(uploadGalleryItemDto, cancellationToken);
         return Ok(updatedItem);
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteGalleryItem(int id)
+    public async Task<IActionResult> DeleteGalleryItem(int id, CancellationToken cancellationToken = default)
     {
-        var result = await galleryService.DeleteAsync(id);
+        var result = await galleryService.DeleteAsync(id, cancellationToken);
         if (result == false)
         {
             return NotFound();
@@ -56,11 +61,11 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
 
 
     [HttpGet("config")]
-    public async Task<IActionResult> GetGalleryConfiguration()
+    public async Task<IActionResult> GetGalleryConfiguration(CancellationToken cancellationToken = default)
     {
         await Task.Delay(3000);
 
-        var config = await galleryService.GetGalleryConfiguration();
+        var config = await galleryService.GetGalleryConfigurationAsync(cancellationToken);
 
         if (config is null)
         {
@@ -68,14 +73,14 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
         }
 
         return Ok(config);
-    }    
-    
+    }
+
 
     [HttpPut("config")]
     public async Task<ActionResult<GalleryConfigurationDto>> SetGalleryConfiguration(
-        GalleryConfigurationDto galleryConfigurationDto)
+        GalleryConfigurationDto galleryConfigurationDto, CancellationToken cancellationToken = default)
     {
-        var config = await galleryService.SetGalleryConfiguration(galleryConfigurationDto);
+        var config = await galleryService.SetGalleryConfigurationAsync(galleryConfigurationDto, cancellationToken);
 
         return Ok(config);
     }

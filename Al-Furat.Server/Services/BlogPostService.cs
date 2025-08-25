@@ -10,75 +10,57 @@ namespace Al_Furat.Server.Services;
 public class BlogPostService(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor)
     : IBlogPostService
 {
-    public async Task<List<BlogPostDto>> GetAllAsync()
+    public async Task<PagedResultDto<BlogPostDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null,
+        CancellationToken cancellationToken = default)
     {
-        return await context.BlogPosts
+        var parameters = QueryParametersDto.Create(queryParametersDto);
+
+        var items = await context.BlogPosts
             .OrderByDescending(b => b.PublishDate)
             .Select(x => Convert(x, httpContextAccessor))
-            .ToListAsync();
+            .Skip((parameters.PageNumber - 1) * parameters.PageSize)
+            .Take(parameters.PageSize)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var total = await context.BlogPosts.CountAsync(cancellationToken);
+
+        return PagedResultDto<BlogPostDto>.Create(
+            items,
+            total,
+            parameters.PageNumber,
+            parameters.PageSize
+        );
     }
 
-    public async Task<BlogPostDto?> GetByIdAsync(int id)
+    public async Task<BlogPostDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await context.BlogPosts
             .Include(b => b.BlogPostTranslations)
-            .FirstOrDefaultAsync(b => b.Id == id);
-        
+            .FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
+
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
-    public Task<BlogPostDto> CreateAsync(BlogPost createDto)
+    public async Task<BlogPostDto> CreateAsync(BlogPost createDto, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<BlogPostDto> UpdateAsync(BlogPost updateDto)
+    public async Task<BlogPostDto> UpdateAsync(BlogPost updateDto, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> ExistsAsync(int id)
+    public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
-
-    public async Task<BlogPostDto> AddBlogPostTranslationAsync(int postId, BlogPostTranslation content)
-    {
-        var post = await context.BlogPosts.FirstOrDefaultAsync(x => x.Id == postId);
-        if (post is null)
-        {
-            throw new ArgumentException("Blog post not found");
-        }
-        
-        
-        post.BlogPostTranslations.Add(content);
-        context.BlogPosts.Update(post);
-        await context.SaveChangesAsync();
-        
-        return Convert(post, httpContextAccessor);
-    }
-
-    public async Task<bool> RemoveBlogPostTranslationAsync(int postId, int contentId)
-    {
-        var post = await context.BlogPosts.FirstOrDefaultAsync(x => x.Id == postId);
-
-        var content = post?.BlogPostTranslations.FirstOrDefault(c => c.Id == contentId);
-        if (content is null)
-        {
-            return false;
-        }
-
-        post?.BlogPostTranslations.Remove(content);
-        context.BlogPosts.Update(post!);
-        await context.SaveChangesAsync();
-        return true;
-    }
-
 
     private static BlogPostDto Convert(BlogPost blogPost, IHttpContextAccessor httpContextAccessor)
     {
@@ -92,7 +74,7 @@ public class BlogPostService(ApplicationDbContext context, IHttpContextAccessor 
             blogPost.Author,
             blogPost.PublishDate,
             blogPost.ReadTimeInMinutes,
-            ImageDto.Convert(blogPost.FeaturedImage), 
+            ImageDto.Convert(blogPost.FeaturedImage),
             requestedCultureCode.ToString(),
             translation?.Title ?? string.Empty,
             translation?.Excerpt,
