@@ -54,7 +54,8 @@ import {
   GalleryService,
   AuthService,
   ToastService,
-  DashboardService
+  DashboardService,
+  CompanyProfileService
 } from './services';
 import {SafeUrlPipe} from './pages/work-view/safe-url.pipe';
 import {ToastComponent} from './components/toast/toast.component';
@@ -121,6 +122,7 @@ import {provideAnimations} from '@angular/platform-browser/animations';
     AuthService,
     ToastService,
     DashboardService,
+    CompanyProfileService,
     provideAnimations(),
   ],
   bootstrap: [AppComponent]

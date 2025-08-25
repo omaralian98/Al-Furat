@@ -11,7 +11,4 @@ public class SocialLink : Entity
     [Required]
     [StringLength(500)]
     public string Url { get; set; } = string.Empty;
-    
-    public int TeamMemberId { get; set; }
-    public virtual TeamMember TeamMember { get; set; } = null!;
 }

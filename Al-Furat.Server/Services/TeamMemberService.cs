@@ -20,6 +20,7 @@ public class TeamMemberService(
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
             .Select(x => Convert(x, httpContextAccessor))
+            .AsNoTracking()
             .ToListAsync();
     }
 
@@ -207,37 +208,7 @@ public class TeamMemberService(
     {
         return (await GetTeamMemberByIdOrDefault(id)) is not null;
     }
-
-    public async Task<TeamMemberDto> AddTeamMemberTranslationAsync(int memberId, TeamMemberTranslation content)
-    {
-        var member = await GetTeamMemberByIdOrDefault(memberId);
-
-        if (member is null)
-        {
-            throw new ArgumentException("Team member not found");
-        }
-
-        member.TeamMemberTranslations.Add(content);
-        await context.SaveChangesAsync();
-
-        return Convert(member, httpContextAccessor);
-    }
-
-    public async Task<bool> RemoveTeamMemberTranslationAsync(int memberId, int contentId)
-    {
-        var member = await GetTeamMemberByIdOrDefault(memberId);
-
-        var content = member?.TeamMemberTranslations.FirstOrDefault(c => c.Id == contentId);
-        if (content is null)
-        {
-            return false;
-        }
-
-        member?.TeamMemberTranslations.Remove(content);
-        await context.SaveChangesAsync();
-        return true;
-    }
-
+    
     private async Task<TeamMember?> GetTeamMemberByIdOrDefault(int id)
     {
         return await context.TeamMembers

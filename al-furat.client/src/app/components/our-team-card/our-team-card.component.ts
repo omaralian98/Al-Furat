@@ -5,7 +5,7 @@ import {
   faWhatsapp,
   faLinkedin,
   faInstagram,
-  faTwitter,
+  faXTwitter,
   faCloudflare,
   IconDefinition,
   faTelegram
@@ -33,7 +33,7 @@ export class OurTeamCardComponent {
     return this.member.profileImage?.altText || `${this.member.name} profile picture`;
   }
 
-  getSocialIconClass(social: SocialLink): IconDefinition {
+  getSocialIcon(social: SocialLink): IconDefinition {
     switch (social.platform) {
       case Platform.Facebook:
         return faFacebook;
@@ -44,13 +44,34 @@ export class OurTeamCardComponent {
       case Platform.Telegram:
         return faTelegram;
       case Platform.Twitter:
-        return faTwitter;
+        return faXTwitter;
       case Platform.LinkedIn:
         return faLinkedin;
       case Platform.Other:
         return faCloudflare;
       default:
         return faCloudflare;
+    }
+  }
+
+  getSocialIconClass(social: SocialLink): string {
+    switch (social.platform) {
+      case Platform.Facebook:
+        return Platform.Facebook.toLowerCase();
+      case Platform.WhatsApp:
+        return Platform.WhatsApp.toLowerCase();
+      case Platform.Instagram:
+        return Platform.Instagram.toLowerCase();
+      case Platform.Telegram:
+        return Platform.Telegram.toLowerCase();
+      case Platform.Twitter:
+        return Platform.Twitter.toLowerCase();
+      case Platform.LinkedIn:
+        return Platform.LinkedIn.toLowerCase();
+      case Platform.Other:
+        return ''
+      default:
+        return ''
     }
   }
 

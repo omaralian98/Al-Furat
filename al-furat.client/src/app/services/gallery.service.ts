@@ -1,33 +1,82 @@
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { GalleryItem } from '../models/GalleryItem';
-import { ApiService, PaginationParams } from './api.service';
+import {Injectable,} from '@angular/core';
+import {Observable, of} from 'rxjs';
+import {catchError, map, shareReplay} from 'rxjs/operators';
+import {ApiService} from './api.service';
+import {NgxMasonryOptions} from 'ngx-masonry';
+import {GalleryItem} from '../models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GalleryService extends ApiService {
+  private galleryItems$?: Observable<GalleryItem[]>;
 
   private BaseUrl: string = "/Gallery"
 
-  getGalleryItems(pagination?: PaginationParams): Observable<GalleryItem[]> {
-    let params = this.createHttpParams({...pagination });
-    return this.get<GalleryItem[]>(this.BaseUrl, params);
+  getGalleryItems(): Observable<GalleryItem[]> {
+    if (!this.galleryItems$) {
+      this.galleryItems$ = this.get<GalleryItem[]>(`${this.BaseUrl}`).pipe(
+        shareReplay(1)
+      );
+    }
+    return this.galleryItems$;
+  }
+
+  reloadGalleryItems(): void {
+    this.galleryItems$ = undefined;
   }
 
   getGalleryItemById(id: number): Observable<GalleryItem> {
-    return this.get<GalleryItem>(`/Gallery/${id}`);
+    return this.get<GalleryItem>(`${this.BaseUrl}/${id}`);
   }
 
   createGalleryItem(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
     return this.post<GalleryItem>(this.BaseUrl, galleryItem);
   }
 
-  updateGalleryItem(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
+  updateGalleryItem(galleryItem: GalleryItem): Observable<GalleryItem> {
     return this.put<GalleryItem>(`${this.BaseUrl}/${galleryItem.id}`, galleryItem);
   }
 
   deleteGalleryItem(id: number): Observable<void> {
     return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
-} 
+
+  private galleryConfiguration$?: Observable<NgxMasonryOptions>;
+
+  getGalleryConfiguration(): Observable<NgxMasonryOptions> {
+    function stripNullishDeep<T>(value: T): T {
+      if (Array.isArray(value)) {
+        return value
+          .map(v => stripNullishDeep(v))
+          .filter(v => v !== null && v !== undefined) as unknown as T;
+      }
+      if (value && typeof value === 'object') {
+        const entries = Object.entries(value as Record<string, unknown>)
+          .filter(([, v]) => v !== null && v !== undefined)
+          .map(([k, v]) => [k, stripNullishDeep(v)]);
+        return Object.fromEntries(entries) as T;
+      }
+      return value;
+    }
+
+    if (!this.galleryConfiguration$) {
+      this.galleryConfiguration$ = this.get<NgxMasonryOptions>(`${this.BaseUrl}/config`).pipe(
+        catchError(() => this.fetchFallbackProfile()),
+        map(cfg => stripNullishDeep(cfg) as NgxMasonryOptions),
+        shareReplay(1)
+      );
+    }
+    return this.galleryConfiguration$;
+  }
+
+  private fetchFallbackProfile(): Observable<NgxMasonryOptions> {
+    return of({
+      gutter: 3,
+      percentPosition: false,
+      columnWidth: 270,
+      fitWidth: true,
+      horizontalOrder: true
+    } as NgxMasonryOptions);
+  }
+}

@@ -9,10 +9,14 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     
     public DbSet<SocialLink> SocialLinks { get; set; }
     public DbSet<WorkProject> WorkProjects { get; set; }
+    
     public DbSet<WorkProjectContentBlock> WorkProjectContentBlocks { get; set; }
     public DbSet<BlogPost> BlogPosts { get; set; }
     public DbSet<GalleryItem> GalleryItems { get; set; }
+    public DbSet<GalleryConfiguration> GalleryConfigurations { get; set; }
     public DbSet<Image> Images { get; set; }
+    
+    public DbSet<CompanyProfile> CompanyProfiles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

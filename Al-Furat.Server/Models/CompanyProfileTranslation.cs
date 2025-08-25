@@ -5,10 +5,13 @@ using Microsoft.EntityFrameworkCore;
 namespace Al_Furat.Server.Models;
 
 [Owned]
-public class GalleryItemTranslation : Entity
+public class CompanyProfileTranslation : Entity
 {
     public LanguageCode LanguageCode { get; set; }
     
     [StringLength(200)]
-    public string? Text { get; set; }
+    public string? Name { get; set; }
+    
+    [StringLength(200)]
+    public string? Location { get; set; }
 }

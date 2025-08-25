@@ -1,45 +1,49 @@
 <footer>
-    <div class="container-2">
-        <div class="footer-wrapper">
-            <div class="footer-logo-wrapper">
-                <div class="footer-logo">
-                    <app-logo [singleLine]="false"></app-logo>
-                </div>
-                <app-language-switcher></app-language-switcher>
-            </div>
-            <div class="footer-content">
-                <div class="footer-block">
-                    <p class="title-small">{{'FOOTER.COMPANY_SECTION' | translate}}</p>
-                    <a class="footer-link" routerLink="/work">{{'COMMON.WORK' | translate}}</a>
-                    <a class="footer-link" routerLink="/gallery">{{'COMMON.GALLERY' | translate}}</a>
-                    <a class="footer-link" routerLink="/blog">{{'COMMON.BLOG' | translate}}</a>
-                </div>
-                <div class="footer-block">
-                    <p class="title-small">{{'FOOTER.CONTACT_SECTION' | translate}}</p>
-                    <div class="contact-info">
-                        <p class="footer-link">{{'FOOTER.ADDRESS' | translate}}</p>
-                        <p class="footer-link phone-number" dir="ltr">{{'FOOTER.PHONE' | translate}}</p>
-                        <p class="footer-link">{{'FOOTER.EMAIL' | translate}}</p>
-                    </div>
-                </div>
-                <div class="footer-block">
-                    <p class="title-small">{{'FOOTER.ABOUT_SECTION' | translate}}</p>
-                    <a class="footer-link">{{'FOOTER.TERMS_CONDITIONS' | translate}}</a>
-                    <a class="footer-link">{{'FOOTER.PRIVACY_POLICY' | translate}}</a>
-                    <div class="social-section">
-                        <p class="title-small">{{'FOOTER.FOLLOW_US' | translate}}</p>
-                        <div class="social-block">
-                            <fa-icon class="social-link" *ngFor="let icon of icons" [icon]="icon"></fa-icon>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="container-2">
+    <div class="footer-wrapper">
+      <div class="footer-logo-wrapper">
+        <div class="footer-logo">
+          <app-logo [singleLine]="false"></app-logo>
         </div>
+        <app-language-switcher></app-language-switcher>
+      </div>
+      <div class="footer-content">
+        <div class="footer-block">
+          <p class="title-small">{{ 'FOOTER.COMPANY_SECTION' | translate }}</p>
+          <a class="footer-link" routerLink="/work">{{ 'COMMON.WORK' | translate }}</a>
+          <a class="footer-link" routerLink="/gallery">{{ 'COMMON.GALLERY' | translate }}</a>
+          <a class="footer-link" routerLink="/blog">{{ 'COMMON.BLOG' | translate }}</a>
+        </div>
+        <div class="footer-block">
+          <p class="title-small">{{ 'FOOTER.CONTACT_SECTION' | translate }}</p>
+          <div class="contact-info">
+            <p class="footer-link">{{profile?.location?.trim()}}</p>
+            <p class="footer-link phone-number" dir="ltr">{{profile?.phone?.trim()}}</p>
+            <p class="footer-link">{{profile?.email?.trim()}}</p>
+          </div>
+        </div>
+        <div class="footer-block">
+          <p class="title-small">{{ 'FOOTER.ABOUT_SECTION' | translate }}</p>
+          <a class="footer-link">{{ 'FOOTER.TERMS_CONDITIONS' | translate }}</a>
+          <a class="footer-link">{{ 'FOOTER.PRIVACY_POLICY' | translate }}</a>
+          <div class="social-section">
+            <p class="title-small">{{ 'FOOTER.FOLLOW_US' | translate }}</p>
+            <div class="social-block">
+              <fa-icon *ngFor="let socialLink of profile?.socialLinks"
+                       (click)="openLink(socialLink.url)"
+                       class="social-link"
+                       [ngClass]="getSocialIconClass(socialLink)"
+                       [icon]="getSocialIcon(socialLink)"></fa-icon>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="footer-divider">
+  </div>
+  <div class="footer-divider">
 
-    </div>
-    <b class="footer-copyright-center">
-         {{'FOOTER.COPYRIGHT' | translate}}
-    </b>
+  </div>
+  <b class="footer-copyright-center">
+    {{ 'FOOTER.COPYRIGHT' | translate }}
+  </b>
 </footer>

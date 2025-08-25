@@ -1,24 +1,26 @@
 <div class="member-block">
-    <div class="member-block-card">
-        <img class="member-picture"
-             [src]="getProfileImageUrl()"
-             [alt]="getProfileImageAlt()"
-             (error)="onImageError($event)" />
-        <div class="member-title-wrapper">
-            <label class="member-name">{{member.name}}</label>
-            <label class="light">{{member.role}}</label>
-        </div>
+  <div class="member-block-card">
+    <img class="member-picture"
+         [src]="getProfileImageUrl()"
+         [alt]="getProfileImageAlt()"
+         (error)="onImageError($event)"/>
+    <div class="member-title-wrapper">
+      <label class="member-name">{{ member.name }}</label>
+      <label class="light">{{ member.role }}</label>
     </div>
-    <div class="overlay">
-        <div class="social-block">
-            <i class="social-link"
-               *ngFor="let socialLink of member.socialLinks"
-               (click)="handleClick(socialLink.url)"
-               [title]="socialLink.platform">
-                <fa-icon [icon]="getSocialIconClass(socialLink)">
-
-                </fa-icon>
-            </i>
-        </div>
+  </div>
+  <div class="overlay">
+    <div class="social-block">
+      <i class="social-link"
+         *ngFor="let socialLink of member.socialLinks"
+         (click)="handleClick(socialLink.url)"
+         [title]="socialLink.platform">
+        <fa-icon class="social-link"
+                 [ngClass]="getSocialIconClass(socialLink)"
+                 [icon]="getSocialIcon(socialLink)"
+        >
+        </fa-icon>
+      </i>
     </div>
+  </div>
 </div>

@@ -1,148 +1,182 @@
 using Al_Furat.Server.Data;
 using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Enums;
+using Al_Furat.Server.Dtos.GalleryItems;
 using Al_Furat.Server.Interfaces;
 using Al_Furat.Server.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
 
-public class GalleryService(ApplicationDbContext context, IHttpContextAccessor httpContextAccessor)
+public class GalleryService(
+    ApplicationDbContext context,
+    IImageService imageService)
     : IGalleryService
 {
     public async Task<List<GalleryItemDto>> GetAllAsync()
     {
         return await context.GalleryItems
-            .Include(g => g.SubItems)
-            .ThenInclude(g => g.GalleryImage)
             .Include(g => g.GalleryImage)
             .OrderBy(g => g.DisplayOrder)
-            .Select(x => Convert(x, httpContextAccessor))
+            .Select(x => Convert(x))
+            .AsNoTracking()
             .ToListAsync();
     }
 
     public async Task<GalleryItemDto?> GetByIdAsync(int id)
     {
-        var entity = await context.GalleryItems
-            .Include(g => g.SubItems)
-            .ThenInclude(g => g.GalleryImage)
-            .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == id);
+        var entity = await GetGalleryItem(id);
 
-        return entity is null ? null : Convert(entity, httpContextAccessor);
+        return entity is null ? null : Convert(entity);
     }
 
-    public async Task<GalleryItemDto> CreateAsync(GalleryItem createDto)
+    public async Task<GalleryItemDto> CreateAsync(CreateGalleryItemDto createDto)
     {
-        throw new NotImplementedException();
-    }
-
-    public async Task<GalleryItemDto> UpdateAsync(GalleryItem updateDto)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<bool> DeleteAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<bool> ExistsAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<GalleryItemDto> AddSubItemAsync(int parentId, GalleryItem subItem)
-    {
-        var parent = await context.GalleryItems
-            .Include(g => g.SubItems)
-            .ThenInclude(g => g.GalleryImage)
-            .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == parentId);
-
-        if (parent is null)
+        var entity = new GalleryItem()
         {
-            throw new ArgumentException("Parent gallery item not found");
+            DisplayOrder = createDto.DisplayOrder
+        };
+        
+        if (createDto.GalleryImage is not null)
+        {
+            var newProfileImage =
+                await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: createDto.GalleryImage));
+            entity.GalleryImage = newProfileImage;
+            entity.GalleryImageId = newProfileImage.Id;
         }
 
-        parent.SubItems.Add(subItem);
+        await context.GalleryItems.AddAsync(entity);
         await context.SaveChangesAsync();
 
-        return Convert(subItem, httpContextAccessor);
+        return Convert(entity);
     }
 
-    public async Task<bool> RemoveSubItemAsync(int parentId, int subItemId)
+    public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto)
     {
-        var parent = await context.GalleryItems
-            .Include(g => g.SubItems)
-            .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == parentId);
+        var entity = await GetGalleryItem(updateDto.Id);
 
-        var subItem = parent?.SubItems.FirstOrDefault(s => s.Id == subItemId);
-        if (subItem is null)
-        {
-            return false;
-        }
-
-        parent?.SubItems.Remove(subItem);
-        await context.SaveChangesAsync();
-        return true;
-    }
-
-    public async Task<GalleryItemDto> AddGalleryItemTranslationAsync(int itemId, GalleryItemTranslation content)
-    {
-        var item = await context.GalleryItems
-            .Include(g => g.SubItems)
-            .ThenInclude(g => g.GalleryImage)
-            .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == itemId);
-
-        if (item is null)
+        if (entity is null)
         {
             throw new ArgumentException("Gallery item not found");
         }
 
-        item.GalleryItemTranslations.Add(content);
+        entity.DisplayOrder = updateDto.DisplayOrder;
+
+        int? imageIdToDelete = null;
+
+        if (updateDto.GalleryImage is not null)
+        {
+            var newProfileImage =
+                await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: updateDto.GalleryImage));
+            entity.GalleryImage = newProfileImage;
+            entity.GalleryImageId = newProfileImage.Id;
+
+            imageIdToDelete = entity.GalleryImage?.Id;
+        }
+
+        context.GalleryItems.Update(entity);
         await context.SaveChangesAsync();
 
-        return Convert(item, httpContextAccessor);
+        if (imageIdToDelete.HasValue)
+        {
+            await imageService.DeleteImageAsync(imageIdToDelete.Value);
+        }
+
+        return Convert(entity);
     }
 
-    public async Task<bool> RemoveGalleryItemTranslationAsync(int itemId, int contentId)
+    public async Task<bool> DeleteAsync(int id)
     {
-        var item = await context.GalleryItems
-            .Include(g => g.SubItems)
-            .ThenInclude(g => g.GalleryImage)
-            .Include(g => g.GalleryImage)
-            .FirstOrDefaultAsync(g => g.Id == itemId);
+        var entity = await GetGalleryItem(id);
 
-        var content = item?.GalleryItemTranslations.FirstOrDefault(c => c.Id == contentId);
-        if (content is null)
+        if (entity is null)
         {
             return false;
         }
 
-        item?.GalleryItemTranslations.Remove(content);
+        context.GalleryItems.Remove(entity);
         await context.SaveChangesAsync();
+
         return true;
     }
 
-    private static GalleryItemDto Convert(GalleryItem galleryItem, IHttpContextAccessor httpContextAccessor)
+    public async Task<bool> ExistsAsync(int id)
     {
-        LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
+        var entity = await GetGalleryItem(id);
 
-        var translation = galleryItem.GalleryItemTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
-                          galleryItem.GalleryItemTranslations.FirstOrDefault();
+        return entity is not null;
+    }
 
+    private Task<GalleryItem?> GetGalleryItem(int id)
+    {
+        return context.GalleryItems
+            .Include(g => g.GalleryImage)
+            .FirstOrDefaultAsync(g => g.Id == id);
+    }
+
+
+    private static GalleryItemDto Convert(GalleryItem galleryItem)
+    {
         return new GalleryItemDto(
             galleryItem.Id,
-            galleryItem.ColumnsCount,
-            galleryItem.RowsCount,
             galleryItem.DisplayOrder,
-            ImageDto.Convert(galleryItem.GalleryImage),
-            galleryItem.SubItems.Select(x => Convert(x, httpContextAccessor)).ToList(),
-            requestedCultureCode.ToString(),
-            translation?.Text
+            ImageDto.Convert(galleryItem.GalleryImage)
+        );
+    }
+
+
+    public async Task<GalleryConfigurationDto?> GetGalleryConfiguration()
+    {
+        var config = await context.GalleryConfigurations.FirstOrDefaultAsync();
+        return config is null
+            ? null
+            : new GalleryConfigurationDto(
+                config.ItemSelector,
+                config.ColumnWidth,
+                config.Gutter,
+                config.PercentPosition,
+                config.Stamp,
+                config.FitWidth,
+                config.OriginLeft,
+                config.OriginTop,
+                config.ContainerStyle,
+                config.Resize,
+                config.InitLayout,
+                config.HorizontalOrder
+            );
+    }
+
+    public async Task<GalleryConfigurationDto> SetGalleryConfiguration(GalleryConfigurationDto galleryConfigurationDto)
+    {
+        var config = await context.GalleryConfigurations.FirstOrDefaultAsync() ?? new GalleryConfiguration();
+        config.ItemSelector = galleryConfigurationDto.ItemSelector;
+        config.ColumnWidth = galleryConfigurationDto.ColumnWidth;
+        config.Gutter = galleryConfigurationDto.Gutter;
+        config.PercentPosition = galleryConfigurationDto.PercentPosition;
+        config.Stamp = galleryConfigurationDto.Stamp;
+        config.FitWidth = galleryConfigurationDto.FitWidth;
+        config.OriginLeft = galleryConfigurationDto.OriginLeft;
+        config.OriginTop = galleryConfigurationDto.OriginTop;
+        config.ContainerStyle = galleryConfigurationDto.ContainerStyle;
+        config.Resize = galleryConfigurationDto.Resize;
+        config.InitLayout = galleryConfigurationDto.InitLayout;
+        config.HorizontalOrder = galleryConfigurationDto.HorizontalOrder;
+
+        context.GalleryConfigurations.Update(config);
+        await context.SaveChangesAsync();
+
+        return new GalleryConfigurationDto(
+            config.ItemSelector,
+            config.ColumnWidth,
+            config.Gutter,
+            config.PercentPosition,
+            config.Stamp,
+            config.FitWidth,
+            config.OriginLeft,
+            config.OriginTop,
+            config.ContainerStyle,
+            config.Resize,
+            config.InitLayout,
+            config.HorizontalOrder
         );
     }
 }

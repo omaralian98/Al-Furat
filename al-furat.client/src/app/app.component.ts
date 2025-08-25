@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {LanguageService} from './services';
+import {CompanyProfileService, GalleryService, LanguageService} from './services';
 
 @Component({
   selector: 'app-root',

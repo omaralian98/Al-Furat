@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpParams, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-import { LanguageService } from './language.service';
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpErrorResponse, HttpParams, HttpHeaders} from '@angular/common/http';
+import {Observable, throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
+import {LanguageService} from './language.service';
+import {ToastService} from './toast.service';
 
 export interface ApiResponse<T> {
   data: T;
@@ -27,14 +28,14 @@ export class ApiService {
 
   constructor(
     private http: HttpClient,
-    private languageService: LanguageService
-  ) { }
-
-  // ... (keep your existing methods)
+    private languageService: LanguageService,
+    private toastService: ToastService
+  ) {
+  }
 
   private getHeaders(): HttpHeaders {
     return new HttpHeaders({
-      'Accept-Language': this.languageService.translate.currentLang || 'en'
+      'Accept-Language': this.languageService.translate.currentLang || 'ar'
     });
   }
 
@@ -43,7 +44,7 @@ export class ApiService {
       params,
       headers: this.getHeaders()
     }).pipe(
-      catchError(this.handleError)
+      catchError(error => this.handleError(error))
     );
   }
 
@@ -51,7 +52,7 @@ export class ApiService {
     return this.http.post<T>(`${this.baseUrl}${endpoint}`, data, {
       headers: this.getHeaders()
     }).pipe(
-      catchError(this.handleError)
+      catchError(error => this.handleError(error))
     );
   }
 
@@ -59,7 +60,7 @@ export class ApiService {
     return this.http.put<T>(`${this.baseUrl}${endpoint}`, data, {
       headers: this.getHeaders()
     }).pipe(
-      catchError(this.handleError)
+      catchError(error => this.handleError(error))
     );
   }
 
@@ -67,44 +68,40 @@ export class ApiService {
     return this.http.delete<T>(`${this.baseUrl}${endpoint}`, {
       headers: this.getHeaders()
     }).pipe(
-      catchError(this.handleError)
+      catchError(error => this.handleError(error))
     );
   }
 
   protected createHttpParams(params: any): HttpParams {
-  let httpParams = new HttpParams();
+    let httpParams = new HttpParams();
 
-  if (params) {
-    Object.keys(params).forEach(key => {
-      if (params[key] !== null && params[key] !== undefined) {
-        if (Array.isArray(params[key])) {
-          params[key].forEach((value: any) => {
-            httpParams = httpParams.append(key, value);
-          });
-        } else {
-          httpParams = httpParams.set(key, params[key]);
+    if (params) {
+      Object.keys(params).forEach(key => {
+        if (params[key] !== null && params[key] !== undefined) {
+          if (Array.isArray(params[key])) {
+            params[key].forEach((value: any) => {
+              httpParams = httpParams.append(key, value);
+            });
+          } else {
+            httpParams = httpParams.set(key, params[key]);
+          }
         }
-      }
-    });
-  }
+      });
+    }
 
-  return httpParams;
-}
+    return httpParams;
+  }
 
   private handleError(error: HttpErrorResponse) {
-  let errorMessage = 'An error occurred';
+    let errorMessage = 'An error occurred';
 
-  if (error.error instanceof ErrorEvent) {
-    // Client-side error
-    errorMessage = error.error.message;
-  } else {
-    // Server-side error
-    errorMessage = error.error?.message || error.message || `Error Code: ${error.status}`;
+    if (error.error instanceof ErrorEvent) {
+      errorMessage = error.error.message;
+    } else {
+      errorMessage = error.error?.message || error.message || `Error Code: ${error.status}`;
+    }
+
+    this.toastService.showError(errorMessage);
+    return throwError(() => new Error(errorMessage));
   }
-
-  console.error('API Error:', error);
-  return throwError(() => new Error(errorMessage));
 }
-}
-
-

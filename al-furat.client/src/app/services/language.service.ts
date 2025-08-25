@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import {LanguageCode} from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -30,5 +31,19 @@ export class LanguageService {
     const defaultLang = browserLang?.match(/en|ar/) ? browserLang : 'ar';
 
     return savedLang ?? defaultLang;
+  }
+
+  convertToLanguageCode(inputString: string): LanguageCode | undefined {
+    const normalizedInput = inputString.toUpperCase().replace(/ /g, '_');
+
+    for (const enumKey of Object.keys(LanguageCode)) {
+      if (typeof LanguageCode[enumKey as keyof typeof LanguageCode] === 'string') {
+        const enumValue = LanguageCode[enumKey as keyof typeof LanguageCode] as unknown as string;
+        if (enumValue.toUpperCase().replace(/ /g, '_') === normalizedInput) {
+          return LanguageCode[enumKey as keyof typeof LanguageCode] as LanguageCode;
+        }
+      }
+    }
+    return undefined;
   }
 }

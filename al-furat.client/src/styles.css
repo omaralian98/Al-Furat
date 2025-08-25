@@ -24,9 +24,9 @@ body {
   margin-bottom: 5px;
 }
 
-  body.no-scroll {
-    overflow: hidden;
-  }
+body.no-scroll {
+  overflow: hidden;
+}
 
 a {
   display: block;
@@ -37,9 +37,9 @@ a {
 }
 
 app-root {
-    display: contents;
-    margin: 0;
-    padding: 0;
+  display: contents;
+  margin: 0;
+  padding: 0;
 }
 
 .divider {
@@ -126,7 +126,36 @@ section.first {
 }
 
 .social-link {
-  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 100ms ease, opacity 100ms ease;
+}
+
+.social-link:hover {
+  opacity: 0.6;
+}
+
+.social-link.facebook {
+  color: #1877F2;
+}
+
+.social-link.whatsapp {
+  color: #25D366;
+}
+
+.social-link.instagram {
+  color: #E4405F;
+}
+
+.social-link.telegram {
+  color: #26A5E4;
+}
+
+.social-link.twitter {
+  color: #000000;
+}
+
+.social-link.linkedin {
+  color: #0A66C2;
 }
 
 
@@ -140,8 +169,8 @@ input {
   line-height: 1.2rem;
 }
 
-input:focus{
-    border-color: rgb(67, 70, 77);
+input:focus {
+  border-color: rgb(67, 70, 77);
 }
 
 
@@ -150,7 +179,6 @@ input:focus{
   -ms-user-select: none;
   user-select: none;
 }
-
 
 
 figure {
@@ -170,7 +198,7 @@ figure.border {
 }
 
 figure.shadow {
-  box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
 }
 
 figure.hover:hover {
@@ -198,10 +226,10 @@ figure.hover:hover {
 
 
 .no-scrollbar {
-  -ms-overflow-style: none;  /* Internet Explorer 10+ */
-  scrollbar-width: none;  /* Firefox, Safari 18.2+, Chromium 121+ */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  scrollbar-width: none; /* Firefox, Safari 18.2+, Chromium 121+ */
 }
 
 .no-scrollbar::-webkit-scrollbar {
-  display: none;  /* Older Safari and Chromium */
+  display: none; /* Older Safari and Chromium */
 }

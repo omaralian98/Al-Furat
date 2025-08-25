@@ -214,14 +214,11 @@ public static class DbInitializer
         [
             new GalleryItem()
             {
-                ColumnsCount = 3,
-                RowsCount = 2,
                 DisplayOrder = 4,
                 GalleryImage = images[0]
             },
             new GalleryItem()
             {
-                ColumnsCount = 3,
                 DisplayOrder = 1,
                 GalleryImage = images[2]
             },
@@ -281,14 +278,68 @@ public static class DbInitializer
                 GalleryImage = images[13]
             }
         ];
-        galleryItems[0].SubItems.Add(galleryItems[1]);
-        galleryItems[0].SubItems.Add(galleryItems[2]);
-        galleryItems[0].SubItems.Add(galleryItems[3]);
-        galleryItems[0].SubItems.Add(galleryItems[4]);
 
         await context.GalleryItems.AddRangeAsync(galleryItems);
         await context.SaveChangesAsync();
         fileStreams.ForEach(stream => stream.Dispose());
+        
+        
+        await context.GalleryConfigurations.AddAsync(new GalleryConfiguration()
+        {
+            Gutter = 3,
+            PercentPosition = false,
+            ColumnWidth = 270,
+            FitWidth = true,
+            HorizontalOrder = true
+        });
+        
+        await context.CompanyProfiles.AddAsync(new CompanyProfile()
+        {
+            Email = "Alfurat@alfurat.com",
+            Phone = "+963 946 149 745",
+            CompanyProfileTranslations = 
+            [
+                new CompanyProfileTranslation()
+                {
+                    LanguageCode = LanguageCode.En,
+                    Name = "Al-Furat Orientals",
+                    Location = "Syria - Damascus"
+                },
+                new CompanyProfileTranslation()
+                {
+                    LanguageCode = LanguageCode.Ar,
+                    Name = "الفرات للشرقيات",
+                    Location = "سوريا - دمشق"
+                }
+            ],
+            SocialLinks = 
+                [
+                    new SocialLink()
+                    {
+                        Platform = Platform.Facebook,
+                        Url = "https://facebook.com"
+                    },
+                    new SocialLink()
+                    {
+                        Platform = Platform.WhatsApp,
+                        Url = "https://whatsApp.com"
+                    },
+                    new SocialLink()
+                    {
+                        Platform = Platform.Instagram,
+                        Url = "https://instagram.com"
+                    },
+                    new SocialLink()
+                    {
+                        Platform = Platform.Twitter,
+                        Url = "https://twitter.com"
+                    }
+                ]
+        });
+        
+        await context.SaveChangesAsync();
+        
+        
     }
 
     public static async Task SeedWorkProjects(IServiceScope serviceScope)

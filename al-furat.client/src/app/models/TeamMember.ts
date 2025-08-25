@@ -1,6 +1,6 @@
-import { BaseEntity } from './BaseEntity';
-import { Image, UploadImage } from './Image';
-import { SocialLink } from './SocialLink';
+import {BaseEntity} from './BaseEntity';
+import {Image, UploadImage} from './Image';
+import {SocialLink} from './SocialLink';
 import {LanguageCode} from './LanguageCode';
 
 export interface TeamMember extends BaseEntity {

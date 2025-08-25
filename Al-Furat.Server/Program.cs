@@ -54,6 +54,7 @@ public class Program
         builder.Services.AddScoped<IBlogPostService, BlogPostService>();
         builder.Services.AddScoped<IGalleryService, GalleryService>();
         builder.Services.AddScoped<IImageService, ImageService>();
+        builder.Services.AddScoped<ICompanyProfileService, CompanyProfileService>();
 
         var app = builder.Build();
 

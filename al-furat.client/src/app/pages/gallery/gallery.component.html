@@ -9,13 +9,15 @@
     <!-- Masonry Gallery -->
     <div class="masonry-wrapper" *ngIf="!isLoading() && items().length > 0">
       <ngx-masonry
-        [options]="masonryOptions"
+        [updateLayout]="true"
+        (itemsLoaded)="loaded()"
+        [options]="masonryOptions??{}"
         (error)="reloadLayout()"
         [ordered]="true">
         <div
           ngxMasonryItem
-          [style.width]="masonryOptions.columnWidth + 'px'"
-          [style.margin-bottom]="masonryOptions.gutter + 'px'"
+          [style.width]="'270px'"
+          [style.margin-bottom]="'3px'"
           *ngFor="let item of items()">
           <app-gallery-item [item]="item"></app-gallery-item>
         </div>

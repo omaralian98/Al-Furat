@@ -6,3 +6,4 @@ export * from './SocialLink';
 export * from './WorkProject';
 export * from './TeamMember';
 export * from './LanguageCode';
+export * from './CompanyProfile';

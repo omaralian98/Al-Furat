@@ -1,0 +1,16 @@
+namespace Al_Furat.Server.Dtos.GalleryItems;
+
+public record GalleryConfigurationDto(
+    string? ItemSelector,
+    int? ColumnWidth,
+    int? Gutter,
+    bool? PercentPosition,
+    string? Stamp,
+    bool? FitWidth,
+    bool? OriginLeft,
+    bool? OriginTop,
+    string? ContainerStyle,
+    bool? Resize,
+    bool? InitLayout,
+    bool? HorizontalOrder
+);

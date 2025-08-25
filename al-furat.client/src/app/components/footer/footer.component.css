@@ -128,3 +128,8 @@ footer {
   direction: ltr;
   unicode-bidi: embed;
 }
+
+
+.social-link {
+  font-size: 32px;
+}

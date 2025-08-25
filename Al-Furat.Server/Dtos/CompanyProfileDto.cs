@@ -1,0 +1,22 @@
+namespace Al_Furat.Server.Dtos;
+
+public record CompanyProfileDto(
+    string? Email,
+    string? Phone,
+    string? Name,
+    string? Location,
+    List<SocialLinkDto>? SocialLinks
+);
+
+public record SetCompanyProfileDto(
+    string? Email,
+    string? Phone,
+    List<SocialLinkDto>? SocialLinks,
+    List<CompanyProfileTranslationDto>? Translations
+);
+
+public record CompanyProfileTranslationDto(
+    string LanguageCode,
+    string? Name,
+    string? Location
+);

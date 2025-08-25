@@ -15,22 +15,23 @@ export class GalleryComponent implements OnInit {
   items = signal<GalleryItem[]>([]);
   isLoading = signal<boolean>(true);
 
-  public masonryOptions: NgxMasonryOptions = {
-    gutter: 3,
-    percentPosition: false,
-    columnWidth: 270,
-    fitWidth: true,
-    horizontalOrder: true
-  };
+  masonryOptions: NgxMasonryOptions | undefined;
 
   constructor(private galleryService: GalleryService, private toastService: ToastService) {}
 
   ngOnInit(): void {
     this.loadGallery();
+    this.galleryService.getGalleryConfiguration().subscribe({
+      next: (config) => {
+        this.masonryOptions = config;
+      },
+      complete: () => {
+        this.isLoading.set(false);
+      }
+    });
   }
 
   loadGallery(): void {
-    this.isLoading.set(true);
     this.galleryService.getGalleryItems().subscribe({
       next: (items) => {
         const sortedItems = items.sort((a, b) => {
@@ -40,11 +41,9 @@ export class GalleryComponent implements OnInit {
         });
 
         this.items.set(sortedItems);
-        this.isLoading.set(false);
       },
       error: (error) => {
         this.toastService.showError(error.toString());
-        this.isLoading.set(false);
       }
     });
   }
@@ -53,6 +52,15 @@ export class GalleryComponent implements OnInit {
     if (this.masonry) {
       this.masonry.reloadItems();
       this.masonry.layout();
+    }
+  }
+  isReloaded: boolean = false;
+  loaded(): void {
+    if(!this.isReloaded) {
+      setTimeout(() => {
+        this.reloadLayout();
+      }, 500);
+      this.isReloaded = true;
     }
   }
 }

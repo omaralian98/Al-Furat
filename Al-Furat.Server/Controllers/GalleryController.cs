@@ -1,5 +1,5 @@
+using Al_Furat.Server.Dtos.GalleryItems;
 using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
@@ -9,15 +9,15 @@ namespace Al_Furat.Server.Controllers;
 public class GalleryController(IGalleryService galleryService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<GalleryItem>>> GetGalleryItems()
+    public async Task<ActionResult<List<GalleryItemDto>>> GetGalleryItems()
     {
         var items = await galleryService.GetAllAsync();
         return Ok(items);
     }
-    
+
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<GalleryItem>> GetGalleryItem(int id)
+    public async Task<ActionResult<GalleryItemDto>> GetGalleryItem(int id)
     {
         var item = await galleryService.GetByIdAsync(id);
         if (item is null)
@@ -27,38 +27,18 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
 
         return Ok(item);
     }
-    
-    
+
     [HttpPost]
-    public async Task<ActionResult<GalleryItem>> CreateGalleryItem(GalleryItem item)
+    public async Task<ActionResult<GalleryItemDto>> CreateGalleryItem(CreateGalleryItemDto createGalleryItemDto)
     {
-        var createdItem = await galleryService.CreateAsync(item);
+        var createdItem = await galleryService.CreateAsync(createGalleryItemDto);
         return CreatedAtAction(nameof(GetGalleryItem), new { id = createdItem.Id }, createdItem);
     }
 
-    [HttpPost("{id}/sub-items")]
-    public async Task<ActionResult<GalleryItem>> AddSubItem(int id, GalleryItem subItem)
+    [HttpPut]
+    public async Task<IActionResult> UpdateGalleryItem(UploadGalleryItemDto uploadGalleryItemDto)
     {
-        try
-        {
-            var item = await galleryService.AddSubItemAsync(id, subItem);
-            return Ok(item);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
-
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateGalleryItem(int id, GalleryItem item)
-    {
-        if (id != item.Id)
-        {
-            return BadRequest();
-        }
-
-        var updatedItem = await galleryService.UpdateAsync(item);
+        var updatedItem = await galleryService.UpdateAsync(uploadGalleryItemDto);
         return Ok(updatedItem);
     }
 
@@ -74,41 +54,29 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id}/sub-items/{subItemId}")]
-    public async Task<IActionResult> RemoveSubItem(int id, int subItemId)
+
+    [HttpGet("config")]
+    public async Task<IActionResult> GetGalleryConfiguration()
     {
-        var result = await galleryService.RemoveSubItemAsync(id, subItemId);
-        if (result == false)
+        await Task.Delay(3000);
+
+        var config = await galleryService.GetGalleryConfiguration();
+
+        if (config is null)
         {
             return NotFound();
         }
 
-        return NoContent();
-    }
+        return Ok(config);
+    }    
+    
 
-    [HttpPost("{id}/localized-content")]
-    public async Task<ActionResult<GalleryItem>> AddGalleryItemTranslation(int id, GalleryItemTranslation content)
+    [HttpPut("config")]
+    public async Task<ActionResult<GalleryConfigurationDto>> SetGalleryConfiguration(
+        GalleryConfigurationDto galleryConfigurationDto)
     {
-        try
-        {
-            var item = await galleryService.AddGalleryItemTranslationAsync(id, content);
-            return Ok(item);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
+        var config = await galleryService.SetGalleryConfiguration(galleryConfigurationDto);
 
-    [HttpDelete("{id}/localized-content/{contentId}")]
-    public async Task<IActionResult> RemoveGalleryItemTranslation(int id, int contentId)
-    {
-        var result = await galleryService.RemoveGalleryItemTranslationAsync(id, contentId);
-        if (result == false)
-        {
-            return NotFound();
-        }
-
-        return NoContent();
+        return Ok(config);
     }
 }
