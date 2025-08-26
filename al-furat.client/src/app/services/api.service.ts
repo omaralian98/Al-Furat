@@ -4,6 +4,7 @@ import {Observable, throwError} from 'rxjs';
 import {catchError} from 'rxjs/operators';
 import {LanguageService} from './language.service';
 import {ToastService} from './toast.service';
+import {environment} from '../../environments/environment';
 
 export interface ApiResponse<T> {
   data: T;
@@ -101,7 +102,9 @@ export class ApiService {
       errorMessage = error.error?.message || error.message || `Error Code: ${error.status}`;
     }
 
-    this.toastService.showError(errorMessage);
+    if (!environment.useLocalData) {
+      this.toastService.showError(errorMessage);
+    }
     return throwError(() => new Error(errorMessage));
   }
 }

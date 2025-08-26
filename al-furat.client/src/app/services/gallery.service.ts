@@ -7,6 +7,7 @@ import {GalleryItem} from '../models';
 import {PagedResult} from '../models/PagedResult';
 import {QueryParameters} from '../models/QueryParameters';
 import {HttpParams} from '@angular/common/http';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +21,41 @@ export class GalleryService extends ApiService {
       .set('pageNumber', param?.pageNumber?.toString() || '1')
       .set('pageSize', param?.pageSize?.toString() || '10');
 
-    return  this.get<PagedResult<GalleryItem>>(`${this.BaseUrl}`, params);
+    return this.get<PagedResult<GalleryItem>>(`${this.BaseUrl}`, params).pipe(
+      catchError((err) => {
+        if (environment.useLocalData) {
+          let galleryItem = [] as GalleryItem[];
+          for (let i = 1; i <= 40; i++) {
+            galleryItem.push(
+              {
+                galleryImage: {
+                  url: `../../assets/images/gallery/${i}.jpg`
+                }
+              } as GalleryItem)
+          }
+
+          return of({
+            items: galleryItem,
+            totalCount: galleryItem.length,
+            pageNumber: 1,
+            pageSize: galleryItem.length,
+            totalPages: 1,
+            hasNextPage: false,
+            hasPreviousPage: false,
+          } as PagedResult<GalleryItem>);
+        } else {
+          return of({
+            items: [],
+            totalCount: 0,
+            pageNumber: 0,
+            pageSize: 0,
+            totalPages: 0,
+            hasNextPage: false,
+            hasPreviousPage: false,
+          } as PagedResult<GalleryItem>);
+        }
+      })
+    );
   }
 
   getGalleryItemById(id: number): Observable<GalleryItem> {

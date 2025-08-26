@@ -16,8 +16,6 @@ export class GalleryComponent implements OnInit {
 
   newItem: Partial<GalleryItem> = {
     text: '',
-    columnsCount: 1,
-    rowsCount: 1,
     displayOrder: 0
   };
 
@@ -117,8 +115,6 @@ export class GalleryComponent implements OnInit {
   private resetForm(): void {
     this.newItem = {
       text: '',
-      columnsCount: 1,
-      rowsCount: 1,
       displayOrder: 0
     };
   }

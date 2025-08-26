@@ -69,12 +69,13 @@ export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
       next: (resp: PagedResult<GalleryItem>) => {
         const incoming: GalleryItem[] = resp.items ?? [];
 
-        if (incoming.length === 0) {
+
+        this.items.set([...this.items(), ...incoming]);
+
+        if (incoming.length === 0 || !resp.hasNextPage) {
           this.endReached.set(true);
           return;
         }
-
-        this.items.set([...this.items(), ...incoming]);
 
         if (incoming.length < this.pageSize) {
           this.endReached.set(true);

@@ -1,4 +1,4 @@
 export enum LanguageCode {
-  Ar,
-  En
+  Ar = 'ar',
+  En = 'en'
 }

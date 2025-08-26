@@ -79,7 +79,7 @@ public static class DbInitializer
                     new SocialLink()
                     {
                         Platform = Platform.WhatsApp,
-                        Url = "https://wa.me/qr/2C6ERMFAUPJXK1"
+                        Url = "https://wa.me/963933457088"
                     }
                 ],
                 TeamMemberTranslations =
@@ -161,6 +161,11 @@ public static class DbInitializer
                     {
                         Platform = Platform.Facebook,
                         Url = "https://www.facebook.com/salim.alayan.3"
+                    },
+                    new SocialLink()
+                    {
+                        Platform = Platform.WhatsApp,
+                        Url = "https://wa.me/936937962090"
                     }
                 ],
                 TeamMemberTranslations =
@@ -193,9 +198,10 @@ public static class DbInitializer
 
         string dirctoryPath = Path.Combine(env.WebRootPath, "images/gallery/");
 
+        List<GalleryItem> galleryItems = [];
         List<Image> images = [];
         List<FileStream> fileStreams = [];
-        for (int i = 2; i <= 15; i++)
+        for (int i = 1; i <= 40; i++)
         {
             var path = Path.Combine(dirctoryPath, $"{i}.jpg");
             FileStream stream = new(path, FileMode.Open, FileAccess.Read);
@@ -208,76 +214,11 @@ public static class DbInitializer
             fileStreams.Add(stream);
             var image = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(formFile));
             images.Add(image);
+            galleryItems.Add(new GalleryItem
+            {
+                GalleryImage = image
+            });
         }
-
-        List<GalleryItem> galleryItems =
-        [
-            new GalleryItem()
-            {
-                DisplayOrder = 4,
-                GalleryImage = images[0]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 1,
-                GalleryImage = images[2]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 2,
-                GalleryImage = images[3]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 3,
-                GalleryImage = images[4]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 5,
-                GalleryImage = images[5]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 6,
-                GalleryImage = images[6]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 7,
-                GalleryImage = images[7]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 8,
-                GalleryImage = images[8]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 9,
-                GalleryImage = images[9]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 10,
-                GalleryImage = images[10]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 11,
-                GalleryImage = images[11]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 12,
-                GalleryImage = images[12]
-            },
-            new GalleryItem()
-            {
-                DisplayOrder = 13,
-                GalleryImage = images[13]
-            }
-        ];
 
         await context.GalleryItems.AddRangeAsync(galleryItems);
         await context.SaveChangesAsync();
@@ -296,7 +237,7 @@ public static class DbInitializer
         await context.CompanyProfiles.AddAsync(new CompanyProfile()
         {
             Email = "Alfurat@alfurat.com",
-            Phone = "+963 946 149 745",
+            Phone = "+936 937 962 090",
             CompanyProfileTranslations = 
             [
                 new CompanyProfileTranslation()
@@ -317,12 +258,12 @@ public static class DbInitializer
                     new SocialLink()
                     {
                         Platform = Platform.Facebook,
-                        Url = "https://facebook.com"
+                        Url = "https://www.facebook.com/smiralian72"
                     },
                     new SocialLink()
                     {
                         Platform = Platform.WhatsApp,
-                        Url = "https://whatsApp.com"
+                        Url = "https://wa.me/936937962090"
                     },
                     new SocialLink()
                     {

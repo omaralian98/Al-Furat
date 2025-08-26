@@ -50,15 +50,15 @@ export class CompanyProfileService extends ApiService {
       name: languageCode === LanguageCode.En ? "Al-Furat Orientals" : "الفرات للشرقيات",
       location: languageCode === LanguageCode.En ? "Syria - Damascus" : "سوريا - دمشق",
       email: "Alfurat@alfurat.com",
-      phone: "+963 946 149 745",
+      phone: "+936 937 962 090",
       socialLinks: [
         {
           platform: Platform.Facebook,
-          url: "https://facebook.com"
+          url: "https://www.facebook.com/smiralian72"
         },
         {
           platform: Platform.WhatsApp,
-          url: "https://whatsApp.com"
+          url: "https://wa.me/936937962090"
         },
         {
           platform: Platform.Instagram,

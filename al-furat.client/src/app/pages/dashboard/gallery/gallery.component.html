@@ -29,31 +29,31 @@
           ></textarea>
         </div>
 
-        <div class="form-group">
-          <label for="columnsCount">Columns Count</label>
-          <input
-            type="number"
-            id="columnsCount"
-            [(ngModel)]="newItem.columnsCount"
-            name="columnsCount"
-            min="1"
-            max="12"
-            placeholder="Enter columns count"
-          />
-        </div>
+<!--        <div class="form-group">-->
+<!--          <label for="columnsCount">Columns Count</label>-->
+<!--          <input-->
+<!--            type="number"-->
+<!--            id="columnsCount"-->
+<!--            [(ngModel)]="newItem.columnsCount"-->
+<!--            name="columnsCount"-->
+<!--            min="1"-->
+<!--            max="12"-->
+<!--            placeholder="Enter columns count"-->
+<!--          />-->
+<!--        </div>-->
 
-        <div class="form-group">
-          <label for="rowsCount">Rows Count</label>
-          <input
-            type="number"
-            id="rowsCount"
-            [(ngModel)]="newItem.rowsCount"
-            name="rowsCount"
-            min="1"
-            max="12"
-            placeholder="Enter rows count"
-          />
-        </div>
+<!--        <div class="form-group">-->
+<!--          <label for="rowsCount">Rows Count</label>-->
+<!--          <input-->
+<!--            type="number"-->
+<!--            id="rowsCount"-->
+<!--            [(ngModel)]="newItem.rowsCount"-->
+<!--            name="rowsCount"-->
+<!--            min="1"-->
+<!--            max="12"-->
+<!--            placeholder="Enter rows count"-->
+<!--          />-->
+<!--        </div>-->
 
         <div class="form-group">
           <label for="displayOrder">Display Order</label>
@@ -86,16 +86,16 @@
           <img [src]="item.galleryImage?.url || '/assets/images/No_Image.jpg'" [alt]="'Gallery Item ' + item.id" />
 
         </div>
-        
+
         <div class="gallery-content">
           <h3 class="gallery-title">Gallery Item {{ item.id || 'New' }}</h3>
           <p class="gallery-text">{{ item.text }}</p>
           <div class="gallery-details">
-            <span class="detail-tag">Columns: {{ item.columnsCount }}</span>
-            <span class="detail-tag">Rows: {{ item.rowsCount }}</span>
+<!--            <span class="detail-tag">Columns: {{ item.columnsCount }}</span>-->
+<!--            <span class="detail-tag">Rows: {{ item.rowsCount }}</span>-->
             <span class="detail-tag">Order: {{ item.displayOrder }}</span>
           </div>
-          
+
           <div class="gallery-actions">
             <button class="edit-button" (click)="showEditItemForm(item)">
               <i class="fas fa-edit"></i>
