@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { GalleryItem } from '../../models';
 
 @Component({
@@ -9,6 +9,8 @@ import { GalleryItem } from '../../models';
 })
 export class GalleryItemComponent {
   @Input() item!: GalleryItem;
+  @Output() loaded: EventEmitter<any> = new EventEmitter();
+
 
   getImageUrl(item: GalleryItem): string {
     return item.galleryImage?.url || 'assets/images/No_Image.jpg';
@@ -16,5 +18,9 @@ export class GalleryItemComponent {
 
   getImageAlt(item: GalleryItem): string {
     return item.galleryImage?.altText || item.text || 'Gallery image';
+  }
+
+  emit() {
+    this.loaded?.emit();
   }
 }

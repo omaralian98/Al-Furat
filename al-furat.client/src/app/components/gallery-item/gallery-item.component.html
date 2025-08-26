@@ -1,14 +1,9 @@
 <div class="gallery-item">
   <img
+    loading="lazy"
     masonryLazy
+    (load)="emit()"
     [src]="getImageUrl(item)"
     [alt]="getImageAlt(item)"
-    loading="lazy"
   />
-
-  <div class="item-overlay" *ngIf="item.text">
-    <div class="item-text">
-      {{ item.text }}
-    </div>
-  </div>
 </div>

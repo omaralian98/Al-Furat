@@ -9,17 +9,15 @@
     <!-- Masonry Gallery -->
     <div class="masonry-wrapper" *ngIf="!isLoading() && items().length > 0">
       <ngx-masonry
-        [updateLayout]="true"
-        (itemsLoaded)="loaded()"
         [options]="masonryOptions??{}"
         (error)="reloadLayout()"
         [ordered]="true">
         <div
           ngxMasonryItem
-          [style.width]="'270px'"
-          [style.margin-bottom]="'3px'"
+          [style.width]="masonryOptions?.columnWidth + 'px'"
+          [style.margin-bottom]="masonryOptions?.gutter + 'px'"
           *ngFor="let item of items()">
-          <app-gallery-item [item]="item"></app-gallery-item>
+          <app-gallery-item (loaded)="imageLoaded()"  [item]="item"></app-gallery-item>
         </div>
       </ngx-masonry>
     </div>
@@ -31,7 +29,6 @@
   </div>
 </div>
 
-<!-- Fallback "Load more" button -->
 <app-button
   class="load-more"
   (onClick)="loadNextPage()"
@@ -40,5 +37,3 @@
 >
 </app-button>
 
-<!-- Intersection Observer sentinel -->
-<div #infiniteScrollAnchor style="height: 1px;"></div>

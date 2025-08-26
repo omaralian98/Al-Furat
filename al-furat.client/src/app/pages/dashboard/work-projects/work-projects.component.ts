@@ -35,7 +35,7 @@ export class WorkProjectsComponent implements OnInit {
     this.isLoading = true;
     this.workProjectService.getWorkProjects().subscribe({
       next: (projects) => {
-        this.workProjects = projects;
+        this.workProjects = projects.items;
         this.isLoading = false;
       },
       error: (error) => {

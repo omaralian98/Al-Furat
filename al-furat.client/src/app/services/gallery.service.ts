@@ -24,24 +24,33 @@ export class GalleryService extends ApiService {
     return this.get<PagedResult<GalleryItem>>(`${this.BaseUrl}`, params).pipe(
       catchError((err) => {
         if (environment.useLocalData) {
-          let galleryItem = [] as GalleryItem[];
-          for (let i = 1; i <= 40; i++) {
-            galleryItem.push(
-              {
-                galleryImage: {
-                  url: `assets/images/gallery/${i}.jpg`
-                }
-              } as GalleryItem)
+          const TOTAL_ITEMS = 40;
+          const pageNumber = Math.max(1, param?.pageNumber ?? 1);
+          const pageSize = Math.max(1, param?.pageSize ?? 10);
+
+          const startIndex = (pageNumber - 1) * pageSize;
+          const endIndex = Math.min(TOTAL_ITEMS, startIndex + pageSize);
+
+          const galleryItem: GalleryItem[] = [];
+          for (let i = startIndex + 1; i <= endIndex; i++) {
+            galleryItem.push({
+              displayOrder: i,
+              galleryImage: {
+                url: `assets/images/gallery/${i}.jpg`
+              }
+            } as GalleryItem);
           }
+
+          const totalPages = Math.ceil(TOTAL_ITEMS / pageSize);
 
           return of({
             items: galleryItem,
-            totalCount: galleryItem.length,
-            pageNumber: 1,
-            pageSize: galleryItem.length,
-            totalPages: 1,
-            hasNextPage: false,
-            hasPreviousPage: false,
+            totalCount: TOTAL_ITEMS,
+            pageNumber: pageNumber,
+            pageSize: pageSize,
+            totalPages: totalPages,
+            hasNextPage: pageNumber < totalPages,
+            hasPreviousPage: pageNumber > 1,
           } as PagedResult<GalleryItem>);
         } else {
           return of({

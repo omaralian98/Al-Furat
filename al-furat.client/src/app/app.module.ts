@@ -47,7 +47,6 @@ import {TeamComponent as DashboardTeamComponent} from './pages/dashboard/team/te
 // Services
 import {
   LanguageService,
-  DataLoadingService,
   TeamMemberService,
   WorkProjectService,
   BlogPostService,
@@ -60,6 +59,7 @@ import {
 import {SafeUrlPipe} from './pages/work-view/safe-url.pipe';
 import {ToastComponent} from './components/toast/toast.component';
 import {provideAnimations} from '@angular/platform-browser/animations';
+import {NgOptimizedImage} from "@angular/common";
 
 
 @NgModule({
@@ -101,20 +101,20 @@ import {provideAnimations} from '@angular/platform-browser/animations';
     DashboardTeamComponent,
     ToastComponent
   ],
-  imports: [
-    BrowserModule,
-    HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule,
-    AppRoutingModule,
-    FontAwesomeModule,
-    AppLocalizationModule,
-    NgxMasonryModule,
-    SafeUrlPipe
-  ],
+    imports: [
+        BrowserModule,
+        HttpClientModule,
+        FormsModule,
+        ReactiveFormsModule,
+        AppRoutingModule,
+        FontAwesomeModule,
+        AppLocalizationModule,
+        NgxMasonryModule,
+        SafeUrlPipe,
+        NgOptimizedImage
+    ],
   providers: [
     LanguageService,
-    DataLoadingService,
     TeamMemberService,
     WorkProjectService,
     BlogPostService,

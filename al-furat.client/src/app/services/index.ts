@@ -4,7 +4,6 @@ export * from './work-project.service';
 export * from './blog-post.service';
 export * from './auth.service';
 export * from './language.service';
-export * from './data-loading.service';
 export * from './toast.service';
 export * from './dashboard.service';
 export * from './company-profile.service';

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BlogPost } from '../models/BlogPost';
-import { ApiService, PaginationParams } from './api.service';
+import { BlogPost } from '../models';
+import { ApiService } from './api.service';
+import {QueryParameters} from '../models/QueryParameters';
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +11,8 @@ export class BlogPostService extends ApiService {
 
   private BaseUrl: string = "/BlogPosts";
 
-  getBlogPosts(pagination?: PaginationParams): Observable<BlogPost[]> {
-    let params = this.createHttpParams({...pagination });
+  getBlogPosts(param?: QueryParameters): Observable<BlogPost[]> {
+    let params = this.createHttpParams({...param });
     return this.get<BlogPost[]>(this.BaseUrl, params);
   }
 
@@ -30,4 +31,4 @@ export class BlogPostService extends ApiService {
   deleteBlogPost(id: number): Observable<void> {
     return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
-} 
+}

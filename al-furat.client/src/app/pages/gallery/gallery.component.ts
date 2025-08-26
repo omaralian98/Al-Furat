@@ -5,7 +5,6 @@ import {NgxMasonryComponent, NgxMasonryOptions} from 'ngx-masonry';
 import {of} from 'rxjs';
 import {catchError, tap} from 'rxjs/operators';
 import {PagedResult} from '../../models/PagedResult';
-import {AfterViewInit, OnDestroy} from '@angular/core';
 
 @Component({
   selector: 'app-gallery',
@@ -13,7 +12,7 @@ import {AfterViewInit, OnDestroy} from '@angular/core';
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
-export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
+export class GalleryComponent implements OnInit {
   @ViewChild(NgxMasonryComponent) masonry!: NgxMasonryComponent;
 
   items = signal<GalleryItem[]>([]);
@@ -22,12 +21,9 @@ export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
   masonryOptions: NgxMasonryOptions | undefined;
 
   page = 1;
-  readonly pageSize = 20;
+  readonly pageSize = 10;
   isLoadingMore = signal<boolean>(false);
   endReached = signal<boolean>(false);
-
-  @ViewChild('infiniteScrollAnchor', {static: false}) infiniteScrollAnchor: any;
-  private io?: IntersectionObserver;
 
   constructor(private galleryService: GalleryService, private toastService: ToastService) {
   }
@@ -47,17 +43,6 @@ export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
       this.isLoading.set(false);
       this.loadNextPage();
     });
-  }
-
-  ngAfterViewInit(): void {
-    this.setupIntersectionObserver();
-  }
-
-  ngOnDestroy(): void {
-    if (this.io) {
-      this.io.disconnect();
-      this.io = undefined;
-    }
   }
 
   loadNextPage(): void {
@@ -83,7 +68,6 @@ export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
           this.page += 1;
         }
 
-        setTimeout(() => this.reloadLayout(), 250);
       },
       error: (error) => {
         this.toastService.showError(error.toString());
@@ -94,44 +78,18 @@ export class GalleryComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  private setupIntersectionObserver(): void {
-    if (this.io) {
-      this.io.disconnect();
-    }
-    if (!this.infiniteScrollAnchor?.nativeElement) return;
-
-    this.io = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      if (entry.isIntersecting) {
-        this.loadNextPage();
-      }
-    }, {
-      root: null,
-      rootMargin: '800px 0px',
-      threshold: 0.01
-    });
-
-    this.io.observe(this.infiniteScrollAnchor.nativeElement);
-  }
-
   reloadLayout(): void {
     if (this.masonry) {
       this.masonry.reloadItems();
       this.masonry.layout();
     }
   }
+  timeout: any;
 
-  isReloaded: boolean = false;
-
-  loaded(): void {
-    if (!this.isReloaded) {
-      setTimeout(() => {
-        this.reloadLayout();
-        if (!this.io) {
-          this.setupIntersectionObserver();
-        }
-      }, 500);
-      this.isReloaded = true;
-    }
+  imageLoaded() {
+    clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      this.reloadLayout();
+    }, 500);
   }
 }

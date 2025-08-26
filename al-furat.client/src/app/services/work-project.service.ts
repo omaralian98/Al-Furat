@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { WorkProject } from '../models/WorkProject';
-import { ApiService, PaginationParams } from './api.service';
+import { WorkProject } from '../models';
+import { ApiService } from './api.service';
+import {QueryParameters} from '../models/QueryParameters';
+import {PagedResult} from '../models/PagedResult';
 
 
 @Injectable({
@@ -11,9 +13,9 @@ export class WorkProjectService extends ApiService {
 
   private BaseUrl: string = "/WorkProjects";
 
-  getWorkProjects(pagination?: PaginationParams): Observable<WorkProject[]> {
-    let params = this.createHttpParams({...pagination });
-    return this.get<WorkProject[]>(this.BaseUrl, params);
+  getWorkProjects(param?: QueryParameters): Observable<PagedResult<WorkProject>> {
+    let params = this.createHttpParams({...param });
+    return this.get<PagedResult<WorkProject>>(this.BaseUrl, params);
   }
 
   getWorkProjectById(id: number): Observable<WorkProject> {
@@ -31,4 +33,4 @@ export class WorkProjectService extends ApiService {
   deleteWorkProject(id: number): Observable<void> {
     return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
-} 
+}

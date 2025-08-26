@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable, forkJoin, map } from 'rxjs';
+import { Observable, forkJoin, map, of } from 'rxjs';
 import { WorkProjectService, GalleryService, BlogPostService, TeamMemberService } from './index';
+
+import { catchError } from 'rxjs/operators';
 
 export interface DashboardStats {
   workProjects: number;
@@ -21,19 +23,31 @@ export class DashboardService {
   ) {}
 
   loadStats(): Observable<DashboardStats> {
-    throw Error;
-    // return forkJoin({
-    //   workProjects: this.workProjectService.getWorkProjects(),
-    //   galleryItems: this.galleryService.getGalleryItems(),
-    //   blogPosts: this.blogPostService.getBlogPosts(),
-    //   teamMembers: this.teamMemberService.getTeamMembers()
-    // }).pipe(
-    //   map(results => ({
-    //     workProjects: results.workProjects.length,
-    //     //galleryItems: results.galleryItems.length,
-    //     blogPosts: results.blogPosts.length,
-    //     teamMembers: results.teamMembers.length
-    //   }))
-    // );
+    const workProjects$ = this.workProjectService.getWorkProjects().pipe(
+      map(res => res.totalCount),
+      catchError(() => of(-1))
+    );
+
+    const galleryItems$ = this.galleryService.getGalleryItems().pipe(
+      map(res => res.totalCount),
+      catchError(() => of(-1))
+    );
+
+    const blogPosts$ = this.blogPostService.getBlogPosts().pipe(
+      map(posts => posts.length),
+      catchError(() => of(-1))
+    );
+
+    const teamMembers$ = this.teamMemberService.getTeamMembers().pipe(
+      map(members => members.length),
+      catchError(() => of(-1))
+    );
+
+    return forkJoin({
+      workProjects: workProjects$,
+      galleryItems: galleryItems$,
+      blogPosts: blogPosts$,
+      teamMembers: teamMembers$
+    });
   }
 }

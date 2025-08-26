@@ -6,21 +6,6 @@ import {LanguageService} from './language.service';
 import {ToastService} from './toast.service';
 import {environment} from '../../environments/environment';
 
-export interface ApiResponse<T> {
-  data: T;
-  success: boolean;
-  message?: string;
-  totalCount?: number;
-}
-
-export interface PaginationParams {
-  page: number;
-  pageSize: number;
-  sortBy?: string;
-  sortOrder?: 'asc' | 'desc';
-}
-
-
 @Injectable({
   providedIn: 'root'
 })
