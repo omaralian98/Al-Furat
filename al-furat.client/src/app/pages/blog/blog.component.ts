@@ -32,7 +32,7 @@ export class BlogComponent implements OnInit {
   }
 
   getFeaturedImageUrl(post: BlogPost): string {
-    return post.featuredImage?.url || '../../../assets/images/blog/default-blog-image.jpg';
+    return post.featuredImage?.url || 'assets/images/blog/default-blog-image.jpg';
   }
 
   getFeaturedImageAlt(post: BlogPost): string {

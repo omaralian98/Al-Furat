@@ -83,7 +83,7 @@
     <div class="gallery-grid" *ngIf="galleryItems.length > 0">
       <div class="gallery-card" *ngFor="let item of galleryItems">
         <div class="gallery-image">
-          <img [src]="item.galleryImage?.url || '/assets/images/No_Image.jpg'" [alt]="'Gallery Item ' + item.id" />
+          <img [src]="item.galleryImage?.url || 'assets/images/No_Image.jpg'" [alt]="'Gallery Item ' + item.id" />
 
         </div>
 

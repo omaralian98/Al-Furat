@@ -26,7 +26,7 @@ export class OurTeamCardComponent {
   }
 
   getProfileImageUrl(): string {
-    return this.member.profileImage?.url || '../../../assets/images/No_Image.jpg';
+    return this.member.profileImage?.url || 'assets/images/No_Image.jpg';
   }
 
   getProfileImageAlt(): string {

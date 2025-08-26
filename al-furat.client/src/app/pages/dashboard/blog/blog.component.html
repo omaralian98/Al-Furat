@@ -104,10 +104,10 @@
     <div class="blog-grid" *ngIf="blogPosts.length > 0">
       <div class="blog-card" *ngFor="let post of blogPosts">
         <div class="blog-image">
-          <img [src]="post.featuredImage?.url || '/assets/images/No_Image.jpg'" [alt]="post.title" />
+          <img [src]="post.featuredImage?.url || 'assets/images/No_Image.jpg'" [alt]="post.title" />
 
         </div>
-        
+
         <div class="blog-content">
           <h3 class="blog-title">{{ post.title }}</h3>
           <p class="blog-excerpt">{{ post.excerpt || (post.content | slice:0:150) }}...</p>
@@ -115,7 +115,7 @@
             <span class="detail-tag">By: {{ post.author }}</span>
             <span class="detail-tag">{{ post.readTimeInMinutes }} min read</span>
           </div>
-          
+
           <div class="blog-actions">
             <button class="edit-button" (click)="showEditPostForm(post)">
               <i class="fas fa-edit"></i>

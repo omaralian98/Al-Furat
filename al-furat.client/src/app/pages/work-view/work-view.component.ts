@@ -48,9 +48,9 @@ export class WorkViewComponent implements OnInit, OnDestroy {
   }
 
   getMainImageUrl(): string {
-    if (!this.project) return '../../../assets/images/No_Image.jpg';
+    if (!this.project) return 'assets/images/No_Image.jpg';
     const current = this.getCurrentImage();
-    return current?.url || this.project.mainImage?.url || '../../../assets/images/No_Image.jpg';
+    return current?.url || this.project.mainImage?.url || 'assets/images/No_Image.jpg';
   }
 
   formatDate(date?: Date): string {

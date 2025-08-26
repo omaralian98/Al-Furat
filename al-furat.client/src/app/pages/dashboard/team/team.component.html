@@ -36,10 +36,10 @@
             </button>
           </div>
           <div class="upload-area" *ngIf="!imagePreviewUrl">
-              <input 
-                type="file" 
-                id="profileImage" 
-                accept="image/*" 
+              <input
+                type="file"
+                id="profileImage"
+                accept="image/*"
                 (change)="onImageUpload($event)"
                 style="display: none;"
               />
@@ -86,21 +86,21 @@
               {{'DASHBOARD.TEAM.ADD_TRANSLATION' | translate}}
             </button>
           </div>
-          
+
           <div class="translations-container">
             <div class="translation-item" *ngFor="let translation of newMember.translations; let i = index">
               <div class="translation-header">
                 <h4>{{'DASHBOARD.TEAM.TRANSLATION' | translate}} {{ i + 1 }}</h4>
-                <button 
-                  type="button" 
-                  class="remove-translation-btn" 
+                <button
+                  type="button"
+                  class="remove-translation-btn"
                   (click)="removeTranslation(i)"
                   *ngIf="newMember.translations!.length > 1"
                 >
                   <fa-icon [icon]="closeIcon"></fa-icon>
                 </button>
               </div>
-              
+
               <div class="form-row">
                 <div class="form-group">
                   <label>{{'DASHBOARD.TEAM.LANGUAGE' | translate}}</label>
@@ -109,7 +109,7 @@
                     <option [value]="LanguageCode.Ar">{{'DASHBOARD.TEAM.LANGUAGES.ARABIC' | translate}}</option>
                   </select>
                 </div>
-                
+
                 <div class="form-group">
                   <label>{{'DASHBOARD.TEAM.NAME' | translate}} *</label>
                   <input
@@ -121,7 +121,7 @@
                   />
                 </div>
               </div>
-              
+
               <div class="form-row">
                 <div class="form-group">
                   <label>{{'DASHBOARD.TEAM.ROLE' | translate}}</label>
@@ -132,7 +132,7 @@
                     placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.TEAM.ROLE' | translate}}"
                   />
                 </div>
-                
+
                 <div class="form-group">
                   <label>{{'DASHBOARD.TEAM.BIO' | translate}}</label>
                   <textarea
@@ -156,7 +156,7 @@
               {{'DASHBOARD.TEAM.ADD_SOCIAL_LINK' | translate}}
             </button>
           </div>
-          
+
           <div class="social-links-container">
             <div class="social-link-item" *ngFor="let link of newMember.socialLinks; let i = index">
               <div class="form-row">
@@ -172,7 +172,7 @@
                     <option [value]="Platform.Twitter">{{'DASHBOARD.TEAM.PLATFORMS.TWITTER' | translate}}</option>
                   </select>
                 </div>
-                
+
                 <div class="form-group">
                   <label>{{'DASHBOARD.TEAM.URL' | translate}}</label>
                   <input
@@ -182,17 +182,17 @@
                     placeholder="https://..."
                   />
                 </div>
-                
-                <button 
-                  type="button" 
-                  class="remove-social-btn" 
+
+                <button
+                  type="button"
+                  class="remove-social-btn"
                   (click)="removeSocialLink(i)"
                 >
                   <fa-icon [icon]="closeIcon"></fa-icon>
                 </button>
               </div>
             </div>
-            
+
             <div class="empty-social-links" *ngIf="newMember.socialLinks!.length === 0">
               <p>{{'DASHBOARD.TEAM.NO_SOCIAL_LINKS' | translate}}</p>
             </div>
@@ -218,9 +218,9 @@
       <div class="team-card" *ngFor="let member of teamMembers">
         <div class="team-image-container">
           <figure class="team-image">
-            <img loading="lazy" class="main-image cover-effect" [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'"
+            <img loading="lazy" class="main-image cover-effect" [src]="member.profileImage?.url || 'assets/images/No_Image.jpg'"
                  [alt]="member.name || 'Member Name'"/>
-            <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="member.profileImage?.url || '/assets/images/No_Image.jpg'"
+            <img loading="lazy" aria-hidden="true" class="main-image contain-effect" [src]="member.profileImage?.url || 'assets/images/No_Image.jpg'"
                  [alt]="member.name || 'Member Name'"/>
           </figure>
         </div>
@@ -229,7 +229,7 @@
           <h3 class="team-name">{{ member.name }}</h3>
           <p class="team-role" *ngIf="member.role">{{ member.role }}</p>
           <p class="team-bio" *ngIf="member.bio">{{ member.bio }}</p>
-          
+
           <div class="team-contact">
             <span class="contact-info" *ngIf="member.email">
               <strong>Email:</strong> {{ member.email }}

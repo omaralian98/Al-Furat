@@ -11,7 +11,7 @@ export class GalleryItemComponent {
   @Input() item!: GalleryItem;
 
   getImageUrl(item: GalleryItem): string {
-    return item.galleryImage?.url || '../../../assets/images/No_Image.jpg';
+    return item.galleryImage?.url || 'assets/images/No_Image.jpg';
   }
 
   getImageAlt(item: GalleryItem): string {

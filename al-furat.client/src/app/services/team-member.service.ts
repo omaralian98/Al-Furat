@@ -55,7 +55,7 @@ export class TeamMemberService extends ApiService {
                 }
               ],
               profileImage: {
-                url: '../../assets/images/founders-pictures/samir.jpg'
+                url: 'assets/images/founders-pictures/samir.jpg'
               }
             },
             {
@@ -72,7 +72,7 @@ export class TeamMemberService extends ApiService {
                 }
               ],
               profileImage: {
-                url: '../../assets/images/founders-pictures/saeed.jpg'
+                url: 'assets/images/founders-pictures/saeed.jpg'
               }
             },
             {
@@ -89,7 +89,7 @@ export class TeamMemberService extends ApiService {
                 }
               ],
               profileImage: {
-                url: '../../assets/images/founders-pictures/suleiman.jpg'
+                url: 'assets/images/founders-pictures/suleiman.jpg'
               }
             },
             {
@@ -110,7 +110,7 @@ export class TeamMemberService extends ApiService {
                 }
               ],
               profileImage: {
-                url: '../../assets/images/founders-pictures/salim.jpg'
+                url: 'assets/images/founders-pictures/salim.jpg'
               }
             }
           ] as TeamMember[];

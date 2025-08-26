@@ -124,20 +124,20 @@
     <div class="projects-grid" *ngIf="workProjects.length > 0">
       <div class="project-card" *ngFor="let project of workProjects">
         <div class="project-image">
-          <img [src]="project.mainImage?.url || '/assets/images/No_Image.jpg'" [alt]="project.title" />
+          <img [src]="project.mainImage?.url || 'assets/images/No_Image.jpg'" [alt]="project.title" />
 
         </div>
-        
+
         <div class="project-content">
           <h3 class="project-title">{{ project.title }}</h3>
           <p class="project-description">{{ project.description }}</p>
-          
+
           <div class="project-details" *ngIf="project.technique || project.materials || project.location">
             <span class="detail-tag" *ngIf="project.technique">{{ project.technique }}</span>
             <span class="detail-tag" *ngIf="project.materials">{{ project.materials }}</span>
             <span class="detail-tag" *ngIf="project.location">{{ project.location }}</span>
           </div>
-          
+
           <div class="project-actions">
             <span class="client-info" *ngIf="project.client">
               <i class="fas fa-user"></i>

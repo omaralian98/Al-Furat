@@ -29,7 +29,7 @@ export class GalleryService extends ApiService {
             galleryItem.push(
               {
                 galleryImage: {
-                  url: `../../assets/images/gallery/${i}.jpg`
+                  url: `assets/images/gallery/${i}.jpg`
                 }
               } as GalleryItem)
           }

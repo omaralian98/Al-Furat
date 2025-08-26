@@ -51,7 +51,7 @@ export class WorkComponent implements OnInit {
   }
 
   getMainImageUrl(project: WorkProject): string {
-    return project.mainImage?.url || '../../../assets/images/No_Image.jpg';
+    return project.mainImage?.url || 'assets/images/No_Image.jpg';
   }
 
   getMainImageAlt(project: WorkProject): string {
