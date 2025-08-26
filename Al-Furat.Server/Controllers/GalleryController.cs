@@ -63,8 +63,6 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
     [HttpGet("config")]
     public async Task<IActionResult> GetGalleryConfiguration(CancellationToken cancellationToken = default)
     {
-        await Task.Delay(3000);
-
         var config = await galleryService.GetGalleryConfigurationAsync(cancellationToken);
 
         if (config is null)

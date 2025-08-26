@@ -151,7 +151,9 @@
       "NAME": "Name",
       "EMAIL": "Email",
       "MESSAGE": "Message",
-      "SUBMIT": "Submit"
+      "SUBMIT": "Submit",
+      "SENT": "Sent the message",
+      "SENDING": "Sending the message"
     },
     "DETAILS": {
       "OUR_OFFICES": "Our offices",

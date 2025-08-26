@@ -1,32 +1,47 @@
 <app-banner [nested]="false" [title]="'CONTACT.TITLE' | translate"></app-banner>
 <section>
-    <div class="container">
-        <div class="contact-form-grid">
-            <div class="contact-form-wrapper">
-                <div class="contact-form-heading-wrapper">
-                    <h2 class="contact-heading">
-                        {{'CONTACT.HEADING' | translate}}
-                    </h2>
-                    <p class="light">
-                        {{'CONTACT.INTRO' | translate}}
-                    </p>
-                </div>
-                <div>
-                    <form class="contact-form">
-                        <label>{{'CONTACT.FORM.NAME' | translate}}</label>
-                        <input type="text" />
-                        <label>{{'CONTACT.FORM.EMAIL' | translate}}</label>
-                        <input type="email" />
+  <div class="container">
+    <div class="contact-form-grid">
+      <div class="contact-form-wrapper">
+        <div class="contact-form-heading-wrapper">
+          <h2 class="contact-heading">
+            {{ 'CONTACT.HEADING' | translate }}
+          </h2>
+          <p class="light">
+            {{ 'CONTACT.INTRO' | translate }}
+          </p>
+        </div>
+        <div>
+          <form class="contact-form" (ngSubmit)="onSubmit()">
+            <label>{{ 'CONTACT.FORM.NAME' | translate }}</label>
+            <input type="text"
+                   name="name"
+                   [(ngModel)]="model.name"/>
+            <label>{{ 'CONTACT.FORM.EMAIL' | translate }}</label>
+            <input type="email"
+                   name="email"
+                   [(ngModel)]="model.email" />
                         <label>{{'CONTACT.FORM.MESSAGE' | translate}}</label>
-                        <textarea>
-
-                        </textarea>
+                        <textarea
+                          name="messageContent"
+                          [(ngModel)]="model.messageContent"
+                          rows="5"></textarea>
                         <br />
-                        <app-button class="full-width" [text]="'CONTACT.FORM.SUBMIT' | translate"></app-button>
+                        <app-button class="full-width"
+                                    [text]="sending ? ('CONTACT.FORM.SENDING' | translate) : ('CONTACT.FORM.SUBMIT' | translate)"
+                                    [disabled]="sending"
+                                    [attr.aria-busy]="sending">
+                        </app-button>
+                        <p class="light" *ngIf="sending" style="margin-top: 8px;" aria-live="polite">
+                          {{ 'CONTACT.FORM.SENDING' | translate : { default: 'Sending…' } }}
+                        </p>
+                        <p class="light" *ngIf="sent && !sending" style="margin-top: 8px;">
+                          {{ 'CONTACT.FORM.SENT' | translate : { default: 'Thank you! Your message has been sent.' } }}
+                        </p>
                     </form>
                 </div>
             </div>
-            <div class="contact-details-block">
+            <div class="contact-details-block" *ngIf="profile$ | async as profile">
                 <div class="details-wrapepr">
                     <label>
                         {{'CONTACT.DETAILS.OUR_OFFICES' | translate}}
@@ -39,7 +54,8 @@
                     <label>
                         {{'CONTACT.DETAILS.ADDRESS_LABEL' | translate}}
                     </label>
-                    <p class="light" [innerHTML]="'CONTACT.DETAILS.ADDRESS' | translate">
+                    <p class="light">
+                        {{ profile?.location }}
                     </p>
                 </div>
                 <div class="details-wrapepr">
@@ -47,15 +63,15 @@
                         {{'CONTACT.DETAILS.WORKING_HOURS' | translate}}
                     </label>
                     <p class="light">
-                        {{'CONTACT.DETAILS.WORKING_HOURS_TEXT' | translate}}
+                        24/7
                     </p>
                 </div>
                 <div class="details-wrapepr">
                     <label>{{'CONTACT.DETAILS.CONTACT_LABEL' | translate}}
                     </label>
                     <p class="light">
-                        {{'CONTACT.DETAILS.EMAIL' | translate}}<br/>
-                        <span class="phone-number" dir="ltr">{{'CONTACT.DETAILS.PHONE' | translate}}</span>
+                        {{ profile?.email }}<br/>
+                        <span class="phone-number" dir="ltr">{{ profile?.phone }}</span>
                     </p>
                 </div>
             </div>
