@@ -13,6 +13,8 @@ create-pages:
     - npm i -g @angular/cli@19.2.6
     - npm i
   script:
-    - ng build --output-path ../public --base-href /al-furat/
+    - ng build --output-path ../public
     - mv ../public/browser/* ../public/
+    - cp ../public/index.html ../public/404.html
+
 
