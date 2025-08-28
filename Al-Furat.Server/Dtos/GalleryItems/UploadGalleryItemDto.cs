@@ -3,5 +3,9 @@ namespace Al_Furat.Server.Dtos.GalleryItems;
 public record UploadGalleryItemDto(
     int Id,
     int? DisplayOrder,
-    IFormFile? GalleryImage
+    ImageDto? ExistingImage,
+    ImageDto[]? ExistingSubImages,
+    IFormFile? ImageToReplace,
+    IFormFile[]? SubImagesToAdd,
+    List<GalleryItemTranslationDto>? Translations
 );

@@ -1,6 +1,7 @@
 using Al_Furat.Server.Data;
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.GalleryItems;
+using Al_Furat.Server.Enums;
 using Al_Furat.Server.Interfaces;
 using Al_Furat.Server.Models;
 using Microsoft.EntityFrameworkCore;
@@ -9,18 +10,21 @@ namespace Al_Furat.Server.Services;
 
 public class GalleryService(
     ApplicationDbContext context,
-    IImageService imageService)
+    IImageService imageService,
+    IHttpContextAccessor httpContextAccessor)
     : IGalleryService
 {
     public async Task<PagedResultDto<GalleryItemDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null,
         CancellationToken cancellationToken = default)
     {
         var parameters = QueryParametersDto.Create(queryParametersDto);
-        
+
         var items = await context.GalleryItems
-            .Include(g => g.GalleryImage)
+            .Include(g => g.Image)
+            .Include(g => g.SubImages)
             .OrderBy(g => g.DisplayOrder)
-            .Select(x => Convert(x))
+            .ThenBy(g => g.Id)
+            .Select(x => Convert(x, httpContextAccessor))
             .Skip((parameters.PageNumber - 1) * parameters.PageSize)
             .Take(parameters.PageSize)
             .AsNoTracking()
@@ -40,7 +44,7 @@ public class GalleryService(
     {
         var entity = await GetGalleryItem(id, cancellationToken);
 
-        return entity is null ? null : Convert(entity);
+        return entity is null ? null : Convert(entity, httpContextAccessor);
     }
 
     public async Task<GalleryItemDto> CreateAsync(CreateGalleryItemDto createDto,
@@ -51,18 +55,26 @@ public class GalleryService(
             DisplayOrder = createDto.DisplayOrder
         };
 
-        if (createDto.GalleryImage is not null)
+        if (createDto.Image is not null)
         {
             var newProfileImage =
-                await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: createDto.GalleryImage));
-            entity.GalleryImage = newProfileImage;
-            entity.GalleryImageId = newProfileImage.Id;
+                await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: createDto.Image));
+            entity.Image = newProfileImage;
+            entity.ImageId = newProfileImage.Id;
         }
 
+        if (createDto.SubImages is not null && createDto.SubImages.Length > 0)
+        {
+            foreach (var subImage in createDto.SubImages)
+            {
+                var image = await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: subImage));
+                entity.SubImages.Add(image);
+            }
+        }
         await context.GalleryItems.AddAsync(entity, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Convert(entity);
+        return Convert(entity, httpContextAccessor);
     }
 
     public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto,
@@ -77,16 +89,70 @@ public class GalleryService(
 
         entity.DisplayOrder = updateDto.DisplayOrder;
 
-        int? imageIdToDelete = null;
-
-        if (updateDto.GalleryImage is not null)
+        entity.GalleryItemTranslations.Clear();
+        if (updateDto.Translations is not null && updateDto.Translations.Count > 0)
         {
-            var newProfileImage =
-                await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: updateDto.GalleryImage));
-            entity.GalleryImage = newProfileImage;
-            entity.GalleryImageId = newProfileImage.Id;
+            foreach (var updateDtoTranslation in updateDto.Translations)
+            {
+                if (Enum.TryParse(updateDtoTranslation.LanguageCode, ignoreCase: true, out LanguageCode languageCode) == false)
+                {
+                    continue;
+                }
 
-            imageIdToDelete = entity.GalleryImage?.Id;
+                entity.GalleryItemTranslations.Add(new GalleryItemTranslation()
+                {
+                    LanguageCode = languageCode,
+                    Text = updateDtoTranslation.Text ?? string.Empty
+                });
+            }
+        }
+
+        int? imageIdToDelete = null;
+        var subImageIdsToDelete = new List<int>();
+
+        if (updateDto.ImageToReplace is not null)
+        {
+            var newProfileImage = await imageService.UploadImageAsyncReturnImage(
+                new ImageUploadDto(File: updateDto.ImageToReplace));
+
+            if (entity.ImageId.HasValue)
+            {
+                imageIdToDelete = entity.ImageId.Value;
+            }
+
+            entity.Image = newProfileImage;
+            entity.ImageId = newProfileImage.Id;
+        }
+        else if (updateDto.ExistingImage is null && entity.ImageId.HasValue)
+        {
+            imageIdToDelete = entity.ImageId.Value;
+            entity.Image = null;
+            entity.ImageId = null;
+        }
+
+
+        if (updateDto.ExistingSubImages != null)
+        {
+            var dtoExistingSubImages = updateDto.ExistingSubImages.Where(x => true)?.Select(x => x.Id).ToHashSet() ?? [];
+
+            foreach (var subImg in entity.SubImages
+                         .Where(subImg => dtoExistingSubImages.Contains(subImg.Id) == false)
+                         .ToList()
+                     )
+            {
+                subImageIdsToDelete.Add(subImg.Id);
+                entity.SubImages.Remove(subImg);
+            }
+            
+        }
+
+        if (updateDto.SubImagesToAdd is not null && updateDto.SubImagesToAdd.Length > 0)
+        {
+            foreach (var newFile in updateDto.SubImagesToAdd)
+            {
+                var uploaded = await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: newFile));
+                entity.SubImages.Add(uploaded);
+            }
         }
 
         context.GalleryItems.Update(entity);
@@ -97,8 +163,17 @@ public class GalleryService(
             await imageService.DeleteImageAsync(imageIdToDelete.Value);
         }
 
-        return Convert(entity);
+        if (subImageIdsToDelete.Count > 0)
+        {
+            foreach (var subImgId in subImageIdsToDelete)
+            {
+                await imageService.DeleteImageAsync(subImgId);
+            }
+        }
+
+        return Convert(entity, httpContextAccessor);
     }
+
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
@@ -125,17 +200,32 @@ public class GalleryService(
     private Task<GalleryItem?> GetGalleryItem(int id, CancellationToken cancellationToken = default)
     {
         return context.GalleryItems
-            .Include(g => g.GalleryImage)
+            .Include(g => g.Image)
+            .Include(g => g.SubImages)
             .FirstOrDefaultAsync(g => g.Id == id, cancellationToken);
     }
 
 
-    private static GalleryItemDto Convert(GalleryItem galleryItem)
+    private static GalleryItemDto Convert(GalleryItem galleryItem, IHttpContextAccessor httpContextAccessor)
     {
+        LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
+
+        var translation =
+            galleryItem.GalleryItemTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
+            galleryItem.GalleryItemTranslations.FirstOrDefault();
+
         return new GalleryItemDto(
             galleryItem.Id,
             galleryItem.DisplayOrder,
-            ImageDto.Convert(galleryItem.GalleryImage)
+            translation?.Text,
+            ImageDto.Convert(galleryItem.Image),
+            galleryItem.SubImages
+                .Select(ImageDto.Convert)
+                .OfType<ImageDto>()
+                .ToList(),
+            galleryItem.GalleryItemTranslations
+                .Select(trans => new GalleryItemTranslationDto(trans.LanguageCode.ToString(), trans.Text))
+                .ToList()
         );
     }
 
@@ -147,6 +237,7 @@ public class GalleryService(
         return config is null
             ? null
             : new GalleryConfigurationDto(
+                config.PageSize,
                 config.ItemSelector,
                 config.ColumnWidth,
                 config.Gutter,
@@ -165,7 +256,9 @@ public class GalleryService(
     public async Task<GalleryConfigurationDto> SetGalleryConfigurationAsync(
         GalleryConfigurationDto galleryConfigurationDto, CancellationToken cancellationToken = default)
     {
-        var config = await context.GalleryConfigurations.FirstOrDefaultAsync(cancellationToken) ?? new GalleryConfiguration();
+        var config = await context.GalleryConfigurations.FirstOrDefaultAsync(cancellationToken) ??
+                     new GalleryConfiguration();
+        config.PageSize = galleryConfigurationDto.PageSize;
         config.ItemSelector = galleryConfigurationDto.ItemSelector;
         config.ColumnWidth = galleryConfigurationDto.ColumnWidth;
         config.Gutter = galleryConfigurationDto.Gutter;
@@ -183,6 +276,7 @@ public class GalleryService(
         await context.SaveChangesAsync(cancellationToken);
 
         return new GalleryConfigurationDto(
+            config.PageSize,
             config.ItemSelector,
             config.ColumnWidth,
             config.Gutter,

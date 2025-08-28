@@ -3,12 +3,12 @@ import { BlogPostService } from '../../../services/blog-post.service';
 import { BlogPost } from '../../../models/BlogPost';
 
 @Component({
-  selector: 'app-blog',
-  templateUrl: './blog.component.html',
-  styleUrls: ['./blog.component.css', '../dashboard.component.css'],
+  selector: 'app-dashboard-blog',
+  templateUrl: './dashboard-blog.component.html',
+  styleUrls: ['./dashboard-blog.component.css', '../dashboard.component.css'],
   standalone: false
 })
-export class BlogComponent implements OnInit {
+export class DashboardBlogComponent implements OnInit {
   blogPosts: BlogPost[] = [];
   isLoading = true;
   showAddForm = false;

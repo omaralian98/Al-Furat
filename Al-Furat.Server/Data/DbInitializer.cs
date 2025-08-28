@@ -216,7 +216,7 @@ public static class DbInitializer
             images.Add(image);
             galleryItems.Add(new GalleryItem
             {
-                GalleryImage = image
+                Image = image
             });
         }
 
@@ -227,6 +227,7 @@ public static class DbInitializer
         
         await context.GalleryConfigurations.AddAsync(new GalleryConfiguration()
         {
+            PageSize = 20,
             Gutter = 3,
             PercentPosition = false,
             ColumnWidth = 270,

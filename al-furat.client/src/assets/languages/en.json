@@ -43,6 +43,11 @@
       "ERROR": "Error",
       "WARNING": "Warning",
       "INFO": "Information"
+    },
+    "LANGUAGE": "Language",
+    "LANGUAGES": {
+      "ENGLISH": "English",
+      "ARABIC": "Arabic"
     }
   },
   "NAVIGATION": {
@@ -235,10 +240,6 @@
         "TELEGRAM": "Telegram",
         "TWITTER": "Twitter"
       },
-      "LANGUAGES": {
-        "ENGLISH": "English",
-        "ARABIC": "Arabic"
-      },
       "MESSAGES": {
         "CREATED_SUCCESS": "Team member created successfully!",
         "UPDATED_SUCCESS": "Team member updated successfully!",
@@ -247,6 +248,36 @@
         "UPDATE_ERROR": "Failed to update team member. Please try again.",
         "DELETE_ERROR": "Failed to delete team member. Please try again.",
         "LOAD_ERROR": "Failed to load team members. Please refresh the page."
+      }
+    },
+    "GALLERY": {
+      "TITLE": "Gallery Item Management",
+      "ADD_NEW_ITEM": "Add New Gallery Item",
+      "EDIT_ITEM": "Edit Gallery Item",
+      "NO_GALLERY_ITEM_TITLE": "No Gallery Items Found",
+      "NO_GALLERY_ITEM_SUBTITLE": "Get started by adding your first gallery item.",
+      "NO_GALLERY_ITEM_BUTTON": "Add Your First Gallery Item",
+      "TEXT": "Text",
+      "DISPLAY_ORDER": "Display Order",
+      "IMAGE": "Image",
+      "SUBIMAGES": "Sub-Images",
+      "UPLOAD_IMAGE": "Upload Image",
+      "TRANSLATIONS": "Translations",
+      "ADD_TRANSLATION": "Add Translation",
+      "TRANSLATION": "Translation",
+      "LANGUAGE": "Language",
+      "LANGUAGES": {
+        "ENGLISH": "English",
+        "ARABIC": "Arabic"
+      },
+      "MESSAGES": {
+        "CREATED_SUCCESS": "Team gallery item created successfully!",
+        "UPDATED_SUCCESS": "Team gallery item updated successfully!",
+        "DELETED_SUCCESS": "Team gallery item deleted successfully!",
+        "CREATE_ERROR": "Failed to create gallery item. Please try again.",
+        "UPDATE_ERROR": "Failed to update gallery item. Please try again.",
+        "DELETE_ERROR": "Failed to delete gallery item. Please try again.",
+        "LOAD_ERROR": "Failed to load gallery items. Please refresh the page."
       }
     }
   },

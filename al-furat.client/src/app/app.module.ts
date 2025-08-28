@@ -39,10 +39,10 @@ import {GalleryItemComponent} from './components/gallery-item/gallery-item.compo
 import {LoginComponent} from './pages/login/login.component';
 import {DashboardLayoutComponent} from './layouts/dashboard-layout/dashboard-layout.component';
 import {DashboardComponent} from './pages/dashboard/dashboard.component';
-import {WorkProjectsComponent} from './pages/dashboard/work-projects/work-projects.component';
-import {GalleryComponent as DashboardGalleryComponent} from './pages/dashboard/gallery/gallery.component';
-import {BlogComponent as DashboardBlogComponent} from './pages/dashboard/blog/blog.component';
-import {TeamComponent as DashboardTeamComponent} from './pages/dashboard/team/team.component';
+import {DashboardWorkProjectsComponent} from './pages/dashboard/work-projects/dashboard-work-projects.component';
+import {DashboardGalleryComponent } from './pages/dashboard/gallery/dashboard-gallery.component';
+import {DashboardBlogComponent } from './pages/dashboard/blog/dashboard-blog.component';
+import {DashboardTeamComponent } from './pages/dashboard/team/dashboard-team.component';
 
 // Services
 import {
@@ -95,7 +95,7 @@ import {NgOptimizedImage} from "@angular/common";
     LoginComponent,
     DashboardLayoutComponent,
     DashboardComponent,
-    WorkProjectsComponent,
+    DashboardWorkProjectsComponent,
     DashboardGalleryComponent,
     DashboardBlogComponent,
     DashboardTeamComponent,

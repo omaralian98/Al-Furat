@@ -2,6 +2,7 @@ namespace Al_Furat.Server.Models;
 
 public class GalleryConfiguration : Entity
 {
+    public int? PageSize { get; set; }
     public string? ItemSelector { get; set; }
     public int? ColumnWidth { get; set; }
     public int? Gutter { get; set; }

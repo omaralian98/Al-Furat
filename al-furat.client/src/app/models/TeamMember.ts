@@ -12,23 +12,19 @@ export interface TeamMember extends BaseEntity {
   phone?: string;
   socialLinks: SocialLink[];
   profileImage?: Image;
+  translations?: TeamMemberTranslation[];
 }
 
 export interface CreateTeamMember {
-  email: string;
-  phone?: string;
-  socialLinks: SocialLink[];
-  profileImage?: UploadImage;
-  translations: TeamMemberTranslation[];
-}
-
-export interface UpdateTeamMember {
-  id: number;
   email?: string;
   phone?: string;
-  socialLinks: SocialLink[];
+  socialLinks?: SocialLink[];
   profileImage?: UploadImage;
-  translations: TeamMemberTranslation[];
+  translations?: TeamMemberTranslation[];
+}
+
+export interface UpdateTeamMember extends CreateTeamMember{
+  id: number;
 }
 
 export interface TeamMemberTranslation {

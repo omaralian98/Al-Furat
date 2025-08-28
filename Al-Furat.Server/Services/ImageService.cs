@@ -13,7 +13,7 @@ public class ImageService(
 {
     private const string DefaultDirectory = "images";
     private const string DefaultCategory = "uploads";
-    private readonly string _wwwrootPath = Path.Combine(environment.WebRootPath, DefaultDirectory);
+    private readonly string _wwwrootPath = environment.WebRootPath;
 
     private readonly string[] _allowedExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
     private readonly string[] _allowedMimeTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
@@ -39,7 +39,7 @@ public class ImageService(
             var uniqueFileName =
                 await GenerateUniqueFileNameAsync(uploadDto.File!.FileName, uploadDto.Category ?? DefaultCategory);
 
-            var categoryPath = Path.Combine(_wwwrootPath, uploadDto.Category ?? DefaultCategory);
+            var categoryPath = Path.Combine(_wwwrootPath, DefaultDirectory, uploadDto.Category ?? DefaultCategory);
             Directory.CreateDirectory(categoryPath);
 
             var fullFilePath = Path.Combine(categoryPath, uniqueFileName);

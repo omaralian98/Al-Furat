@@ -3,6 +3,7 @@ using Al_Furat.Server.Models;
 namespace Al_Furat.Server.Dtos;
 
 public record ImageDto(
+    int Id,
     string Url,
     string? AltText,
     string? ContentType,
@@ -13,6 +14,7 @@ public record ImageDto(
 
     public static ImageDto? Convert(Image? image) =>
         image is null ? null : new ImageDto(
+            image.Id,
             $"{BaseUrlPlaceholder}{image.Url}",
             image.AltText,
             image.ContentType,

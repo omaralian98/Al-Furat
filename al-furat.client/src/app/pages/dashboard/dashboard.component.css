@@ -1,6 +1,10 @@
 /*Shared styles*/
 
 /* Dashboard Common Styles */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
 /* Container */
 .dashboard-container {
@@ -58,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 10000;
   padding: 20px;
 }
 
@@ -84,8 +88,12 @@
   z-index: 1000;
 }
 
-.team-form {
-  padding: 0 15px;
+label{
+  text-transform: capitalize;
+}
+
+.form {
+  padding: 10px 15px;
 }
 
 .form-header h2 {
@@ -237,9 +245,33 @@
   margin-top: 10px;
 }
 
+
+.uploads-area {
+  border: 2px dashed #dee2e6;
+  border-radius: 8px;
+  text-align: center;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uploads-area:hover {
+  border-color: #43e97b;
+  background: #f0f8f0;
+}
+
+
 .current-image {
   position: relative;
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
 }
 
 .current-image img {
@@ -405,6 +437,18 @@
   justify-content: flex-end;
   padding: 15px 0;
 }
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+  flex-shrink: 0;
+}
+
 
 .cancel-button {
   background: #6c757d;
@@ -600,6 +644,17 @@
 .social-link a:hover {
   background: #e9ecef;
   color: #495057;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+  flex-shrink: 0;
 }
 
 /* Card Actions */
@@ -901,7 +956,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 auto;
   transition: all 0.3s ease;
 }
 

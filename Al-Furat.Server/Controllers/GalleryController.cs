@@ -10,7 +10,8 @@ namespace Al_Furat.Server.Controllers;
 public class GalleryController(IGalleryService galleryService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<PagedResultDto<GalleryItemDto>>> GetGalleryItems([FromQuery]QueryParametersDto? queryParametersDto = null,
+    public async Task<ActionResult<PagedResultDto<GalleryItemDto>>> GetGalleryItems(
+        [FromQuery] QueryParametersDto? queryParametersDto = null,
         CancellationToken cancellationToken = default)
     {
         var items = await galleryService.GetAllAsync(queryParametersDto, cancellationToken);
@@ -32,7 +33,8 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<GalleryItemDto>> CreateGalleryItem(CreateGalleryItemDto createGalleryItemDto,
+    public async Task<ActionResult<GalleryItemDto>> CreateGalleryItem(
+        [FromForm] CreateGalleryItemDto createGalleryItemDto,
         CancellationToken cancellationToken = default)
     {
         var createdItem = await galleryService.CreateAsync(createGalleryItemDto, cancellationToken);
@@ -40,7 +42,7 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateGalleryItem(UploadGalleryItemDto uploadGalleryItemDto,
+    public async Task<IActionResult> UpdateGalleryItem([FromForm] UploadGalleryItemDto uploadGalleryItemDto,
         CancellationToken cancellationToken = default)
     {
         var updatedItem = await galleryService.UpdateAsync(uploadGalleryItemDto, cancellationToken);

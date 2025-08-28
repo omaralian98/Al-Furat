@@ -43,6 +43,11 @@
       "ERROR": "خطأ",
       "WARNING": "تحذير",
       "INFO": "معلومات"
+    },
+    "LANGUAGE": "اللغة",
+    "LANGUAGES": {
+      "ENGLISH": "الإنجليزية",
+      "ARABIC": "العربية"
     }
   },
   "NAVIGATION": {
@@ -235,10 +240,6 @@
         "TELEGRAM": "تليجرام",
         "TWITTER": "تويتر"
       },
-      "LANGUAGES": {
-        "ENGLISH": "الإنجليزية",
-        "ARABIC": "العربية"
-      },
       "MESSAGES": {
         "CREATED_SUCCESS": "تم إنشاء عضو الفريق بنجاح!",
         "UPDATED_SUCCESS": "تم تحديث عضو الفريق بنجاح!",
@@ -247,6 +248,32 @@
         "UPDATE_ERROR": "فشل في تحديث عضو الفريق. يرجى المحاولة مرة أخرى.",
         "DELETE_ERROR": "فشل في حذف عضو الفريق. يرجى المحاولة مرة أخرى.",
         "LOAD_ERROR": "فشل في تحميل أعضاء الفريق. يرجى تحديث الصفحة."
+      }
+    },
+    "GALLERY": {
+      "TITLE": "إدارة معلومات المعرض",
+      "ADD_NEW_ITEM": "إضف صورة جديدة",
+      "EDIT_ITEM": "تعديل صورة",
+      "NO_GALLERY_TITLE": "لا يوجد صورة معرض",
+      "NO_GALLERY_SUBTITLE": "ابدأ بإضافة أول صورة",
+      "NO_GALLERY_BUTTON": "أضف أول صورة",
+      "TEXT": "نص",
+      "DISPLAY_ORDER": "ترتيب العرض",
+      "IMAGE": "صورة",
+      "SUBIMAGES": "صور إضافية",
+      "UPLOAD_IMAGE": "رفع صورة",
+      "TRANSLATIONS": "الترجمات",
+      "ADD_TRANSLATION": "إضافة ترجمة",
+      "TRANSLATION": "ترجمة",
+      "LANGUAGE": "اللغة",
+      "MESSAGES": {
+        "CREATED_SUCCESS": "تم إنشاء صورة معرض بنجاح!",
+        "UPDATED_SUCCESS": "تم تحديث صورة معرض بنجاح!",
+        "DELETED_SUCCESS": "تم حذف صورة معرض بنجاح!",
+        "CREATE_ERROR": "فشل في إنشاء صورة معرض. يرجى المحاولة مرة أخرى.",
+        "UPDATE_ERROR": "فشل في تحديث صورة معرض. يرجى المحاولة مرة أخرى.",
+        "DELETE_ERROR": "فشل في حذف صورة معرض. يرجى المحاولة مرة أخرى.",
+        "LOAD_ERROR": "فشل في تحميل صور المعرض. يرجى تحديث الصفحة."
       }
     }
   },

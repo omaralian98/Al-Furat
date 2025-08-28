@@ -1,10 +1,11 @@
-import {Component, OnInit, signal, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, signal, ViewChild} from '@angular/core';
 import {GalleryItem} from '../../models';
 import {GalleryService, ToastService} from '../../services';
 import {NgxMasonryComponent, NgxMasonryOptions} from 'ngx-masonry';
 import {of} from 'rxjs';
 import {catchError, tap} from 'rxjs/operators';
 import {PagedResult} from '../../models/PagedResult';
+import {GalleryConfiguration} from '../../models/GalleryConfiguration';
 
 @Component({
   selector: 'app-gallery',
@@ -13,17 +14,26 @@ import {PagedResult} from '../../models/PagedResult';
   styleUrl: './gallery.component.css'
 })
 export class GalleryComponent implements OnInit {
+  @Input() editModeMasonryOptions = signal<GalleryConfiguration | undefined>(undefined);
+  @Output() onSelect: EventEmitter<number> = new EventEmitter<number>();
   @ViewChild(NgxMasonryComponent) masonry!: NgxMasonryComponent;
 
   items = signal<GalleryItem[]>([]);
   isLoading = signal<boolean>(true);
 
-  masonryOptions: NgxMasonryOptions | undefined;
+  masonryOptions = signal<GalleryConfiguration | undefined>(undefined);
 
   page = 1;
-  readonly pageSize = 10;
   isLoadingMore = signal<boolean>(false);
   endReached = signal<boolean>(false);
+  hasConfig = signal<boolean>(false);
+
+  selectedItem: number = 0;
+
+  selectItem(id: number) {
+    this.selectedItem = id;
+    this.onSelect?.emit(id);
+  }
 
   constructor(private galleryService: GalleryService, private toastService: ToastService) {
   }
@@ -31,9 +41,20 @@ export class GalleryComponent implements OnInit {
   ngOnInit(): void {
     this.isLoading.set(true);
 
+    this.hasConfig.set(!!this.editModeMasonryOptions());
+
+    if (this.hasConfig()) {
+      this.masonryOptions = this.editModeMasonryOptions;
+      this.isLoading.set(false);
+      this.loadNextPage();
+      return;
+    }
+
+    this.isLoading.set(true);
+
     this.galleryService.getGalleryConfiguration().pipe(
       tap((config) => {
-        this.masonryOptions = config;
+        this.masonryOptions.set(config);
       }),
       catchError((err) => {
         this.toastService.showError(err?.toString?.() ?? 'Failed to load gallery configuration');
@@ -46,11 +67,13 @@ export class GalleryComponent implements OnInit {
   }
 
   loadNextPage(): void {
-    if (this.isLoadingMore() || this.endReached()) return;
+    if (this.isLoadingMore() || this.endReached() || !this.masonryOptions()?.pageSize) {
+      return;
+    }
 
     this.isLoadingMore.set(true);
 
-    this.galleryService.getGalleryItems({pageNumber: this.page, pageSize: this.pageSize}).subscribe({
+    this.galleryService.getGalleryItems({pageNumber: this.page, pageSize: this.masonryOptions()?.pageSize!}).subscribe({
       next: (resp: PagedResult<GalleryItem>) => {
         const incoming: GalleryItem[] = resp.items ?? [];
 
@@ -62,7 +85,7 @@ export class GalleryComponent implements OnInit {
           return;
         }
 
-        if (incoming.length < this.pageSize) {
+        if (incoming.length < this.masonryOptions()?.pageSize!) {
           this.endReached.set(true);
         } else {
           this.page += 1;
@@ -79,11 +102,13 @@ export class GalleryComponent implements OnInit {
   }
 
   reloadLayout(): void {
+    console.log('Reloading layout');
     if (this.masonry) {
       this.masonry.reloadItems();
       this.masonry.layout();
     }
   }
+
   timeout: any;
 
   imageLoaded() {

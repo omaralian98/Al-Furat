@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { faEdit, faImages, faPlus, faTrash, faUsers, faTimes, faLink, faUpload, faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { TranslateService } from '@ngx-translate/core';
-import { TeamMemberService } from '../../../services';
+import {LanguageService, TeamMemberService} from '../../../services';
 import { CreateTeamMember, UpdateTeamMember, TeamMember, TeamMemberTranslation, SocialLink, Platform, LanguageCode } from '../../../models';
 import { UploadImage } from '../../../models/Image';
 import { ToastService } from '../../../services/toast.service';
 
 @Component({
-  selector: 'app-team',
-  templateUrl: './team.component.html',
-  styleUrls: ['./team.component.css', '../dashboard.component.css'],
+  selector: 'app-dashboard-team',
+  templateUrl: './dashboard-team.component.html',
+  styleUrls: ['./dashboard-team.component.css', '../dashboard.component.css'],
   standalone: false
 })
-export class TeamComponent implements OnInit {
+export class DashboardTeamComponent implements OnInit {
   teamMembers: TeamMember[] = [];
   isLoading = true;
   hasError = false;
@@ -43,7 +43,8 @@ export class TeamComponent implements OnInit {
   constructor(
     private teamMemberService: TeamMemberService,
     private toastService: ToastService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private languageService: LanguageService,
   ) {}
 
   ngOnInit(): void {
@@ -90,14 +91,7 @@ export class TeamComponent implements OnInit {
       phone: member.phone,
       socialLinks: member.socialLinks || [],
       profileImage: undefined,
-      translations: [
-        {
-          languageCode: LanguageCode.En,
-          name: member.name || '',
-          role: member.role || '',
-          bio: member.bio || ''
-        }
-      ]
+      translations: member.translations
     };
 
     if (member.profileImage) {

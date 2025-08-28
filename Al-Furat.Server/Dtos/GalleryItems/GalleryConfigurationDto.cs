@@ -1,6 +1,7 @@
 namespace Al_Furat.Server.Dtos.GalleryItems;
 
 public record GalleryConfigurationDto(
+    int? PageSize,
     string? ItemSelector,
     int? ColumnWidth,
     int? Gutter,

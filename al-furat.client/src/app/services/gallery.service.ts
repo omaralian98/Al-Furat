@@ -1,13 +1,14 @@
 import {Injectable,} from '@angular/core';
 import {Observable, of} from 'rxjs';
-import {catchError, map, shareReplay} from 'rxjs/operators';
+import {catchError, map, shareReplay, tap} from 'rxjs/operators';
 import {ApiService} from './api.service';
 import {NgxMasonryOptions} from 'ngx-masonry';
-import {GalleryItem} from '../models';
+import {CreateGalleryItem, CreateTeamMember, GalleryItem, UpdateGalleryItem, UpdateTeamMember} from '../models';
 import {PagedResult} from '../models/PagedResult';
 import {QueryParameters} from '../models/QueryParameters';
 import {HttpParams} from '@angular/common/http';
 import {environment} from '../../environments/environment';
+import {GalleryConfiguration} from '../models/GalleryConfiguration';
 
 @Injectable({
   providedIn: 'root'
@@ -17,9 +18,7 @@ export class GalleryService extends ApiService {
   private BaseUrl: string = "/Gallery"
 
   getGalleryItems(param?: QueryParameters): Observable<PagedResult<GalleryItem>> {
-    let params = new HttpParams()
-      .set('pageNumber', param?.pageNumber?.toString() || '1')
-      .set('pageSize', param?.pageSize?.toString() || '10');
+    let params = this.createHttpParams(param);
 
     return this.get<PagedResult<GalleryItem>>(`${this.BaseUrl}`, params).pipe(
       catchError((err) => {
@@ -35,7 +34,7 @@ export class GalleryService extends ApiService {
           for (let i = startIndex + 1; i <= endIndex; i++) {
             galleryItem.push({
               displayOrder: i,
-              galleryImage: {
+              image: {
                 url: `assets/images/gallery/${i}.jpg`
               }
             } as GalleryItem);
@@ -71,53 +70,129 @@ export class GalleryService extends ApiService {
     return this.get<GalleryItem>(`${this.BaseUrl}/${id}`);
   }
 
-  createGalleryItem(galleryItem: Partial<GalleryItem>): Observable<GalleryItem> {
-    return this.post<GalleryItem>(this.BaseUrl, galleryItem);
+  createGalleryItem(galleryItem: CreateGalleryItem): Observable<GalleryItem> {
+    const formData = this.convertToFormData(galleryItem);
+    return this.post<GalleryItem>(this.BaseUrl, formData);
   }
 
-  updateGalleryItem(galleryItem: GalleryItem): Observable<GalleryItem> {
-    return this.put<GalleryItem>(`${this.BaseUrl}/${galleryItem.id}`, galleryItem);
+  updateGalleryItem(galleryItem: UpdateGalleryItem): Observable<GalleryItem> {
+    const formData = this.convertToFormData(galleryItem);
+    return this.put<GalleryItem>(`${this.BaseUrl}`, formData);
   }
 
   deleteGalleryItem(id: number): Observable<void> {
     return this.delete<void>(`${this.BaseUrl}/${id}`);
   }
 
-  private galleryConfiguration$?: Observable<NgxMasonryOptions>;
+  private convertToFormData(data: Partial<CreateGalleryItem> | UpdateGalleryItem): FormData {
+    const formData = new FormData();
 
-  getGalleryConfiguration(): Observable<NgxMasonryOptions> {
-    function stripNullishDeep<T>(value: T): T {
-      if (Array.isArray(value)) {
-        return value
-          .map(v => stripNullishDeep(v))
-          .filter(v => v !== null && v !== undefined) as unknown as T;
-      }
-      if (value && typeof value === 'object') {
-        const entries = Object.entries(value as Record<string, unknown>)
-          .filter(([, v]) => v !== null && v !== undefined)
-          .map(([k, v]) => [k, stripNullishDeep(v)]);
-        return Object.fromEntries(entries) as T;
-      }
-      return value;
+    if ('id' in data && data.id) {
+      formData.append('id', data.id.toString());
+    }
+    if (data.displayOrder) {
+      formData.append('displayOrder', data.displayOrder.toString());
     }
 
+    if ('id' in data) {
+      if (data.existingImage) {
+        formData.append(`existingImage.Id`, data.existingImage.id.toString());
+        formData.append(`existingImage.Url`, data.existingImage.url);
+        formData.append(`existingImage.AltText`, data.existingImage.altText || '');
+        formData.append(`existingImage.ContentType`, data.existingImage.contentType);
+        formData.append(`existingImage.Caption`, data.existingImage.caption || '');
+      }
+
+      if (data.existingSubImages && data.existingSubImages.length > 0) {
+        data.existingSubImages.forEach((image, index) => {
+          formData.append(`existingSubImages[${index}].Id`, image.id.toString());
+          formData.append(`existingSubImages[${index}].Url`, image.url);
+          formData.append(`existingSubImages[${index}].AltText`, image.altText || '');
+          formData.append(`existingSubImages[${index}].ContentType`, image.contentType);
+          formData.append(`existingSubImages[${index}].Caption`, image.caption || '');
+        });
+      }
+
+      if (data.imageToReplace && data.imageToReplace.file) {
+        formData.append('imageToReplace', data.imageToReplace.file);
+      }
+
+      if (data.subImagesToAdd && data.subImagesToAdd.length > 0) {
+        data.subImagesToAdd.forEach((image, index) => {
+          formData.append(`subImagesToAdd`, image.file);
+        });
+      }
+    }
+    else {
+      if (data.image && data.image.file) {
+        formData.append('image', data.image.file);
+      }
+
+      if (data.subImages && data.subImages.length > 0) {
+        data.subImages.forEach((image, index) => {
+          formData.append('subImages', image.file);
+        });
+      }
+    }
+
+    if (data.translations && data.translations.length > 0) {
+      data.translations.forEach((translation, index) => {
+        formData.append(`Translations[${index}].LanguageCode`, translation.languageCode.toString());
+        formData.append(`Translations[${index}].Text`, translation.text);
+      });
+    }
+
+    return formData;
+  }
+
+
+  private galleryConfiguration$?: Observable<GalleryConfiguration>;
+
+  stripNullishDeep<T>(value: T): T {
+    if (Array.isArray(value)) {
+      return value
+        .map(v => this.stripNullishDeep(v))
+        .filter(v => v !== null && v !== undefined) as unknown as T;
+    }
+    if (value && typeof value === 'object') {
+      const entries = Object.entries(value as Record<string, unknown>)
+        .filter(([, v]) => v !== null && v !== undefined)
+        .map(([k, v]) => [k, this.stripNullishDeep(v)]);
+      return Object.fromEntries(entries) as T;
+    }
+    return value;
+  }
+  getGalleryConfiguration(): Observable<GalleryConfiguration> {
     if (!this.galleryConfiguration$) {
-      this.galleryConfiguration$ = this.get<NgxMasonryOptions>(`${this.BaseUrl}/config`).pipe(
+      this.galleryConfiguration$ = this.get<GalleryConfiguration>(`${this.BaseUrl}/config`).pipe(
         catchError(() => this.fetchFallbackProfile()),
-        map(cfg => stripNullishDeep(cfg) as NgxMasonryOptions),
+        map(cfg => this.stripNullishDeep(cfg) as GalleryConfiguration),
         shareReplay(1)
       );
     }
     return this.galleryConfiguration$;
   }
 
-  private fetchFallbackProfile(): Observable<NgxMasonryOptions> {
+  setGalleryConfiguration(config: GalleryConfiguration): Observable<GalleryConfiguration> {
+    return this.put<GalleryConfiguration>(`${this.BaseUrl}/config`, config).pipe(
+      map(cfg => this.stripNullishDeep(cfg) as GalleryConfiguration),
+      tap((updated) => {
+        this.galleryConfiguration$ = of(updated).pipe(
+          shareReplay({ bufferSize: 1, refCount: true })
+        );
+      })
+    );
+  }
+
+
+  private fetchFallbackProfile(): Observable<GalleryConfiguration> {
     return of({
+      pageSize: 20,
       gutter: 3,
       percentPosition: false,
       columnWidth: 270,
       fitWidth: true,
       horizontalOrder: true
-    } as NgxMasonryOptions);
+    } as GalleryConfiguration);
   }
 }

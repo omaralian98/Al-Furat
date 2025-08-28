@@ -62,9 +62,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .OnDelete(DeleteBehavior.SetNull);
 
         modelBuilder.Entity<GalleryItem>()
-            .HasOne(g => g.GalleryImage)
+            .HasOne(g => g.Image)
             .WithMany()
-            .HasForeignKey(g => g.GalleryImageId)
+            .HasForeignKey(g => g.ImageId)
             .OnDelete(DeleteBehavior.SetNull);
     }
 } 

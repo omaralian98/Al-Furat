@@ -3,12 +3,12 @@ import { WorkProjectService } from '../../../services/work-project.service';
 import { WorkProject } from '../../../models/WorkProject';
 
 @Component({
-  selector: 'app-work-projects',
-  templateUrl: './work-projects.component.html',
-  styleUrls: ['./work-projects.component.css', '../dashboard.component.css'],
+  selector: 'app-dashboard-work-projects',
+  templateUrl: './dashboard-work-projects.component.html',
+  styleUrls: ['./dashboard-work-projects.component.css', '../dashboard.component.css'],
   standalone: false
 })
-export class WorkProjectsComponent implements OnInit {
+export class DashboardWorkProjectsComponent implements OnInit {
   workProjects: WorkProject[] = [];
   isLoading = true;
   showAddForm = false;

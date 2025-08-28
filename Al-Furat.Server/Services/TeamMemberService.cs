@@ -14,10 +14,11 @@ public class TeamMemberService(
     IHttpContextAccessor httpContextAccessor)
     : ITeamMemberService
 {
-    public async Task<PagedResultDto<TeamMemberDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
+    public async Task<PagedResultDto<TeamMemberDto>> GetAllAsync(QueryParametersDto? queryParametersDto = null,
+        CancellationToken cancellationToken = default)
     {
         var parameters = QueryParametersDto.Create(queryParametersDto);
-        
+
         var items = await context.TeamMembers
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
@@ -44,7 +45,8 @@ public class TeamMemberService(
         return member is null ? null : Convert(member, httpContextAccessor);
     }
 
-    public async Task<TeamMemberDto> CreateAsync(CreateTeamMemberDto createDto, CancellationToken cancellationToken = default)
+    public async Task<TeamMemberDto> CreateAsync(CreateTeamMemberDto createDto,
+        CancellationToken cancellationToken = default)
     {
         var member = new TeamMember()
         {
@@ -124,7 +126,8 @@ public class TeamMemberService(
         return Convert(member, httpContextAccessor);
     }
 
-    public async Task<TeamMemberDto> UpdateAsync(UpdateTeamMemberDto updateDto, CancellationToken cancellationToken = default)
+    public async Task<TeamMemberDto> UpdateAsync(UpdateTeamMemberDto updateDto,
+        CancellationToken cancellationToken = default)
     {
         var member = await GetTeamMemberByIdOrDefault(updateDto.Id, cancellationToken);
         if (member is null)
@@ -158,7 +161,8 @@ public class TeamMemberService(
         {
             foreach (var updateDtoTranslation in updateDto.Translations)
             {
-                if (Enum.TryParse(updateDtoTranslation.LanguageCode, ignoreCase: true, out LanguageCode languageCode) == false)
+                if (Enum.TryParse(updateDtoTranslation.LanguageCode, ignoreCase: true, out LanguageCode languageCode) ==
+                    false)
                 {
                     continue;
                 }
@@ -181,10 +185,12 @@ public class TeamMemberService(
             {
                 var newProfileImage =
                     await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: updateDto.ProfileImage));
+                
+                imageIdToDelete = member.ProfileImage?.Id;
+                
                 member.ProfileImage = newProfileImage;
                 member.ProfileImageId = newProfileImage.Id;
 
-                imageIdToDelete = member.ProfileImage?.Id;
             }
             catch
             {
@@ -221,7 +227,7 @@ public class TeamMemberService(
     {
         return (await GetTeamMemberByIdOrDefault(id, cancellationToken)) is not null;
     }
-    
+
     private async Task<TeamMember?> GetTeamMemberByIdOrDefault(int id, CancellationToken cancellationToken = default)
     {
         return await context.TeamMembers
@@ -240,14 +246,17 @@ public class TeamMemberService(
 
         return new TeamMemberDto(
             teamMember.Id,
+            translation?.Name,
+            translation?.Role,
+            translation?.Bio,
             teamMember.Email,
             teamMember.Phone,
             ImageDto.Convert(teamMember.ProfileImage),
             teamMember.SocialLinks.Select(SocialLinkDto.Convert).ToList(),
-            requestedCultureCode.ToString(),
-            translation?.Name,
-            translation?.Role,
-            translation?.Bio
+            teamMember.TeamMemberTranslations
+                .Select(trans =>
+                    new TeamMemberTranslationDto(trans.LanguageCode.ToString(), trans.Name, trans.Role, trans.Bio))
+                .ToList()
         );
     }
 }

@@ -9,15 +9,19 @@
     <!-- Masonry Gallery -->
     <div class="masonry-wrapper" *ngIf="!isLoading() && items().length > 0">
       <ngx-masonry
-        [options]="masonryOptions??{}"
+        [options]="masonryOptions()??{}"
         (error)="reloadLayout()"
         [ordered]="true">
         <div
+          *ngFor="let item of items()"
+          (click)="selectItem(item.id)"
+          class="masonry-item"
+          [class.hoverable]="hasConfig()"
+          [class.selected]="selectedItem === item.id"
           ngxMasonryItem
-          [style.width]="masonryOptions?.columnWidth + 'px'"
-          [style.margin-bottom]="masonryOptions?.gutter + 'px'"
-          *ngFor="let item of items()">
-          <app-gallery-item (loaded)="imageLoaded()"  [item]="item"></app-gallery-item>
+          [style.width]="masonryOptions()?.columnWidth + 'px'"
+          [style.margin-bottom]="masonryOptions()?.gutter + 'px'">
+          <app-gallery-item (loaded)="imageLoaded()" [NoOpen]="hasConfig" [item]="item"></app-gallery-item>
         </div>
       </ngx-masonry>
     </div>
