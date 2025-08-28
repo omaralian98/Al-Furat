@@ -58,8 +58,10 @@
 .masonry-wrapper {
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center; /* Centers horizontally */
   align-items: center; /* Centers vertically if needed */
+  overflow-y: auto;
 }
 
 
@@ -72,6 +74,34 @@
   z-index: 9999;
 }
 
+
+/* Inline loading indicator at the bottom of the masonry wrapper */
+.masonry-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 50px;
+  color: #666;
+}
+
+/* Reuse existing spinner styling if present; provide a small variant */
+.spinner.small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-top-color: rgba(0, 0, 0, 0.55);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0;
+}
+
+/* In case the keyframes aren't defined yet */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 /*.masonry-item.selected::before {*/
 /*  content: '';*/
 /*  position: fixed;*/

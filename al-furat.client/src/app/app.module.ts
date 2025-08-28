@@ -60,6 +60,7 @@ import {SafeUrlPipe} from './pages/work-view/safe-url.pipe';
 import {ToastComponent} from './components/toast/toast.component';
 import {provideAnimations} from '@angular/platform-browser/animations';
 import {NgOptimizedImage} from "@angular/common";
+import {InfiniteScrollDirective} from "ngx-infinite-scroll";
 
 
 @NgModule({
@@ -111,7 +112,8 @@ import {NgOptimizedImage} from "@angular/common";
         AppLocalizationModule,
         NgxMasonryModule,
         SafeUrlPipe,
-        NgOptimizedImage
+        NgOptimizedImage,
+        InfiniteScrollDirective
     ],
   providers: [
     LanguageService,

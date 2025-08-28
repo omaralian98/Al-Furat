@@ -3,15 +3,22 @@
     <!-- Loading -->
     <div class="loading" *ngIf="isLoading()">
       <div class="spinner"></div>
-      <p>Loading...</p>
+      <p>{{'COMMON.LOADING' | translate}}</p>
     </div>
 
     <!-- Masonry Gallery -->
-    <div class="masonry-wrapper" *ngIf="!isLoading() && items().length > 0">
+    <div class="masonry-wrapper no-scrollbar" *ngIf="!isLoading() && items().length > 0">
       <ngx-masonry
         [options]="masonryOptions()??{}"
         (error)="reloadLayout()"
-        [ordered]="true">
+        [ordered]="true"
+        data-infinite-scroll
+        debounce
+        [infiniteScrollDistance]="scrollDistance"
+        [infiniteScrollUpDistance]="scrollUpDistance"
+        [infiniteScrollThrottle]="throttle"
+        (scrolled)="onScrollDown($event)"
+      >
         <div
           *ngFor="let item of items()"
           (click)="selectItem(item.id)"
@@ -24,6 +31,10 @@
           <app-gallery-item (loaded)="imageLoaded()" [NoOpen]="hasConfig" [item]="item"></app-gallery-item>
         </div>
       </ngx-masonry>
+      <div class="masonry-loading" *ngIf="isLoadingMore()" aria-live="polite">
+        <div class="spinner small"></div>
+        <span>{{'COMMON.LOADING' | translate}}</span>
+      </div>
     </div>
 
     <!-- Empty State -->
@@ -32,12 +43,4 @@
     </div>
   </div>
 </div>
-
-<app-button
-  class="load-more"
-  (onClick)="loadNextPage()"
-  [disabled]="isLoadingMore() || endReached()"
-  [text]="(isLoadingMore() ? 'Loading…' : (endReached() ? 'No more items' : 'Load more'))"
->
-</app-button>
 

@@ -102,11 +102,18 @@ export class GalleryComponent implements OnInit {
   }
 
   reloadLayout(): void {
-    console.log('Reloading layout');
     if (this.masonry) {
       this.masonry.reloadItems();
       this.masonry.layout();
     }
+  }
+
+  scrollDistance = 2;
+  scrollUpDistance = 1.5;
+  throttle = 50;
+
+  onScrollDown(ev: any) {
+    this.loadNextPage();
   }
 
   timeout: any;
