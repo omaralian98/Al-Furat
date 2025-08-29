@@ -217,9 +217,14 @@ public class TeamMemberService(
             return false;
         }
 
+        var imageId = member.ProfileImageId;
         context.Remove(member);
         await context.SaveChangesAsync(cancellationToken);
 
+        if (imageId.HasValue)
+        {
+            await imageService.DeleteImageAsync(imageId.Value);
+        }
         return true;
     }
 

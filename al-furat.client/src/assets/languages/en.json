@@ -196,7 +196,6 @@
     "USERS": "Users",
     "LOGOUT": "Logout",
     "WELCOME": "Welcome",
-    "WORK_PROJECTS": "Work Projects",
     "GALLERY_ITEMS": "Gallery Items",
     "BLOG_POSTS": "Blog Posts",
     "TEAM_MEMBER": "Team Member",
@@ -279,7 +278,60 @@
         "DELETE_ERROR": "Failed to delete gallery item. Please try again.",
         "LOAD_ERROR": "Failed to load gallery items. Please refresh the page."
       }
+    },
+    "WORK_PROJECTS": {
+      "WORK_PROJECTS": "Work Projects",
+      "TITLE": "Work Projects",
+      "ADD_NEW_PROJECT": "Add New Project",
+      "EDIT_PROJECT": "Edit Project",
+      "NO_PROJECTS_TITLE": "No Work Projects Found",
+      "NO_PROJECTS_SUBTITLE": "Get started by adding your first project.",
+      "NO_PROJECTS_BUTTON": "Add Your First Project",
+      "MAIN_IMAGE": "Main Image",
+      "UPLOAD_MAIN_IMAGE": "Upload Main Image",
+      "PROJECT_TITLE": "Title",
+      "CLIENT": "Client",
+      "COMPLETION_DATE": "Completion Date",
+      "DURATION": "Duration",
+      "DESCRIPTION": "Description",
+      "TECHNIQUE": "Technique",
+      "MATERIALS": "Materials",
+      "LOCATION": "Location",
+      "DIMENSIONS": "Dimensions",
+      "TRANSLATIONS": "Translations",
+      "ADD_TRANSLATION": "Add Translation",
+      "TRANSLATION": "Translation",
+      "EXCERPT": "Excerpt",
+      "TRANSLATION_DESCRIPTION": "Description",
+      "CONTENT_BLOCKS": "Content Blocks",
+      "ADD_CONTENT_BLOCK": "Add Content Block",
+      "BLOCK": "Block",
+      "DISPLAY_ORDER": "Display Order",
+      "BLOCK_TYPE": "Block Type",
+      "BLOCK_TYPES": {
+        "TEXT": "Text",
+        "IMAGE": "Image",
+        "LINK": "Link",
+        "VIDEOLINK": "Video Link"
+      },
+      "BLOCK_CONTENT": "Block Content",
+      "BLOCK_IMAGE": "Block Image",
+      "UPLOAD_BLOCK_IMAGE": "Upload Block Image",
+      "LANGUAGES": {
+        "ARABIC": "Arabic",
+        "ENGLISH": "English"
+      },
+      "MESSAGES": {
+        "CREATED_SUCCESS": "Project created successfully!",
+        "UPDATED_SUCCESS": "Project updated successfully!",
+        "DELETED_SUCCESS": "Project deleted successfully!",
+        "CREATE_ERROR": "Failed to create project. Please try again.",
+        "UPDATE_ERROR": "Failed to update project. Please try again.",
+        "DELETE_ERROR": "Failed to delete project. Please try again.",
+        "LOAD_ERROR": "Failed to load projects. Please refresh the page."
+      }
     }
+
   },
   "LOGIN": {
     "TITLE": "Admin Dashboard",

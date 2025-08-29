@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { WorkProject } from '../../models/WorkProject';
-import { WorkProjectService } from '../../services/work-project.service';
+import { WorkProject } from '../../models';
+import { WorkProjectService } from '../../services';
 import {TranslateService} from '@ngx-translate/core';
 
 @Component({
@@ -10,16 +10,45 @@ import {TranslateService} from '@ngx-translate/core';
   styleUrl: './work.component.css'
 })
 export class WorkComponent implements OnInit {
-  projects: WorkProject[] = [];
+  workProjects: WorkProject[] = [];
+
+  endReached = signal<boolean>(false);
+  isLoading = signal<boolean>(false);
+  errorMessage = signal<string| undefined>(undefined);
+
+  pageNumber = 1;
+  readonly pageSize = 2;
 
   constructor(private workProjectService: WorkProjectService, private translate: TranslateService) {
   }
 
   ngOnInit(): void {
-    this.workProjectService.getWorkProjects()
-      .subscribe(workProjects => {
-        this.projects = workProjects.items;
-      });
+    this.loadWorkProjects();
+  }
+
+  loadWorkProjects(): void {
+    if (this.isLoading() || this.endReached()) return;
+
+    this.isLoading.set(true);
+    this.workProjectService.getWorkProjects({
+      pageNumber: this.pageNumber,
+      pageSize: this.pageSize
+    }).subscribe({
+      next: (paged) => {
+        this.workProjects = [...this.workProjects, ...paged.items];
+
+        this.pageNumber += 1;
+
+        if (!paged.hasNextPage || paged.items.length === 0) {
+          this.endReached.set(true);
+        }
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set(err?.message || 'Failed to load projects');
+        this.isLoading.set(false);
+      }
+    });
   }
 
 
@@ -56,5 +85,13 @@ export class WorkComponent implements OnInit {
 
   getMainImageAlt(project: WorkProject): string {
     return project.mainImage?.altText || project.title;
+  }
+
+  scrollDistance = 1;
+  scrollUpDistance = 1.5;
+  throttle = 50;
+
+  onScrollDown(ev: any) {
+    this.loadWorkProjects();
   }
 }

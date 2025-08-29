@@ -1,175 +1,343 @@
-<div class="work-projects-container">
-  <div class="page-header">
-    <h1>Work Projects Management</h1>
-    <button class="add-button" (click)="showAddProjectForm()">
-      <i class="fas fa-plus"></i>
-      Add New Project
-    </button>
-  </div>
+<div class="page-header">
+  <h1>{{ 'DASHBOARD.WORK_PROJECTS.TITLE' | translate }}</h1>
+  <button class="add-button" (click)="showAddProjectForm()">
+    <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+    {{ 'DASHBOARD.WORK_PROJECTS.ADD_NEW_PROJECT' | translate }}
+  </button>
+</div>
 
-  <!-- Add/Edit Form -->
-  <div class="form-overlay" *ngIf="showAddForm">
-    <div class="form-modal">
-      <div class="form-header">
-        <h2>{{ editingProject ? 'Edit Project' : 'Add New Project' }}</h2>
-        <button class="close-button" (click)="cancelForm()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-
-      <form class="project-form" (ngSubmit)="saveProject()">
-        <div class="form-group">
-          <label for="title">Title *</label>
-          <input
-            type="text"
-            id="title"
-            [(ngModel)]="newProject.title"
-            name="title"
-            required
-            placeholder="Enter project title"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="description">Description</label>
-          <textarea
-            id="description"
-            [(ngModel)]="newProject.description"
-            name="description"
-            rows="4"
-            placeholder="Enter project description"
-          ></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="technique">Technique</label>
-          <input
-            type="text"
-            id="technique"
-            [(ngModel)]="newProject.technique"
-            name="technique"
-            placeholder="Enter technique used"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="materials">Materials</label>
-          <input
-            type="text"
-            id="materials"
-            [(ngModel)]="newProject.materials"
-            name="materials"
-            placeholder="Enter materials used"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="location">Location</label>
-          <input
-            type="text"
-            id="location"
-            [(ngModel)]="newProject.location"
-            name="location"
-            placeholder="Enter project location"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="client">Client</label>
-          <input
-            type="text"
-            id="client"
-            [(ngModel)]="newProject.client"
-            name="client"
-            placeholder="Enter client name"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="dimensions">Dimensions</label>
-          <input
-            type="text"
-            id="dimensions"
-            [(ngModel)]="newProject.dimensions"
-            name="dimensions"
-            placeholder="Enter dimensions"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="durationInDays">Duration (days)</label>
-          <input
-            type="number"
-            id="durationInDays"
-            [(ngModel)]="newProject.durationInDays"
-            name="durationInDays"
-            placeholder="Enter duration in days"
-          />
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="cancel-button" (click)="cancelForm()">
-            Cancel
-          </button>
-          <button type="submit" class="save-button">
-            {{ editingProject ? 'Update' : 'Create' }} Project
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Projects List -->
-  <div class="projects-content" *ngIf="!isLoading">
-    <div class="projects-grid" *ngIf="workProjects.length > 0">
-      <div class="project-card" *ngFor="let project of workProjects">
-        <div class="project-image">
-          <img [src]="project.mainImage?.url || 'assets/images/No_Image.jpg'" [alt]="project.title" />
-
-        </div>
-
-        <div class="project-content">
-          <h3 class="project-title">{{ project.title }}</h3>
-          <p class="project-description">{{ project.description }}</p>
-
-          <div class="project-details" *ngIf="project.technique || project.materials || project.location">
-            <span class="detail-tag" *ngIf="project.technique">{{ project.technique }}</span>
-            <span class="detail-tag" *ngIf="project.materials">{{ project.materials }}</span>
-            <span class="detail-tag" *ngIf="project.location">{{ project.location }}</span>
-          </div>
-
-          <div class="project-actions">
-            <span class="client-info" *ngIf="project.client">
-              <i class="fas fa-user"></i>
-              {{ project.client }}
-            </span>
-            <button class="edit-button" (click)="showEditProjectForm(project)">
-              <i class="fas fa-edit"></i>
-              Edit
-            </button>
-            <button class="delete-button" (click)="deleteProject(project.id!)">
-              <i class="fas fa-trash"></i>
-              Delete
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="empty-state" *ngIf="workProjects.length === 0">
-      <i class="fas fa-briefcase"></i>
-      <h3>No Work Projects Found</h3>
-      <p>Get started by adding your first work project.</p>
-      <button class="add-button" (click)="showAddProjectForm()">
-        <i class="fas fa-plus"></i>
-        Add Your First Project
+<!-- Add/Edit Form Overlay -->
+<div class="form-overlay" (click)="cancelForm()" *ngIf="showAddForm()">
+  <div class="form-modal no-scrollbar" onclick="event.stopImmediatePropagation()">
+    <div class="form-header">
+      <h2>{{ (editingProject ? 'DASHBOARD.WORK_PROJECTS.EDIT_PROJECT' : 'DASHBOARD.WORK_PROJECTS.ADD_NEW_PROJECT') | translate }}</h2>
+      <button class="close-button" (click)="cancelForm()">
+        <fa-icon class="icon" [icon]="closeIcon"></fa-icon>
       </button>
     </div>
+
+    <div class="form-errors" *ngIf="formErrors.length > 0">
+      <div class="error-item" *ngFor="let error of formErrors">
+        {{ error }}
+      </div>
+    </div>
+
+    <form class="form" (ngSubmit)="saveProject()">
+      <!-- Main Image Upload -->
+      <div class="form-group">
+        <label>{{ 'DASHBOARD.WORK_PROJECTS.MAIN_IMAGE' | translate }}</label>
+        <div class="image-upload-container">
+          <div class="current-image" *ngIf="mainImagePreviewUrl">
+              <span style="position: relative;">
+                <img [src]="mainImagePreviewUrl" alt="Main Image"/>
+                <button type="button" class="remove-image-btn" (click)="removeMainImage()">
+                  <fa-icon [icon]="closeIcon"></fa-icon>
+                </button>
+              </span>
+          </div>
+          <div class="upload-area" *ngIf="!mainImagePreviewUrl">
+            <input
+              type="file"
+              id="mainImage"
+              accept="image/*"
+              (change)="onMainImageUpload($event)"
+              style="display: none;"
+            />
+            <label for="mainImage" class="upload-label">
+              <fa-icon [icon]="uploadIcon"></fa-icon>
+              <span>{{ 'DASHBOARD.WORK_PROJECTS.UPLOAD_MAIN_IMAGE' | translate }}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Basic project fields -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.WORK_PROJECTS.CLIENT' | translate }}</label>
+          <input type="text" [(ngModel)]="newProject.client" name="client"
+                 placeholder="{{'COMMON.ENTER' | translate}} {{'DASHBOARD.WORK_PROJECTS.CLIENT' | translate}}"/>
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.WORK_PROJECTS.COMPLETION_DATE' | translate }}</label>
+          <input type="date" [(ngModel)]="newProject.completionDate" name="completionDate"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.WORK_PROJECTS.DURATION_DAYS' | translate }}</label>
+          <input type="number" [(ngModel)]="newProject.durationInDays" name="durationInDays" min="0"/>
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.WORK_PROJECTS.DIMENSIONS' | translate }}</label>
+          <input type="text" [(ngModel)]="newProject.dimensions" name="dimensions"/>
+        </div>
+      </div>
+
+      <!-- Translations Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>{{ 'DASHBOARD.WORK_PROJECTS.TRANSLATIONS' | translate }}</h3>
+          <button type="button" class="add-translation-btn" (click)="addTranslation()">
+            <fa-icon [icon]="addIcon"></fa-icon>
+            {{ 'DASHBOARD.WORK_PROJECTS.ADD_TRANSLATION' | translate }}
+          </button>
+        </div>
+
+        <div class="translations-container">
+          <div class="translation-item" *ngFor="let translation of newProject.translations; let ti = index">
+            <div class="translation-header">
+              <h4>{{ 'DASHBOARD.WORK_PROJECTS.TRANSLATION' | translate }} {{ ti + 1 }}</h4>
+              <button type="button" class="remove-translation-btn" (click)="removeTranslation(ti)"
+                      *ngIf="newProject.translations.length > 1">
+                <fa-icon [icon]="closeIcon"></fa-icon>
+              </button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'COMMON.LANGUAGE' | translate }}</label>
+                <select [(ngModel)]="translation.languageCode" [name]="'wproj_lang_' + ti">
+                  <option [value]="LanguageCode.En">{{ 'COMMON.LANGUAGES.ENGLISH' | translate }}</option>
+                  <option [value]="LanguageCode.Ar">{{ 'COMMON.LANGUAGES.ARABIC' | translate }}</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.PROJECT_TITLE' | translate }}</label>
+                <input type="text" [(ngModel)]="translation.title" [name]="'wproj_title_' + ti" required/>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.EXCERPT' | translate }}</label>
+                <input type="text" [(ngModel)]="translation.excerpt" [name]="'wproj_excerpt_' + ti"/>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.TRANSLATION_DESCRIPTION' | translate }}</label>
+                <textarea [(ngModel)]="translation.description" [name]="'wproj_desc_' + ti" rows="5"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.TECHNIQUE' | translate }}</label>
+                <input type="text" [(ngModel)]="translation.technique" [name]="'wproj_tech_' + ti"/>
+              </div>
+
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.MATERIALS' | translate }}</label>
+                <input type="text" [(ngModel)]="translation.materials" [name]="'wproj_mat_' + ti"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.WORK_PROJECTS.LOCATION' | translate }}</label>
+                <input type="text" [(ngModel)]="translation.location" [name]="'wproj_loc_' + ti"/>
+              </div>
+            </div>
+
+            <!-- Content Blocks -->
+            <div class="form-section">
+              <div class="section-header">
+                <h4>{{ 'DASHBOARD.WORK_PROJECTS.CONTENT_BLOCKS' | translate }}</h4>
+                <button type="button" class="add-translation-btn" (click)="addContentBlock(ti)">
+                  <fa-icon [icon]="addIcon"></fa-icon>
+                  {{ 'DASHBOARD.WORK_PROJECTS.ADD_CONTENT_BLOCK' | translate }}
+                </button>
+              </div>
+
+              <div class="translation-content-block" *ngFor="let block of translation.contentBlocks; let bi = index">
+                <div class="block-header">
+                  <h5>{{ 'DASHBOARD.WORK_PROJECTS.BLOCK' | translate }} {{ bi + 1 }}</h5>
+                  <button type="button" class="remove-translation-btn" (click)="removeContentBlock(ti, bi)">
+                    <fa-icon [icon]="closeIcon"></fa-icon>
+                  </button>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>{{ 'DASHBOARD.WORK_PROJECTS.DISPLAY_ORDER' | translate }}</label>
+                    <input type="number" [(ngModel)]="block.displayOrder" [name]="'block_order_' + ti + '_' + bi"/>
+                  </div>
+
+                  <div class="form-group">
+                    <label>{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_TYPE' | translate }}</label>
+                    <select [(ngModel)]="block.blockType" [name]="'block_type_' + ti + '_' + bi">
+                      <option
+                        [value]="ContentBlockType.Text">{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_TYPES.TEXT' | translate }}
+                      </option>
+                      <option
+                        [value]="ContentBlockType.Image">{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_TYPES.IMAGE' | translate }}
+                      </option>
+                      <option
+                        [value]="ContentBlockType.Link">{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_TYPES.LINK' | translate }}
+                      </option>
+                      <option
+                        [value]="ContentBlockType.VideoLink">{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_TYPES.VIDEOLINK' | translate }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row full" *ngIf="block.blockType !== ContentBlockType.Image">
+                  <div class="form-group">
+                    <label>{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_CONTENT' | translate }}</label>
+                    <textarea
+                      *ngIf="block.blockType === ContentBlockType.Text"
+                      [(ngModel)]="block.content"
+                      [name]="'block_content_' + ti + '_' + bi"
+                      rows="5">
+                      </textarea>
+                    <input
+                      *ngIf="block.blockType !== ContentBlockType.Text"
+                      [(ngModel)]="block.content"
+                      [name]="'block_content_' + ti + '_' + bi"/>
+                  </div>
+                </div>
+
+                <div class="form-group" *ngIf="block.blockType === ContentBlockType.Image">
+                  <label>{{ 'DASHBOARD.WORK_PROJECTS.BLOCK_IMAGE' | translate }}</label>
+
+                  <div class="image-upload-container">
+                    <div class="current-image" *ngIf="contentBlockImagePreviews[ti + '_' + bi]">
+                        <span style="position: relative;">
+                          <img [src]="contentBlockImagePreviews[ti + '_' + bi]" alt="Block Image"/>
+                          <button type="button" class="remove-image-btn" (click)="removeContentBlockImage(ti, bi)">
+                            <fa-icon [icon]="closeIcon"></fa-icon>
+                          </button>
+                        </span>
+                    </div>
+
+                    <div class="upload-area" *ngIf="!contentBlockImagePreviews[ti + '_' + bi]">
+                      <input
+                        type="file"
+                        [id]="'blockImage_' + ti + '_' + bi"
+                        accept="image/*"
+                        (change)="onContentBlockImageUpload($event, ti, bi)"
+                        style="display: none;"
+                      />
+                      <label [for]="'blockImage_' + ti + '_' + bi" class="upload-label">
+                        <fa-icon [icon]="uploadIcon"></fa-icon>
+                        <span>{{ 'DASHBOARD.WORK_PROJECTS.UPLOAD_BLOCK_IMAGE' | translate }}</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+              </div> <!-- end content-block -->
+            </div> <!-- end content blocks -->
+
+          </div> <!-- end translation-item -->
+        </div> <!-- end translations-container -->
+      </div> <!-- end translations section -->
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancelForm()" [disabled]="isSubmitting()">
+          {{ 'COMMON.CANCEL' | translate }}
+        </button>
+        <button type="submit" class="save-button" [disabled]="isSubmitting()">
+          <span *ngIf="!isSubmitting()">{{ (editingProject ? 'COMMON.UPDATE' : 'COMMON.CREATE') | translate }}</span>
+          <span *ngIf="isSubmitting()">{{ 'COMMON.SAVING' | translate }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Projects List -->
+<div *ngIf="(!isLoading() || pageNumber > 1) && !errorMessage()">
+  <div
+    *ngIf="workProjects.length > 0"
+    class="dashboard-grid"
+    data-infinite-scroll
+    debounce
+    [immediateCheck]="true"
+    [fromRoot]="true"
+    [infiniteScrollContainer]="'.content-area'"
+    [infiniteScrollDistance]="scrollDistance"
+    [infiniteScrollUpDistance]="scrollUpDistance"
+    [infiniteScrollThrottle]="throttle"
+    (scrolled)="onScrollDown($event)"
+  >
+    <div class="dashboard-card" *ngFor="let project of workProjects">
+      <div class="card-image-container">
+        <figure class="card-image">
+          <img loading="lazy" class="main-image cover-effect"
+               [src]="project.mainImage?.url || 'assets/images/No_Image.jpg'"
+               [alt]="project.title || 'Project'"/>
+          <img loading="lazy" aria-hidden="true" class="main-image contain-effect"
+               [src]="project.mainImage?.url || 'assets/images/No_Image.jpg'"
+               [alt]="project.title || 'Project'"/>
+        </figure>
+      </div>
+
+      <div class="card-content">
+        <h3 class="card-title">{{ project.title }}</h3>
+        <p class="card-subtitle" *ngIf="project.client"><strong>{{ 'DASHBOARD.WORK_PROJECTS.CLIENT' | translate }}
+          :</strong> {{ project.client }}</p>
+        <p class="card-subtitle" *ngIf="project.excerpt">{{ project.excerpt }}</p>
+
+        <div class="card-subtitle">
+          <span *ngIf="project.completionDate"><strong>{{ 'DASHBOARD.WORK_PROJECTS.COMPLETION_DATE' | translate }}
+            :</strong> {{ project.completionDate | date }}</span>
+        </div>
+        <div class="card-subtitle">
+                    <span
+                      *ngIf="project.durationInDays !== undefined"><strong>{{ 'DASHBOARD.WORK_PROJECTS.DURATION' | translate }}
+                      :</strong> {{ formatTime(project.durationInDays) }}</span>
+        </div>
+
+        <div class="actions">
+          <button class="edit-button" (click)="showEditProjectForm(project)">
+            <fa-icon class="icon" [icon]="editIcon"></fa-icon>
+            {{ 'COMMON.EDIT' | translate }}
+          </button>
+          <button class="delete-button" (click)="deleteProject(project.id!)">
+            <fa-icon class="icon" [icon]="deleteIcon"></fa-icon>
+            {{ 'COMMON.DELETE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="loading-spinner" *ngIf="isLoading() && pageNumber === 1">
+      <div class="spinner"></div>
+      <p>{{ 'COMMON.LOADING' | translate }}</p>
+    </div>
   </div>
 
-  <!-- Loading State -->
-  <div class="loading-spinner" *ngIf="isLoading">
-    <div class="spinner"></div>
-    <p>Loading work projects...</p>
+
+  <div class="loading" *ngIf="isLoading()" aria-live="polite">
+    <div class="spinner small"></div>
+    <span>{{ 'COMMON.LOADING' | translate }}</span>
   </div>
+
+  <div class="empty-state" *ngIf="workProjects.length === 0">
+    <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+    <h3>{{ 'DASHBOARD.WORK_PROJECTS.NO_PROJECTS_TITLE' | translate }}</h3>
+    <p>{{ 'DASHBOARD.WORK_PROJECTS.NO_PROJECTS_SUBTITLE' | translate }}</p>
+    <button class="add-button" (click)="showAddProjectForm()">
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{ 'DASHBOARD.WORK_PROJECTS.NO_PROJECTS_BUTTON' | translate }}
+    </button>
+  </div>
+</div>
+
+
+<div class="error-state" *ngIf="errorMessage()">
+  <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+  <h3>{{ 'COMMON.ERROR' | translate }}</h3>
+  <p>{{ errorMessage() }}</p>
+  <button class="retry-button" (click)="retryLoad()">
+    <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+    {{ 'COMMON.RETRY' | translate }}
+  </button>
 </div>

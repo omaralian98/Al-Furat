@@ -196,7 +196,6 @@
     "USERS": "المستخدمين",
     "LOGOUT": "تسجيل خروج",
     "WELCOME": "مرحبا",
-    "WORK_PROJECTS": "مشاريع أعمال",
     "GALLERY_ITEMS": "صور بالمعرض",
     "BLOG_POSTS": "منشورات في المدونة",
     "TEAM_MEMBER": "عضو فريق",
@@ -274,6 +273,58 @@
         "UPDATE_ERROR": "فشل في تحديث صورة معرض. يرجى المحاولة مرة أخرى.",
         "DELETE_ERROR": "فشل في حذف صورة معرض. يرجى المحاولة مرة أخرى.",
         "LOAD_ERROR": "فشل في تحميل صور المعرض. يرجى تحديث الصفحة."
+      }
+    },
+    "WORK_PROJECTS": {
+      "TITLE": "المشاريع",
+      "WORK_PROJECTS": "مشاريع أعمال",
+      "ADD_NEW_PROJECT": "إضافة مشروع جديد",
+      "EDIT_PROJECT": "تعديل المشروع",
+      "NO_PROJECTS_TITLE": "لم يتم العثور على مشاريع",
+      "NO_PROJECTS_SUBTITLE": "ابدأ بإضافة مشروعك الأول.",
+      "NO_PROJECTS_BUTTON": "أضف مشروعك الأول",
+      "MAIN_IMAGE": "الصورة الرئيسية",
+      "UPLOAD_MAIN_IMAGE": "رفع الصورة الرئيسية",
+      "PROJECT_TITLE": "العنوان",
+      "CLIENT": "العميل",
+      "COMPLETION_DATE": "تاريخ الانتهاء",
+      "DURATION": "المدة",
+      "DESCRIPTION": "الوصف",
+      "TECHNIQUE": "التقنية",
+      "MATERIALS": "الخامات",
+      "LOCATION": "المكان",
+      "DIMENSIONS": "الأبعاد",
+      "TRANSLATIONS": "الترجمات",
+      "ADD_TRANSLATION": "إضافة ترجمة",
+      "TRANSLATION": "ترجمة",
+      "EXCERPT": "مقتطف",
+      "TRANSLATION_DESCRIPTION": "الوصف",
+      "CONTENT_BLOCKS": "كتل المحتوى",
+      "ADD_CONTENT_BLOCK": "إضافة كتلة محتوى",
+      "BLOCK": "كتلة",
+      "DISPLAY_ORDER": "ترتيب العرض",
+      "BLOCK_TYPE": "نوع الكتلة",
+      "BLOCK_TYPES": {
+        "TEXT": "نص",
+        "IMAGE": "صورة",
+        "LINK": "رابط",
+        "VIDEOLINK": "رابط فيديو"
+      },
+      "BLOCK_CONTENT": "محتوى الكتلة",
+      "BLOCK_IMAGE": "صورة الكتلة",
+      "UPLOAD_BLOCK_IMAGE": "رفع صورة للكتلة",
+      "LANGUAGES": {
+        "ARABIC": "العربية",
+        "ENGLISH": "الإنجليزية"
+      },
+      "MESSAGES": {
+        "CREATED_SUCCESS": "تم إنشاء المشروع بنجاح!",
+        "UPDATED_SUCCESS": "تم تحديث المشروع بنجاح!",
+        "DELETED_SUCCESS": "تم حذف المشروع بنجاح!",
+        "CREATE_ERROR": "فشل في إنشاء المشروع. يرجى المحاولة مرة أخرى.",
+        "UPDATE_ERROR": "فشل في تحديث المشروع. يرجى المحاولة مرة أخرى.",
+        "DELETE_ERROR": "فشل في حذف المشروع. يرجى المحاولة مرة أخرى.",
+        "LOAD_ERROR": "فشل في تحميل المشاريع. يرجى تحديث الصفحة."
       }
     }
   },

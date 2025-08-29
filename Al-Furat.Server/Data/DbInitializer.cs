@@ -315,7 +315,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-5),
                 Client = "Syrian Ministry of Culture",
-                Dimensions = new Dimension("15 × 3"),
+                Dimensions = "15 × 3",
                 Duration = TimeSpan.FromDays(30 * 5),
                 MainImage = images[0],
 
@@ -382,7 +382,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-2000),
                 Client = "Damascus Cultural Center",
-                Dimensions = new Dimension("25 × 25"),
+                Dimensions = "25 × 25",
                 Duration = TimeSpan.FromDays(30 * 8),
                 MainImage = images[3],
 
@@ -463,7 +463,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-56),
                 Client = "Business Executive",
-                Dimensions = new Dimension("2 × 1 × 0.8"),
+                Dimensions = "2 × 1 × 0.8",
                 Duration = TimeSpan.FromDays(30 * 2),
                 MainImage = images[6],
 
@@ -518,7 +518,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-20),
                 Client = "Private Collector",
-                Dimensions = new Dimension("3 × 1.5 × 8"),
+                Dimensions = "3 × 1.5 × 8",
                 Duration = TimeSpan.FromDays(30 * 4),
                 MainImage = images[9],
 
@@ -573,7 +573,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-365),
                 Client = "Al-Omari Mosque",
-                Dimensions = new Dimension("4.5 × 2.2 × 0.3"),
+                Dimensions = "4.5 × 2.2 × 0.3",
                 Duration = TimeSpan.FromDays(30 * 6),
                 MainImage = images[12],
 
@@ -622,7 +622,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-780),
                 Client = "Boutique Hotel",
-                Dimensions = new Dimension("10 × 3 × 0.2"),
+                Dimensions = "10 × 3 × 0.2",
                 Duration = TimeSpan.FromDays(30 * 7),
                 MainImage = images[11],
 
@@ -671,7 +671,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-120),
                 Client = "National Heritage Museum",
-                Dimensions = new Dimension("6 × 2.4 × 0.6"),
+                Dimensions = "6 × 2.4 × 0.6",
                 Duration = TimeSpan.FromDays(30 * 3),
                 MainImage = images[5],
 
@@ -725,7 +725,7 @@ public static class DbInitializer
             {
                 CompletionDate = DateTime.UtcNow.AddDays(-15),
                 Client = "Private Commission",
-                Dimensions = new Dimension("0.6 × 0.6 × 0.1"),
+                Dimensions = "0.6 × 0.6 × 0.1",
                 Duration = TimeSpan.FromDays(30 * 1),
                 MainImage = images[2],
 

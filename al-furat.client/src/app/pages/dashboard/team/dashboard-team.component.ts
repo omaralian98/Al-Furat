@@ -1,10 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { faEdit, faImages, faPlus, faTrash, faUsers, faTimes, faLink, faUpload, faGlobe } from '@fortawesome/free-solid-svg-icons';
-import { TranslateService } from '@ngx-translate/core';
-import {LanguageService, TeamMemberService} from '../../../services';
-import { CreateTeamMember, UpdateTeamMember, TeamMember, TeamMemberTranslation, SocialLink, Platform, LanguageCode } from '../../../models';
-import { UploadImage } from '../../../models/Image';
-import { ToastService } from '../../../services/toast.service';
+import {Component, OnInit, signal} from '@angular/core';
+import {faEdit, faPlus, faTrash, faUsers, faTimes, faLink, faUpload, faGlobe} from '@fortawesome/free-solid-svg-icons';
+import {TranslateService} from '@ngx-translate/core';
+import {ToastService, TeamMemberService} from '../../../services';
+import {
+  CreateTeamMember,
+  UpdateTeamMember,
+  TeamMember,
+  UploadImage,
+  SocialLink,
+  Platform,
+  LanguageCode
+} from '../../../models';
 
 @Component({
   selector: 'app-dashboard-team',
@@ -14,10 +20,10 @@ import { ToastService } from '../../../services/toast.service';
 })
 export class DashboardTeamComponent implements OnInit {
   teamMembers: TeamMember[] = [];
-  isLoading = true;
-  hasError = false;
-  errorMessage = '';
-  showAddForm = false;
+
+  isLoading = signal<boolean>(true);
+  errorMessage = signal<string | undefined>(undefined);
+  showAddForm = signal<boolean>(false);
   editingMember: TeamMember | null = null;
 
   newMember: Partial<CreateTeamMember> = {
@@ -31,21 +37,18 @@ export class DashboardTeamComponent implements OnInit {
   uploadImage: UploadImage | null = null;
   imagePreviewUrl: string | null = null;
 
-  languages = Object.values(LanguageCode).filter(value => typeof value === 'string');
-  platforms = Object.values(Platform).filter(value => typeof value === 'string');
-
   LanguageCode = LanguageCode;
   Platform = Platform;
 
   formErrors: string[] = [];
-  isSubmitting = false;
+  isSubmitting = signal<boolean>(false);
 
   constructor(
     private teamMemberService: TeamMemberService,
     private toastService: ToastService,
     private translateService: TranslateService,
-    private languageService: LanguageService,
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.loadTeamMembers();
@@ -53,20 +56,17 @@ export class DashboardTeamComponent implements OnInit {
   }
 
   loadTeamMembers(): void {
-    this.isLoading = true;
-    this.hasError = false;
-    this.errorMessage = '';
+    this.isLoading.set(true);
+    this.errorMessage.set(undefined);
 
     this.teamMemberService.getTeamMembers().subscribe({
       next: (members) => {
         this.teamMembers = members;
-        this.isLoading = false;
-        this.hasError = false;
+        this.isLoading.set(false);
       },
       error: (error) => {
-        this.isLoading = false;
-        this.hasError = true;
-        this.errorMessage = error.message || 'Failed to load team members';
+        this.isLoading.set(false);
+        this.errorMessage.set(error.message || 'Failed to load team members');
         this.toastService.showError('DASHBOARD.TEAM.MESSAGES.LOAD_ERROR');
       }
     });
@@ -77,14 +77,14 @@ export class DashboardTeamComponent implements OnInit {
   }
 
   showAddMemberForm(): void {
-    this.showAddForm = true;
+    this.showAddForm.set(true);
     this.editingMember = null;
     this.initializeForm();
   }
 
   showEditMemberForm(member: TeamMember): void {
     this.editingMember = member;
-    this.showAddForm = true;
+    this.showAddForm.set(true);
 
     this.newMember = {
       email: member.email,
@@ -103,14 +103,14 @@ export class DashboardTeamComponent implements OnInit {
   }
 
   cancelForm(): void {
-    this.showAddForm = false;
+    this.showAddForm.set(false);
     this.editingMember = null;
     this.initializeForm();
   }
 
   saveMember(): void {
     if (this.validateForm()) {
-      this.isSubmitting = true;
+      this.isSubmitting.set(true);
 
       if (this.editingMember) {
         this.updateMember();
@@ -132,13 +132,13 @@ export class DashboardTeamComponent implements OnInit {
     this.teamMemberService.createTeamMember(memberData).subscribe({
       next: (createdMember) => {
         this.teamMembers.push(createdMember);
-        this.showAddForm = false;
+        this.showAddForm.set(false);
         this.initializeForm();
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.toastService.showSuccess('DASHBOARD.TEAM.MESSAGES.CREATED_SUCCESS');
       },
       error: (error) => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.toastService.showError('DASHBOARD.TEAM.MESSAGES.CREATE_ERROR');
       }
     });
@@ -162,14 +162,14 @@ export class DashboardTeamComponent implements OnInit {
         if (index !== -1) {
           this.teamMembers[index] = updatedMember;
         }
-        this.showAddForm = false;
+        this.showAddForm.set(false);
         this.editingMember = null;
         this.initializeForm();
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.toastService.showSuccess('DASHBOARD.TEAM.MESSAGES.UPDATED_SUCCESS');
       },
       error: (error) => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.toastService.showError('DASHBOARD.TEAM.MESSAGES.UPDATE_ERROR');
       }
     });
@@ -251,11 +251,6 @@ export class DashboardTeamComponent implements OnInit {
       }
     }
 
-    // Email is required for creation but optional for updates
-    if (!this.editingMember && (!this.newMember.email || !this.newMember.email.trim())) {
-      this.formErrors.push('Email is required');
-    }
-
     if (this.newMember.socialLinks) {
       const invalidSocialLinks = this.newMember.socialLinks.filter(link =>
         !link.url || !link.url.trim()
@@ -286,7 +281,7 @@ export class DashboardTeamComponent implements OnInit {
     this.uploadImage = null;
     this.imagePreviewUrl = null;
     this.formErrors = [];
-    this.isSubmitting = false;
+    this.isSubmitting.set(false);
   }
 
   getLanguageName(code: LanguageCode): string {

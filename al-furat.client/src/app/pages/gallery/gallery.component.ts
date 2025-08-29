@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, signal, ViewChild} from '@angular/core';
 import {GalleryItem} from '../../models';
 import {GalleryService, ToastService} from '../../services';
-import {NgxMasonryComponent, NgxMasonryOptions} from 'ngx-masonry';
+import {NgxMasonryComponent} from 'ngx-masonry';
 import {of} from 'rxjs';
 import {catchError, tap} from 'rxjs/operators';
 import {PagedResult} from '../../models/PagedResult';
@@ -15,6 +15,7 @@ import {GalleryConfiguration} from '../../models/GalleryConfiguration';
 })
 export class GalleryComponent implements OnInit {
   @Input() editModeMasonryOptions = signal<GalleryConfiguration | undefined>(undefined);
+  @Input() scrollContainer?: string;
   @Output() onSelect: EventEmitter<number> = new EventEmitter<number>();
   @ViewChild(NgxMasonryComponent) masonry!: NgxMasonryComponent;
 
@@ -108,9 +109,9 @@ export class GalleryComponent implements OnInit {
     }
   }
 
-  scrollDistance = 2;
+  scrollDistance = 3;
   scrollUpDistance = 1.5;
-  throttle = 50;
+  throttle = 30;
 
   onScrollDown(ev: any) {
     this.loadNextPage();

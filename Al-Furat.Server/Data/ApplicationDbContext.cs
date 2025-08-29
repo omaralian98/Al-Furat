@@ -35,7 +35,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(w => w.MainImageId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        modelBuilder.Owned<Dimension>();
 
         modelBuilder.Entity<WorkProjectTranslation>()
             .HasOne(t => t.WorkProjectContent)

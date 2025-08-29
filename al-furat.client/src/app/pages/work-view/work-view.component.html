@@ -67,7 +67,7 @@
             <a class="link" [href]="block.content" target="_blank" rel="noopener noreferrer">{{ block.content }}</a>
           </div>
           <div *ngIf="block.blockType === 'VideoLink'" class="block-video">
-            <iframe *ngIf="block.content" class="video" [src]="block.content | safeUrl" frameborder="0" allowfullscreen></iframe>
+            <iframe *ngIf="block.content" class="video" [src]="block.content | safeUrl" style="border: 0;" allowfullscreen></iframe>
           </div>
           <div *ngIf="block.blockType === 'Image'" class="block-image">
             <img [src]="block.image?.url" [alt]="block.image?.altText || project.title"/>

@@ -13,7 +13,9 @@
         (error)="reloadLayout()"
         [ordered]="true"
         data-infinite-scroll
-        debounce
+        [immediateCheck]="true"
+        [fromRoot]="true"
+        [infiniteScrollContainer]="scrollContainer"
         [infiniteScrollDistance]="scrollDistance"
         [infiniteScrollUpDistance]="scrollUpDistance"
         [infiniteScrollThrottle]="throttle"

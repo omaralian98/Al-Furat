@@ -9,7 +9,8 @@ public class WorkProject : Entity
     [StringLength(200)]
     public string? Client { get; set; }
     
-    public Dimension? Dimensions { get; set; }
+    [StringLength(100)]
+    public string? Dimensions { get; set; }
     
     [StringLength(100)]
     public TimeSpan? Duration { get; set; }

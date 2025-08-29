@@ -1,6 +1,6 @@
 using Al_Furat.Server.Dtos;
+using Al_Furat.Server.Dtos.WorkProjects;
 using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
@@ -10,14 +10,14 @@ namespace Al_Furat.Server.Controllers;
 public class WorkProjectsController(IWorkProjectService workProjectService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<WorkProject>>> GetWorkProjects([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
+    public async Task<ActionResult<PagedResultDto<WorkProjectDto>>> GetWorkProjects([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
         var projects = await workProjectService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(projects);
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<WorkProject>> GetWorkProject(int id, CancellationToken cancellationToken = default)
+    public async Task<ActionResult<WorkProjectDto>> GetWorkProject(int id, CancellationToken cancellationToken = default)
     {
         var project = await workProjectService.GetByIdAsync(id, cancellationToken);
         if (project is null)
@@ -29,20 +29,15 @@ public class WorkProjectsController(IWorkProjectService workProjectService) : Co
     }
 
     [HttpPost]
-    public async Task<ActionResult<WorkProject>> CreateWorkProject(WorkProject project, CancellationToken cancellationToken = default)
+    public async Task<ActionResult<WorkProjectDto>> CreateWorkProject([FromForm]CreateWorkProjectDto project, CancellationToken cancellationToken = default)
     {
         var createdProject = await workProjectService.CreateAsync(project, cancellationToken);
         return CreatedAtAction(nameof(GetWorkProject), new { id = createdProject.Id }, createdProject);
     }
 
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateWorkProject(int id, WorkProject project, CancellationToken cancellationToken = default)
+    [HttpPut]
+    public async Task<IActionResult> UpdateWorkProject([FromForm]UpdateWorkProjectDto project, CancellationToken cancellationToken = default)
     {
-        if (id != project.Id)
-        {
-            return BadRequest();
-        }
-
         var updatedProject = await workProjectService.UpdateAsync(project, cancellationToken);
         return Ok(updatedProject);
     }

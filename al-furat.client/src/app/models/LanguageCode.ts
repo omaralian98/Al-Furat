@@ -1,6 +1,6 @@
 export enum LanguageCode {
-  Ar = 'ar',
-  En = 'en'
+  Ar = 'Ar',
+  En = 'En'
 }
 export function parseLanguageCode(input: string | null | undefined | LanguageCode): LanguageCode | undefined {
   if (!input) return undefined;

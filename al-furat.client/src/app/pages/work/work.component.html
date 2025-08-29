@@ -20,8 +20,16 @@
 <section>
     <div class="container">
         <div class="projects-section">
-            <div class="projects-grid">
-                <article *ngFor="let project of projects" class="work-project" [routerLink]="'/work/' + project.id">
+            <div class="projects-grid"
+                 data-infinite-scroll
+                 debounce
+                 [immediateCheck]="true"
+                 [infiniteScrollDistance]="scrollDistance"
+                 [infiniteScrollUpDistance]="scrollUpDistance"
+                 [infiniteScrollThrottle]="throttle"
+                 (scrolled)="onScrollDown($event)"
+            >
+                <article *ngFor="let project of workProjects" class="work-project" [routerLink]="'/work/' + project.id">
                     <div class="project-image">
                         <img [src]="getMainImageUrl(project)" [alt]="getMainImageAlt(project)">
                         <div class="project-overlay"></div>

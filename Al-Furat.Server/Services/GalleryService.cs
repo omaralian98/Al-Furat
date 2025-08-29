@@ -183,10 +183,16 @@ public class GalleryService(
         {
             return false;
         }
+        var imageId = entity.ImageId;
 
         context.GalleryItems.Remove(entity);
         await context.SaveChangesAsync(cancellationToken);
-
+        
+        if (imageId.HasValue)
+        {
+            await imageService.DeleteImageAsync(imageId.Value);
+        }
+        
         return true;
     }
 
