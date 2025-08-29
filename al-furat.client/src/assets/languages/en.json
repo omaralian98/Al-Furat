@@ -25,7 +25,9 @@
       "MONTH": "Month",
       "MONTHS": "Months",
       "DAY": "Day",
-      "DAYS": "Days"
+      "DAYS": "Days",
+      "MINUTE": "Minute",
+      "MINUTES": "Minutes"
     },
     "RETRY": "Retry",
     "ENTER": "Enter",
@@ -110,34 +112,16 @@
     "TITLE": "Our Blog",
     "SUBTITLE": "Stories & Insights",
     "INTRO": "Dive into the world of Eastern craftsmanship through our stories, tutorials, and insights. Discover the heritage, techniques, and passion behind every piece we create.",
-    "FEATURED_STORIES": "Featured Stories",
-    "FEATURED_DESCRIPTION": "Our most popular and insightful articles about Eastern craftsmanship and heritage.",
-    "BROWSE_BY_CATEGORY": "Browse by Category",
-    "ALL_ARTICLES": "All Articles",
-    "CATEGORIES": {
-      "ALL": "All Posts",
-      "CRAFTSMANSHIP": "Craftsmanship",
-      "HERITAGE": "Heritage",
-      "TUTORIALS": "Tutorials"
-    },
-    "READ_TIME": "min read",
+    "READ_TIME": "Read Time",
     "BY": "By",
+    "AUTHOR": "Author",
     "PUBLISHED_ON": "Published on"
   },
   "WORK": {
     "TITLE": "Our Masterpieces",
     "SUBTITLE": "Craftsmanship",
     "INTRO": "Explore our portfolio of exquisite craftsmanship. Each piece represents hours of meticulous work, traditional techniques passed down through generations, and the passion of our master artisans.",
-    "FEATURED_PROJECTS": "Featured Projects",
-    "FEATURED_DESCRIPTION": "Our most prestigious and challenging projects that showcase the pinnacle of Eastern craftsmanship.",
-    "BROWSE_BY_CATEGORY": "Browse by Category",
     "ALL_PROJECTS": "All Projects",
-    "CATEGORIES": {
-      "ALL": "All Work",
-      "MOSAIC": "Mosaic Art",
-      "INLAY": "Mother-of-Pearl Inlay",
-      "FURNITURE": "Custom Furniture"
-    },
     "VIEW_PROJECT": "View Project",
     "VIEW_DETAILS": "View Details",
     "CLIENT": "Client",
@@ -329,6 +313,40 @@
         "UPDATE_ERROR": "Failed to update project. Please try again.",
         "DELETE_ERROR": "Failed to delete project. Please try again.",
         "LOAD_ERROR": "Failed to load projects. Please refresh the page."
+      }
+    },
+    "BLOGS": {
+      "TITLE": "Blog Posts",
+      "ADD_NEW_BLOG": "Add New Post",
+      "EDIT_BLOG": "Edit Post",
+      "MAIN_IMAGE": "Featured Image",
+      "UPLOAD_MAIN_IMAGE": "Upload featured image",
+      "AUTHOR": "Author",
+      "PUBLISH_DATE": "Publish Date",
+      "READ_TIME": "Read time (mins)",
+      "MINUTES": "mins",
+      "TRANSLATIONS": "Translations",
+      "ADD_TRANSLATION": "Add Translation",
+      "TRANSLATION": "Translation",
+      "BLOG_TITLE": "Title",
+      "EXCERPT": "Excerpt",
+      "CONTENT": "Content",
+      "NO_POSTS_TITLE": "No blog posts yet",
+      "NO_POSTS_SUBTITLE": "There are no posts published yet.",
+      "NO_POSTS_BUTTON": "Create first post",
+      "CONFIRM_DELETE": "Are you sure you want to delete this blog post?",
+      "MESSAGES": {
+        "LOAD_ERROR": "Failed to load blog posts",
+        "CREATED_SUCCESS": "Blog post created",
+        "CREATE_ERROR": "Failed to create blog post",
+        "UPDATED_SUCCESS": "Blog post updated",
+        "UPDATE_ERROR": "Failed to update blog post",
+        "DELETED_SUCCESS": "Blog post deleted",
+        "DELETE_ERROR": "Failed to delete blog post"
+      },
+      "VALIDATIONS": {
+        "AT_LEAST_ONE_TRANSLATION": "At least one translation is required",
+        "AT_LEAST_ONE_TITLE": "At least one translation must have a title"
       }
     }
 

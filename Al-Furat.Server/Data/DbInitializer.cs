@@ -767,6 +767,155 @@ public static class DbInitializer
         fileStreams.ForEach(stream => stream.Dispose());
     }
 
+    public static async Task SeedBlogPosts(IServiceScope serviceScope)
+{
+    var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var imageProvider = serviceScope.ServiceProvider.GetRequiredService<IImageService>();
+    var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
+
+    string directoryPath = Path.Combine(env.WebRootPath, "images/gallery");
+
+    string post1Path = Path.Combine(directoryPath, "1.jpg");
+    await using FileStream post1Stream = new(post1Path, FileMode.Open, FileAccess.Read);
+    IFormFile post1FormFile = new FormFile(post1Stream, 0, post1Stream.Length, null, Path.GetFileName(post1Stream.Name))
+    {
+        Headers = new HeaderDictionary(),
+        ContentType = "image/jpeg"
+    };
+
+    string post2Path = Path.Combine(directoryPath, "2.jpg");
+    await using FileStream post2Stream = new(post2Path, FileMode.Open, FileAccess.Read);
+    IFormFile post2FormFile = new FormFile(post2Stream, 0, post2Stream.Length, null, Path.GetFileName(post2Stream.Name))
+    {
+        Headers = new HeaderDictionary(),
+        ContentType = "image/jpeg"
+    };
+
+    string post3Path = Path.Combine(directoryPath, "3.jpg");
+    await using FileStream post3Stream = new(post3Path, FileMode.Open, FileAccess.Read);
+    IFormFile post3FormFile = new FormFile(post3Stream, 0, post3Stream.Length, null, Path.GetFileName(post3Stream.Name))
+    {
+        Headers = new HeaderDictionary(),
+        ContentType = "image/jpeg"
+    };
+
+    string post4Path = Path.Combine(directoryPath, "4.jpg");
+    await using FileStream post4Stream = new(post4Path, FileMode.Open, FileAccess.Read);
+    IFormFile post4FormFile = new FormFile(post4Stream, 0, post4Stream.Length, null, Path.GetFileName(post4Stream.Name))
+    {
+        Headers = new HeaderDictionary(),
+        ContentType = "image/jpeg"
+    };
+
+    var post1Image = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(post1FormFile));
+    var post2Image = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(post2FormFile));
+    var post3Image = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(post3FormFile));
+    var post4Image = await imageProvider.UploadImageAsyncReturnImage(new ImageUploadDto(post4FormFile));
+
+    List<BlogPost> blogPosts = 
+    [
+        new BlogPost()
+        {
+            Author = "Al-Furat Team",
+            PublishDate = DateTime.UtcNow.AddDays(-30),
+            ReadTimeInMinutes = 6,
+            FeaturedImage = post1Image,
+            BlogPostTranslations =
+            [
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.En,
+                    Title = "Handcrafted Inlay: The Story Behind Our Technique",
+                    Excerpt = "A short overview of the inlay technique we use and how it shapes our work.",
+                    Content = "Our inlay technique blends centuries-old craftsmanship with precise modern tooling. We begin by selecting premium woods, then carefully rout and fit each piece by hand to create durable, detailed patterns that last generations."
+                },
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.Ar,
+                    Title = "النتائج اليدوية: قصة تقنية الإدخال لدينا",
+                    Excerpt = "نظرة سريعة على تقنية الإدخال التي نستخدمها وكيف تؤثر على أعمالنا.",
+                    Content = "تجمع تقنية الإدخال لدينا بين الحرفية القديمة وأدوات دقيقة حديثة. نبدأ باختيار أخشاب عالية الجودة، ثم نقوم بنقش وتثبيت كل قطعة يدويًا لابتكار نقوش متينة وتفصيلية تدوم لأجيال."
+                }
+            ]
+        },
+        new BlogPost()
+        {
+            Author = "Al-Furat Team",
+            PublishDate = DateTime.UtcNow.AddDays(-20),
+            ReadTimeInMinutes = 8,
+            FeaturedImage = post2Image,
+            BlogPostTranslations =
+            [
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.En,
+                    Title = "Designing Luxury: From Sketch to Finished Piece",
+                    Excerpt = "How a concept becomes a luxury woodwork piece in our workshop.",
+                    Content = "Design starts with a conversation. We sketch, refine, and prototype. Each step includes material selection, scale planning, and iterative feedback until the design harmonizes aesthetics with function."
+                },
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.Ar,
+                    Title = "تصميم الفخامة: من الرسم إلى القطعة النهائية",
+                    Excerpt = "كيف يتحول المفهوم إلى قطعة خشبية فاخرة في ورشتنا.",
+                    Content = "يبدأ التصميم بالحوار. نقوم بالرسم والتكرار والنمذجة. تتضمن كل خطوة اختيار المواد وتخطيط القياس وردود الفعل حتى يتناغم التصميم بين الجمال والوظيفة."
+                }
+            ]
+        },
+        new BlogPost()
+        {
+            Author = "Al-Furat Team",
+            PublishDate = DateTime.UtcNow.AddDays(-10),
+            ReadTimeInMinutes = 10,
+            FeaturedImage = post3Image,
+            BlogPostTranslations =
+            [
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.En,
+                    Title = "Choosing the Right Wood for Inlay and Durability",
+                    Excerpt = "Tips on wood selection for beautiful and lasting inlay work.",
+                    Content = "Wood selection is critical. We consider grain, hardness, and stability. Tropical hardwoods offer color contrast; temperate species provide fine grain. Proper drying and acclimatization prevent warping."
+                },
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.Ar,
+                    Title = "اختيار الخشب المناسب للإدخال والمتانة",
+                    Excerpt = "نصائح لاختيار الخشب لعمل الإدخال الجميل والمستدام.",
+                    Content = "اختيار الخشب أمر بالغ الأهمية. نأخذ بعين الاعتبار الحبوب والصلابة والثبات. توفر الأخشاب الاستوائية تباينًا لونيًا؛ وتمنح الأنواع المعتدلة حبيبات دقيقة. التجفيف الملائم يمنع الانحناء."
+                }
+            ]
+        },
+        new BlogPost()
+        {
+            Author = "Al-Furat Team",
+            PublishDate = DateTime.UtcNow.AddDays(-3),
+            ReadTimeInMinutes = 5,
+            FeaturedImage = post4Image,
+            BlogPostTranslations =
+            [
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.En,
+                    Title = "Finishes & Care: Keeping Your Woodwork Beautiful",
+                    Excerpt = "Simple care routines that preserve finish and color.",
+                    Content = "A proper finish protects wood and enhances color. We recommend gentle cleaning, avoiding direct sunlight, and periodic oiling or waxing depending on the finish to maintain luster and longevity."
+                },
+                new BlogPostTranslation()
+                {
+                    LanguageCode = LanguageCode.Ar,
+                    Title = "التشطيبات والعناية: الحفاظ على جمال أعمالكم الخشبية",
+                    Excerpt = "روتينات عناية بسيطة تحافظ على الطلاء واللون.",
+                    Content = "يحمي الطلاء الجيد الخشب ويبرز لونه. نوصي بالتنظيف بلطف، وتجنب التعرض المباشر للشمس، والتشحيم أو التلميع الدوري وفق نوع الطلاء للحفاظ على اللمعان وطول العمر."
+                }
+            ]
+        }
+    ];
+
+    await context.BlogPosts.AddRangeAsync(blogPosts);
+    await context.SaveChangesAsync();
+}
+
     public static async Task Initialize(IServiceScope serviceScope)
     {
         await using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -786,6 +935,11 @@ public static class DbInitializer
         if (context.WorkProjects.Any() == false)
         {
             await SeedWorkProjects(serviceScope);
+        }
+        
+        if (context.BlogPosts.Any() == false)
+        {
+            await SeedBlogPosts(serviceScope);
         }
 
         return;

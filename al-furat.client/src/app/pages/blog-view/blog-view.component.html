@@ -1,0 +1,44 @@
+<section class="first">
+  <app-banner [nested]="true" [title]="post?.title || ('BLOG.TITLE' | translate)"></app-banner>
+  <div class="container">
+    <div class="page-header" *ngIf="post">
+      <div class="motto-wrapper">
+        <h1 class="heading-small">{{ post.title }}</h1>
+        <p class="blog-intro">{{ post.excerpt }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section *ngIf="post">
+  <div class="container">
+    <div class="post-view">
+      <div class="post-hero">
+        <div class="image-viewer">
+          <img class="hero-image" [src]="getMainImageUrl()" [alt]="post.title" />
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item" *ngIf="post.author">
+            <strong>{{ 'BLOG.AUTHOR' | translate }}</strong>
+            <span>{{ post.author }}</span>
+          </div>
+          <div class="meta-item" *ngIf="post.publishDate">
+            <strong>{{ 'BLOG.PUBLISHED_ON' | translate }}</strong>
+            <span>{{ formatDate(post.publishDate) }}</span>
+          </div>
+          <div class="meta-item" *ngIf="post.readTimeInMinutes !== undefined">
+            <strong>{{ 'BLOG.READ_TIME' | translate }}</strong>
+            <span>{{ formatTime(post.readTimeInMinutes) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <div class="post-body" [innerHTML]="post.content"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-cta></app-cta>

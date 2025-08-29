@@ -61,6 +61,7 @@ import {ToastComponent} from './components/toast/toast.component';
 import {provideAnimations} from '@angular/platform-browser/animations';
 import {NgOptimizedImage} from "@angular/common";
 import {InfiniteScrollDirective} from "ngx-infinite-scroll";
+import { BlogViewComponent } from './pages/blog-view/blog-view.component';
 
 
 @NgModule({
@@ -100,7 +101,8 @@ import {InfiniteScrollDirective} from "ngx-infinite-scroll";
     DashboardGalleryComponent,
     DashboardBlogComponent,
     DashboardTeamComponent,
-    ToastComponent
+    ToastComponent,
+    BlogViewComponent
   ],
     imports: [
         BrowserModule,

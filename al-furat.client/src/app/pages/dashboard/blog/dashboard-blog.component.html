@@ -1,149 +1,220 @@
-<div class="blog-container">
-  <div class="page-header">
-    <h1>Blog Management</h1>
-    <button class="add-button" (click)="showAddPostForm()">
-      <i class="fas fa-plus"></i>
-      Add New Post
-    </button>
-  </div>
+<div class="page-header">
+  <h1>{{ 'DASHBOARD.BLOGS.TITLE' | translate }}</h1>
+  <button class="add-button" (click)="showAddBlogForm()">
+    <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+    {{ 'DASHBOARD.BLOGS.ADD_NEW_BLOG' | translate }}
+  </button>
+</div>
 
-  <!-- Add/Edit Form -->
-  <div class="form-overlay" *ngIf="showAddForm">
-    <div class="form-modal">
-      <div class="form-header">
-        <h2>{{ editingPost ? 'Edit Blog Post' : 'Add New Blog Post' }}</h2>
-        <button class="close-button" (click)="cancelForm()">
-          <i class="fas fa-times"></i>
-        </button>
+<!-- Add/Edit Form Overlay -->
+<div class="form-overlay" (click)="cancelForm()" *ngIf="showAddForm()">
+  <div class="form-modal no-scrollbar" onclick="event.stopImmediatePropagation()">
+    <div class="form-header">
+      <h2>{{ (editingPost ? 'DASHBOARD.BLOGS.EDIT_BLOG' : 'DASHBOARD.BLOGS.ADD_NEW_BLOG') | translate }}</h2>
+      <button class="close-button" (click)="cancelForm()">
+        <fa-icon class="icon" [icon]="closeIcon"></fa-icon>
+      </button>
+    </div>
+
+    <div class="form-errors" *ngIf="formErrors.length > 0">
+      <div class="error-item" *ngFor="let error of formErrors">{{ error }}</div>
+    </div>
+
+    <form class="form" (ngSubmit)="savePost()">
+      <div class="form-group">
+        <label>{{ 'DASHBOARD.BLOGS.MAIN_IMAGE' | translate }}</label>
+        <div class="image-upload-container">
+          <div class="current-image" *ngIf="featuredPreviewUrl">
+              <span style="position: relative;">
+                <img [src]="featuredPreviewUrl" alt="Featured image"/>
+                <button type="button" class="remove-image-btn" (click)="removeFeaturedImage()">
+                  <fa-icon [icon]="closeIcon"></fa-icon>
+                </button>
+              </span>
+          </div>
+          <div class="upload-area" *ngIf="!featuredPreviewUrl">
+            <input type="file" id="featuredImage" accept="image/*" (change)="onFeaturedImageUpload($event)"
+                   style="display:none"/>
+            <label for="featuredImage" class="upload-label">
+              <fa-icon [icon]="uploadIcon"></fa-icon>
+              <span>{{ 'DASHBOARD.BLOGS.UPLOAD_MAIN_IMAGE' | translate }}</span>
+            </label>
+          </div>
+        </div>
       </div>
 
-      <form class="blog-form" (ngSubmit)="savePost()">
+      <div class="form-row">
         <div class="form-group">
-          <label for="title">Title *</label>
-          <input
-            type="text"
-            id="title"
-            [(ngModel)]="newPost.title"
-            name="title"
-            required
-            placeholder="Enter post title"
-          />
+          <label>{{ 'DASHBOARD.BLOGS.AUTHOR' | translate }}</label>
+          <input type="text" [(ngModel)]="newPost.author" name="author"/>
         </div>
 
         <div class="form-group">
-          <label for="content">Content *</label>
-          <textarea
-            id="content"
-            [(ngModel)]="newPost.content"
-            name="content"
-            rows="8"
-            required
-            placeholder="Enter post content"
-          ></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="excerpt">Excerpt</label>
-          <textarea
-            id="excerpt"
-            [(ngModel)]="newPost.excerpt"
-            name="excerpt"
-            rows="3"
-            placeholder="Enter post excerpt"
-          ></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="author">Author *</label>
-          <input
-            type="text"
-            id="author"
-            [(ngModel)]="newPost.author"
-            name="author"
-            required
-            placeholder="Enter author name"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="publishDate">Publish Date</label>
+          <label>{{ 'DASHBOARD.BLOGS.PUBLISH_DATE' | translate }}</label>
           <input
             type="date"
-            id="publishDate"
-            [(ngModel)]="newPost.publishDate"
+            [ngModel]="newPost.publishDate ? (newPost.publishDate | date:'yyyy-MM-dd') : ''"
+            (ngModelChange)="updateDate($event)"
             name="publishDate"
           />
         </div>
+      </div>
 
+      <div class="form-row full">
         <div class="form-group">
-          <label for="readTimeInMinutes">Read Time (minutes)</label>
-          <input
-            type="number"
-            id="readTimeInMinutes"
-            [(ngModel)]="newPost.readTimeInMinutes"
-            name="readTimeInMinutes"
-            min="1"
-            placeholder="Enter read time in minutes"
-          />
+          <label>{{ 'DASHBOARD.BLOGS.READ_TIME' | translate }}</label>
+          <input type="number" [(ngModel)]="newPost.readTimeInMinutes" name="readTimeInMinutes" min="0"/>
         </div>
+      </div>
 
-        <div class="form-actions">
-          <button type="button" class="cancel-button" (click)="cancelForm()">
-            Cancel
-          </button>
-          <button type="submit" class="save-button">
-            {{ editingPost ? 'Update' : 'Create' }} Post
+      <!-- Translations -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>{{ 'DASHBOARD.BLOGS.TRANSLATIONS' | translate }}</h3>
+          <button type="button" class="add-translation-btn" (click)="addTranslation()">
+            <fa-icon [icon]="addIcon"></fa-icon>
+            {{ 'DASHBOARD.BLOGS.ADD_TRANSLATION' | translate }}
           </button>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Blog Posts List -->
-  <div class="blog-content" *ngIf="!isLoading">
-    <div class="blog-grid" *ngIf="blogPosts.length > 0">
-      <div class="blog-card" *ngFor="let post of blogPosts">
-        <div class="blog-image">
-          <img [src]="post.featuredImage?.url || 'assets/images/No_Image.jpg'" [alt]="post.title" />
+        <div class="translations-container">
+          <div class="translation-item" *ngFor="let t of newPost.translations; let ti = index">
+            <div class="translation-header">
+              <h4>{{ 'DASHBOARD.BLOGS.TRANSLATION' | translate }} {{ ti + 1 }}</h4>
+              <button type="button" class="remove-translation-btn" (click)="removeTranslation(ti)"
+                      *ngIf="newPost.translations.length > 1">
+                <fa-icon [icon]="closeIcon"></fa-icon>
+              </button>
+            </div>
 
-        </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'COMMON.LANGUAGE' | translate }}</label>
+                <select [(ngModel)]="t.languageCode" [name]="'blog_lang_' + ti">
+                  <option [value]="LanguageCode.En">{{ 'COMMON.LANGUAGES.ENGLISH' | translate }}</option>
+                  <option [value]="LanguageCode.Ar">{{ 'COMMON.LANGUAGES.ARABIC' | translate }}</option>
+                </select>
+              </div>
 
-        <div class="blog-content">
-          <h3 class="blog-title">{{ post.title }}</h3>
-          <p class="blog-excerpt">{{ post.excerpt || (post.content | slice:0:150) }}...</p>
-          <div class="blog-details">
-            <span class="detail-tag">By: {{ post.author }}</span>
-            <span class="detail-tag">{{ post.readTimeInMinutes }} min read</span>
-          </div>
+              <div class="form-group full">
+                <label>{{ 'DASHBOARD.BLOGS.BLOG_TITLE' | translate }}</label>
+                <input type="text" [(ngModel)]="t.title" [name]="'blog_title_' + ti" required/>
+              </div>
+            </div>
 
-          <div class="blog-actions">
-            <button class="edit-button" (click)="showEditPostForm(post)">
-              <i class="fas fa-edit"></i>
-              Edit
-            </button>
-            <button class="delete-button" (click)="deletePost(post.id!)">
-              <i class="fas fa-trash"></i>
-              Delete
-            </button>
+            <div class="form-row full">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.BLOGS.EXCERPT' | translate }}</label>
+                <input type="text" [(ngModel)]="t.excerpt" [name]="'blog_excerpt_' + ti"/>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.BLOGS.CONTENT' | translate }}</label>
+                <textarea [(ngModel)]="t.content" [name]="'blog_content_' + ti" rows="6"></textarea>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="empty-state" *ngIf="blogPosts.length === 0">
-      <i class="fas fa-blog"></i>
-      <h3>No Blog Posts Found</h3>
-      <p>Get started by adding your first blog post.</p>
-      <button class="add-button" (click)="showAddPostForm()">
-        <i class="fas fa-plus"></i>
-        Add Your First Post
-      </button>
-    </div>
-  </div>
-
-  <!-- Loading State -->
-  <div class="loading-spinner" *ngIf="isLoading">
-    <div class="spinner"></div>
-    <p>Loading blog posts...</p>
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancelForm()"
+                [disabled]="isSubmitting()">{{ 'COMMON.CANCEL' | translate }}
+        </button>
+        <button type="submit" class="save-button" [disabled]="isSubmitting()">
+          <span *ngIf="!isSubmitting()">{{ (editingPost ? 'COMMON.UPDATE' : 'COMMON.CREATE') | translate }}</span>
+          <span *ngIf="isSubmitting()">{{ 'COMMON.SAVING' | translate }}</span>
+        </button>
+      </div>
+    </form>
   </div>
 </div>
+
+<!-- Posts list -->
+<div *ngIf="(!isLoading() || pageNumber > 1) && !errorMessage()">
+  <div
+    *ngIf="blogPosts.length > 0"
+    class="dashboard-grid"
+    data-infinite-scroll
+    debounce
+    [immediateCheck]="true"
+    [fromRoot]="true"
+    [infiniteScrollContainer]="'.content-area'"
+    [infiniteScrollDistance]="scrollDistance"
+    [infiniteScrollUpDistance]="scrollUpDistance"
+    [infiniteScrollThrottle]="throttle"
+    (scrolled)="onScrollDown($event)"
+  >
+    <div class="dashboard-card" *ngFor="let post of blogPosts">
+      <div class="card-image-container">
+        <figure class="card-image">
+          <img loading="lazy" class="main-image cover-effect"
+               [src]="post.featuredImage?.url || 'assets/images/No_Image.jpg'" [alt]="post.title || 'Blog'"/>
+          <img loading="lazy" aria-hidden="true" class="main-image contain-effect"
+               [src]="post.featuredImage?.url || 'assets/images/No_Image.jpg'" [alt]="post.title || 'Blog'"/>
+        </figure>
+      </div>
+
+      <div class="card-content">
+        <h3 class="card-title">{{ post.title }}</h3>
+        <p class="card-subtitle" *ngIf="post.excerpt">{{ post.excerpt }}</p>
+        <p class="card-subtitle" *ngIf="post.author"><strong>{{ 'DASHBOARD.BLOGS.AUTHOR' | translate }}
+          :</strong> {{ post.author }}</p>
+
+        <div class="card-subtitle">
+          <span *ngIf="post.publishDate"><strong>{{ 'DASHBOARD.BLOGS.PUBLISH_DATE' | translate }}
+            :</strong> {{ post.publishDate | date }}</span>
+        </div>
+
+        <div class="card-subtitle">
+          <span *ngIf="post.readTimeInMinutes !== undefined"><strong>{{ 'DASHBOARD.BLOGS.READ_TIME' | translate }}
+            :</strong> {{ post.readTimeInMinutes }} {{ 'DASHBOARD.BLOGS.MINUTES' | translate }}</span>
+        </div>
+
+        <div class="actions">
+          <button class="edit-button" (click)="showEditBlogForm(post)">
+            <fa-icon class="icon" [icon]="editIcon"></fa-icon>
+            {{ 'COMMON.EDIT' | translate }}
+          </button>
+          <button class="delete-button" (click)="deletePost(post.id!)">
+            <fa-icon class="icon" [icon]="deleteIcon"></fa-icon>
+            {{ 'COMMON.DELETE' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading()" aria-live="polite">
+    <div class="spinner small"></div>
+    <span>{{ 'COMMON.LOADING' | translate }}</span>
+  </div>
+
+  <div class="empty-state" *ngIf="blogPosts.length === 0">
+    <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+    <h3>{{ 'DASHBOARD.BLOGS.NO_POSTS_TITLE' | translate }}</h3>
+    <p>{{ 'DASHBOARD.BLOGS.NO_POSTS_SUBTITLE' | translate }}</p>
+    <button class="add-button" (click)="showAddBlogForm()">
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{ 'DASHBOARD.BLOGS.NO_POSTS_BUTTON' | translate }}
+    </button>
+  </div>
+</div>
+
+<div class="loading-spinner" *ngIf="isLoading() && pageNumber === 1">
+  <div class="spinner"></div>
+  <p>{{ 'COMMON.LOADING' | translate }}</p>
+</div>
+
+<div class="error-state" *ngIf="errorMessage()">
+  <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+  <h3>{{ 'COMMON.ERROR' | translate }}</h3>
+  <p>{{ errorMessage() }}</p>
+  <button class="retry-button" (click)="retryLoad()">
+    <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+    {{ 'COMMON.RETRY' | translate }}
+  </button>
+</div>
+

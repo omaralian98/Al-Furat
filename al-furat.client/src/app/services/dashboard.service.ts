@@ -34,7 +34,7 @@ export class DashboardService {
     );
 
     const blogPosts$ = this.blogPostService.getBlogPosts().pipe(
-      map(posts => posts.length),
+      map(posts => posts.totalCount),
       catchError(() => of(-1))
     );
 

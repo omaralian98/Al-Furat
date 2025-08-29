@@ -1,81 +1,64 @@
 <section class="first">
-  <app-banner [nested]="true" [title]="'BLOG.SUBTITLE' | translate"></app-banner>
-
+  <app-banner [nested]="true" [title]="'NAVIGATION.BLOG' | translate"></app-banner>
   <div class="container">
-        <div class="page-header">
-            <div class="motto-wrapper">
-                <label class="light">
-                </label>
-                <h1 class="heading-small">
-                    {{'BLOG.TITLE' | translate}}
-                </h1>
-                <p class="blog-intro">
-                    {{'BLOG.INTRO' | translate}}
-                </p>
-            </div>
-        </div>
+    <div class="page-header">
+      <div class="motto-wrapper">
+        <h1 class="heading-small">{{ 'BLOG.TITLE' | translate }}</h1>
+        <p class="blog-intro">{{ 'BLOG.INTRO' | translate }}</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- Featured Posts Section -->
 <section>
-    <div class="container">
-        <div class="featured-section">
-            <div class="section-header">
-                <h2 class="heading-small">{{'BLOG.FEATURED_STORIES' | translate}}</h2>
-                <p class="section-description">
-                    {{'BLOG.FEATURED_DESCRIPTION' | translate}}
-                </p>
-            </div>
-            <div class="featured-grid">
-                <article *ngFor="let post of featuredPosts" class="featured-post">
-                    <div class="post-image">
-                        <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
-                        <!--div class="post-category">{{post.category}}</div-->
-                    </div>
-                    <div class="post-content">
-                        <div class="post-meta">
-                            <span class="post-author">{{post.author}}</span>
-                            <span class="post-date">{{formatDate(post.publishDate)}}</span>
-                            <span class="post-read-time">{{post.readTimeInMinutes}} min read</span>
-                        </div>
-                        <h3 class="post-title">{{post.title}}</h3>
-                        <p class="post-excerpt">{{post.excerpt}}</p>
-                        <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </div>
-</section>
+  <div class="container">
+    <div class="posts-section">
+      <div class="posts-grid"
+           data-infinite-scroll
+           debounce
+           [immediateCheck]="true"
+           [infiniteScrollDistance]="scrollDistance"
+           [infiniteScrollUpDistance]="scrollUpDistance"
+           [infiniteScrollThrottle]="throttle"
+           (scrolled)="onScrollDown($event)">
+        <article *ngFor="let post of blogPosts" class="blog-card" [routerLink]="'/blog/' + post.id">
+          <div class="card-image">
+            <img [src]="getFeaturedImageUrl(post)" [alt]="post.title" />
+          </div>
 
-<!-- All Posts Section -->
-<section>
-    <div class="container">
-        <div class="posts-section">
-            <div class="posts-grid">
-                <article *ngFor="let post of blogPosts" class="blog-post">
-                    <div class="post-image">
-                        <img [src]="getFeaturedImageUrl(post)" [alt]="getFeaturedImageAlt(post)" loading="lazy">
-                        <!--div class="post-category">{{post.category}}</div-->
-                    </div>
-                    <div class="post-content">
-                        <div class="post-meta">
-                            <span class="post-author">{{post.author}}</span>
-                            <span class="post-date">{{formatDate(post.publishDate)}}</span>
-                            <span class="post-read-time">{{post.readTimeInMinutes}} min read</span>
-                        </div>
-                        <h3 class="post-title">{{post.title}}</h3>
-                        <p class="post-excerpt">{{post.excerpt}}</p>
-                        <div class="post-tags">
-                            <!--span *ngFor="let tag of (post.tags ? post.tags.split(',') : [])" class="tag">#{{ tag.trim() }}</span-->
-                        </div>
-                        <app-button class="read-more-btn" text="{{'COMMON.READ_MORE' | translate}}"></app-button>
-                    </div>
-                </article>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-author">{{ post.author }}</span>
+              <span class="card-date">{{ formatDate(post.publishDate) }}</span>
             </div>
-        </div>
+
+            <h3 class="card-title">{{ post.title }}</h3>
+            <p class="card-excerpt">{{ post.excerpt }}</p>
+
+            <div class="card-footer">
+              <span class="read-time" *ngIf="post.readTimeInMinutes > 0">{{ post.readTimeInMinutes }} {{ (post.readTimeInMinutes > 1 ? 'COMMON.TIME.MINUTES' : 'COMMON.TIME.MINUTE') | translate }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="loading-spinner" *ngIf="isLoading()">
+        <div class="spinner"></div>
+        <p>{{ 'COMMON.LOADING' | translate }}</p>
+      </div>
+
+      <div class="empty-state" *ngIf="!isLoading() && blogPosts.length === 0">
+        <h3>{{ 'BLOG.NO_POSTS_TITLE' | translate }}</h3>
+        <p>{{ 'BLOG.NO_POSTS_SUBTITLE' | translate }}</p>
+      </div>
+
+      <div class="error-state" *ngIf="errorMessage()">
+        <h3>{{ 'COMMON.ERROR' | translate }}</h3>
+        <p>{{ errorMessage() }}</p>
+        <button class="retry-button" (click)="loadBlogPosts()">{{ 'COMMON.RETRY' | translate }}</button>
+      </div>
     </div>
+  </div>
 </section>
 
 <app-cta></app-cta>

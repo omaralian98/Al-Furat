@@ -35,6 +35,7 @@ export class DashboardComponent implements OnInit {
 
     this.dashboardService.loadStats().subscribe({
       next: (stats) => {
+        console.log(stats);
         this.stats = stats;
         this.isLoading = false;
         this.hasError = false;

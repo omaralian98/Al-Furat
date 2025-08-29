@@ -233,9 +233,9 @@ public class TeamMemberService(
         return (await GetTeamMemberByIdOrDefault(id, cancellationToken)) is not null;
     }
 
-    private async Task<TeamMember?> GetTeamMemberByIdOrDefault(int id, CancellationToken cancellationToken = default)
+    private Task<TeamMember?> GetTeamMemberByIdOrDefault(int id, CancellationToken cancellationToken = default)
     {
-        return await context.TeamMembers
+        return context.TeamMembers
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
             .FirstOrDefaultAsync(t => t.Id == id, cancellationToken);

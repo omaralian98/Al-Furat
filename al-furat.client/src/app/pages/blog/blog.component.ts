@@ -1,41 +1,75 @@
-import { Component, OnInit } from '@angular/core';
-import { BlogPost } from '../../models/BlogPost';
+import { Component, OnInit, signal } from '@angular/core';
+import { BlogPost } from '../../models';
+import { BlogPostService } from '../../services';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-blog',
   standalone: false,
   templateUrl: './blog.component.html',
-  styleUrl: './blog.component.css'
+  styleUrls: ['./blog.component.css']
 })
 export class BlogComponent implements OnInit {
   blogPosts: BlogPost[] = [];
-  featuredPosts: BlogPost[] = [];
+
+  endReached = signal<boolean>(false);
+  isLoading = signal<boolean>(false);
+  errorMessage = signal<string | undefined>(undefined);
+
+  pageNumber = 1;
+  readonly pageSize = 6;
+
+  // infinite scroll config (same as your work page)
+  scrollDistance = 1;
+  scrollUpDistance = 1.5;
+  throttle = 50;
+
+  constructor(private blogPostService: BlogPostService, private translate: TranslateService) {}
 
   ngOnInit(): void {
     this.loadBlogPosts();
-    this.loadFeaturedPosts();
   }
 
-  private loadBlogPosts(): void {
-  }
+  loadBlogPosts(): void {
+    if (this.isLoading() || this.endReached()) return;
 
-  private loadFeaturedPosts(): void {
-    //this.featuredPosts = this.blogPosts.filter(post => post.isFeatured);
-  }
+    this.isLoading.set(true);
+    this.blogPostService.getBlogPosts({
+      pageNumber: this.pageNumber,
+      pageSize: this.pageSize
+    }).subscribe({
+      next: (paged) => {
+        this.blogPosts = [...this.blogPosts, ...paged.items];
+        this.pageNumber += 1;
 
-  formatDate(date: Date): string {
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+        if (!paged.hasNextPage || paged.items.length === 0) {
+          this.endReached.set(true);
+        }
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set(err?.message || 'Failed to load posts');
+        this.isLoading.set(false);
+      }
     });
   }
 
-  getFeaturedImageUrl(post: BlogPost): string {
-    return post.featuredImage?.url || 'assets/images/blog/default-blog-image.jpg';
+  onScrollDown(ev: any) {
+    this.loadBlogPosts();
   }
 
-  getFeaturedImageAlt(post: BlogPost): string {
-    return post.featuredImage?.altText || post.title;
+  formatDate(date: Date | undefined): string {
+    if (!date) return '';
+    let dateObject = new Date(date);
+    return dateObject.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' });
+  }
+
+  getFeaturedImageUrl(post: BlogPost): string {
+    return post.featuredImage?.url || 'assets/images/No_Image.jpg';
+  }
+
+  getReadTime(post: BlogPost): string {
+    if (!post.readTimeInMinutes && post.readTimeInMinutes !== 0) return '';
+    return `${post.readTimeInMinutes} ${this.translate.instant('COMMON.MINUTES_SHORT', { value: post.readTimeInMinutes })}`;
   }
 }

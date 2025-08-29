@@ -1,6 +1,6 @@
-using Al_Furat.Server.Dtos;
+using Al_Furat.Server.Dtos.BlogPosts;
 using Al_Furat.Server.Models;
 
 namespace Al_Furat.Server.Interfaces;
 
-public interface IBlogPostService : IGenericService<BlogPost, BlogPostDto>;
+public interface IBlogPostService : IGenericService<BlogPost, BlogPostDto, UpdateBlogPostDto, CreateBlogPostDto>;

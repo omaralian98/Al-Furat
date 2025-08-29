@@ -23,6 +23,7 @@ import { DashboardTeamComponent as DashboardTeamComponent } from './pages/dashbo
 
 // Guards
 import { AuthGuard } from './guards/auth.guard';
+import {BlogViewComponent} from './pages/blog-view/blog-view.component';
 
 const routes: Routes =
   [
@@ -36,7 +37,8 @@ const routes: Routes =
         { path: 'gallery', component: GalleryComponent },
         { path: 'work', component: WorkComponent },
         { path: 'work/:id', component: WorkViewComponent },
-        { path: 'blog', component: BlogComponent }
+        { path: 'blog', component: BlogComponent },
+        { path: 'blog/:id', component: BlogViewComponent }
       ],
       component: DefaultLayoutComponent
     },

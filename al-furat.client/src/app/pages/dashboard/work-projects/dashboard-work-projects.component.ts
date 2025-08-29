@@ -505,5 +505,9 @@ export class DashboardWorkProjectsComponent implements OnInit {
 
     return parts.join(' ');
   }
+
+  updateDate(date: any) {
+    this.newProject.completionDate = date ? new Date(date) : undefined;
+  }
 }
 

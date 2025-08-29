@@ -42,7 +42,7 @@ public class GalleryService(
 
     public async Task<GalleryItemDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id, cancellationToken);
+        var entity = await GetGalleryItemByIdOrDefault(id, cancellationToken);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
@@ -80,7 +80,7 @@ public class GalleryService(
     public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto,
         CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(updateDto.Id, cancellationToken);
+        var entity = await GetGalleryItemByIdOrDefault(updateDto.Id, cancellationToken);
 
         if (entity is null)
         {
@@ -177,7 +177,7 @@ public class GalleryService(
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id, cancellationToken);
+        var entity = await GetGalleryItemByIdOrDefault(id, cancellationToken);
 
         if (entity is null)
         {
@@ -198,12 +198,12 @@ public class GalleryService(
 
     public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetGalleryItem(id, cancellationToken);
+        var entity = await GetGalleryItemByIdOrDefault(id, cancellationToken);
 
         return entity is not null;
     }
 
-    private Task<GalleryItem?> GetGalleryItem(int id, CancellationToken cancellationToken = default)
+    private Task<GalleryItem?> GetGalleryItemByIdOrDefault(int id, CancellationToken cancellationToken = default)
     {
         return context.GalleryItems
             .Include(g => g.Image)

@@ -23,7 +23,6 @@
     </div>
 
     <form class="form" (ngSubmit)="saveProject()">
-      <!-- Main Image Upload -->
       <div class="form-group">
         <label>{{ 'DASHBOARD.WORK_PROJECTS.MAIN_IMAGE' | translate }}</label>
         <div class="image-upload-container">
@@ -61,7 +60,12 @@
 
         <div class="form-group">
           <label>{{ 'DASHBOARD.WORK_PROJECTS.COMPLETION_DATE' | translate }}</label>
-          <input type="date" [(ngModel)]="newProject.completionDate" name="completionDate"/>
+          <input
+            type="date"
+            [ngModel]="newProject.completionDate ? (newProject.completionDate | date:'yyyy-MM-dd') : ''"
+            (ngModelChange)="updateDate($event)"
+            name="completionDate"
+          />
         </div>
       </div>
 
@@ -331,6 +335,12 @@
   </div>
 </div>
 
+
+<!-- Loading State -->
+<div class="loading-spinner" *ngIf="isLoading() && pageNumber === 1">
+  <div class="spinner"></div>
+  <p>{{ 'COMMON.LOADING' | translate }}</p>
+</div>
 
 <div class="error-state" *ngIf="errorMessage()">
   <fa-icon class="icon" [icon]="usersIcon"></fa-icon>

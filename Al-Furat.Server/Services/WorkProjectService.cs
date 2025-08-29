@@ -43,7 +43,7 @@ public class WorkProjectService(
 
     public async Task<WorkProjectDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await GetWorkProjectById(id, cancellationToken);
+        var entity = await GetWorkProjectByIdOrDefault(id, cancellationToken);
 
         return entity is null ? null : Convert(entity, httpContextAccessor);
     }
@@ -122,7 +122,7 @@ public class WorkProjectService(
     public async Task<WorkProjectDto> UpdateAsync(UpdateWorkProjectDto updateDto,
         CancellationToken cancellationToken = default)
     {
-        var entity = await GetWorkProjectById(updateDto.Id, cancellationToken);
+        var entity = await GetWorkProjectByIdOrDefault(updateDto.Id, cancellationToken);
 
         if (entity is null)
         {
@@ -279,7 +279,7 @@ public class WorkProjectService(
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var project = await GetWorkProjectById(id, cancellationToken);
+        var project = await GetWorkProjectByIdOrDefault(id, cancellationToken);
         if (project is null)
         {
             return false;
@@ -311,10 +311,10 @@ public class WorkProjectService(
 
     public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
     {
-        return (await GetWorkProjectById(id, cancellationToken)) is not null;
+        return (await GetWorkProjectByIdOrDefault(id, cancellationToken)) is not null;
     }
 
-    private Task<WorkProject?> GetWorkProjectById(int id, CancellationToken cancellationToken = default)
+    private Task<WorkProject?> GetWorkProjectByIdOrDefault(int id, CancellationToken cancellationToken = default)
     {
         return context.WorkProjects
             .Include(w => w.MainImage)

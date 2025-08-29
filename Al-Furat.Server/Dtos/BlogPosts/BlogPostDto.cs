@@ -1,6 +1,4 @@
-using Al_Furat.Server.Models;
-
-namespace Al_Furat.Server.Dtos;
+namespace Al_Furat.Server.Dtos.BlogPosts;
 
 public record BlogPostDto(
     int Id,
@@ -11,5 +9,6 @@ public record BlogPostDto(
     string LanguageCode,
     string Title,
     string? Excerpt,
-    string? Content
+    string? Content,
+    List<BlogPostTranslationDto> Translations
 );
