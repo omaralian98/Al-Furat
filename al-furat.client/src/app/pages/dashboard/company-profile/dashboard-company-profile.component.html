@@ -1,0 +1,200 @@
+<div class="page-header">
+  <h1>{{ 'DASHBOARD.COMPANY_PROFILE.TITLE' | translate }}</h1>
+  <button class="edit-button" (click)="showEdit()">
+    <fa-icon class="icon" [icon]="editIcon"></fa-icon>
+    {{ 'DASHBOARD.COMPANY_PROFILE.EDIT_PROFILE' | translate }}
+  </button>
+</div>
+
+<!-- Display / Read-only -->
+<div *ngIf="!isLoading() && !errorMessage()">
+  <div class="profile-card" *ngIf="profile">
+    <h2 class="profile-name">{{ getTranslatedName(profile) }}</h2>
+    <p class="profile-location" *ngIf="getTranslatedLocation(profile)">{{ getTranslatedLocation(profile) }}</p>
+
+    <div class="contact">
+      <div *ngIf="profile.email" style="display: flex; align-items: center; gap: 10px;">
+        <strong>{{ 'DASHBOARD.COMPANY_PROFILE.EMAIL' | translate }}:</strong> <span>{{ profile.email }}</span></div>
+      <div *ngIf="profile.phone" style="display: flex; align-items: center; gap: 10px;">
+        <strong>{{ 'DASHBOARD.COMPANY_PROFILE.PHONE' | translate }}:</strong> <span class="phone-number"
+                                                                                    dir="ltr">{{ profile.phone }}</span>
+      </div>
+    </div>
+
+    <div class="social-links" *ngIf="profile.socialLinks && profile.socialLinks.length > 0">
+      <h4>{{ 'DASHBOARD.COMPANY_PROFILE.SOCIAL_LINKS' | translate }}</h4>
+      <div class="social-item" *ngFor="let link of profile.socialLinks">
+        <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+          <fa-icon [icon]="globeIcon"></fa-icon>
+          {{ getPlatformName(link.platform) }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!profile">
+    <fa-icon class="icon" [icon]="globeIcon"></fa-icon>
+    <h3>{{ 'DASHBOARD.COMPANY_PROFILE.NO_PROFILE_TITLE' | translate }}</h3>
+    <p>{{ 'DASHBOARD.COMPANY_PROFILE.NO_PROFILE_SUBTITLE' | translate }}</p>
+    <button class="edit-button" (click)="showEdit()">
+      <fa-icon class="icon" [icon]="addIcon"></fa-icon>
+      {{ 'DASHBOARD.COMPANY_PROFILE.CREATE_PROFILE' | translate }}
+    </button>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading-spinner" *ngIf="isLoading()">
+  <div class="spinner"></div>
+  <p>{{ 'COMMON.LOADING' | translate }}</p>
+</div>
+
+<!-- Error -->
+<div class="error-state" *ngIf="errorMessage()">
+  <h3>{{ 'COMMON.ERROR' | translate }}</h3>
+  <p>{{ errorMessage() }}</p>
+  <button class="retry-button" (click)="retryLoad()">
+    {{ 'COMMON.RETRY' | translate }}
+  </button>
+</div>
+
+<!-- Edit Modal (unchanged - already edits translations) -->
+<div class="form-overlay" *ngIf="showEditForm()" (click)="cancelEdit()">
+  <div class="form-modal no-scrollbar" (click)="$event.stopImmediatePropagation()">
+    <div class="form-header">
+      <h2>{{ 'DASHBOARD.COMPANY_PROFILE.EDIT_PROFILE' | translate }}</h2>
+      <button class="close-button" (click)="cancelEdit()">
+        <fa-icon [icon]="closeIcon"></fa-icon>
+      </button>
+    </div>
+
+    <!-- Form Errors -->
+    <div class="form-errors" *ngIf="formErrors.length > 0">
+      <div class="error-item" *ngFor="let err of formErrors">{{ err }}</div>
+    </div>
+
+    <form class="form" (ngSubmit)="saveProfile()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.COMPANY_PROFILE.EMAIL' | translate }}</label>
+          <input type="email" [(ngModel)]="editModel.email" name="email"
+                 placeholder="{{ 'COMMON.ENTER' | translate }} {{ 'DASHBOARD.COMPANY_PROFILE.EMAIL' | translate }}"/>
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'DASHBOARD.COMPANY_PROFILE.PHONE' | translate }}</label>
+          <input type="tel" [(ngModel)]="editModel.phone" name="phone"
+                 placeholder="{{ 'COMMON.ENTER' | translate }} {{ 'DASHBOARD.COMPANY_PROFILE.PHONE' | translate }}"/>
+        </div>
+      </div>
+
+      <!-- Translations -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>{{ 'DASHBOARD.COMPANY_PROFILE.TRANSLATIONS' | translate }}</h3>
+          <button type="button" class="add-translation-btn" (click)="addTranslation()">
+            <fa-icon [icon]="addIcon"></fa-icon>
+            {{ 'DASHBOARD.COMPANY_PROFILE.ADD_TRANSLATION' | translate }}
+          </button>
+        </div>
+
+        <div class="translations-container">
+          <div class="translation-item" *ngFor="let t of editModel.translations; let i = index">
+            <div class="translation-header">
+              <h4>{{ 'DASHBOARD.COMPANY_PROFILE.TRANSLATION' | translate }} {{ i + 1 }}</h4>
+              <button type="button" class="remove-translation-btn" (click)="removeTranslation(i)"
+                      *ngIf="editModel.translations?.length ?? 1 > 1">
+                <fa-icon [icon]="closeIcon"></fa-icon>
+              </button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'COMMON.LANGUAGE' | translate }}</label>
+                <select [(ngModel)]="t.languageCode" [name]="'lang_' + i">
+                  <option [value]="LanguageCode.En">{{ 'COMMON.LANGUAGES.ENGLISH' | translate }}</option>
+                  <option [value]="LanguageCode.Ar">{{ 'COMMON.LANGUAGES.ARABIC' | translate }}</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.COMPANY_PROFILE.NAME' | translate }} *</label>
+                <input type="text" [(ngModel)]="t.name" [name]="'name_' + i" required
+                       placeholder="{{ 'COMMON.ENTER' | translate }} {{ 'DASHBOARD.COMPANY_PROFILE.NAME' | translate }}"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.COMPANY_PROFILE.LOCATION' | translate }}</label>
+                <input type="text" [(ngModel)]="t.location" [name]="'location_' + i"
+                       placeholder="{{ 'COMMON.ENTER' | translate }} {{ 'DASHBOARD.COMPANY_PROFILE.LOCATION' | translate }}"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>{{ 'DASHBOARD.COMPANY_PROFILE.SOCIAL_LINKS' | translate }}</h3>
+          <button type="button" class="add-social-btn" (click)="addSocialLink()">
+            <fa-icon [icon]="linkIcon"></fa-icon>
+            {{ 'DASHBOARD.COMPANY_PROFILE.ADD_SOCIAL_LINK' | translate }}
+          </button>
+        </div>
+
+        <div class="social-links-container">
+          <div class="social-link-item" *ngFor="let link of editModel.socialLinks; let i = index">
+            <div class="form-row">
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORM' | translate }}</label>
+                <select [(ngModel)]="link.platform" [name]="'platform_' + i">
+                  <option [value]="Platform.Other">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.OTHER' | translate }}
+                  </option>
+                  <option [value]="Platform.Facebook">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.FACEBOOK' | translate }}
+                  </option>
+                  <option [value]="Platform.WhatsApp">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.WHATSAPP' | translate }}
+                  </option>
+                  <option
+                    [value]="Platform.Instagram">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.INSTAGRAM' | translate }}
+                  </option>
+                  <option [value]="Platform.LinkedIn">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.LINKEDIN' | translate }}
+                  </option>
+                  <option [value]="Platform.Telegram">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.TELEGRAM' | translate }}
+                  </option>
+                  <option [value]="Platform.Twitter">{{ 'DASHBOARD.COMPANY_PROFILE.PLATFORMS.TWITTER' | translate }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>{{ 'DASHBOARD.COMPANY_PROFILE.URL' | translate }}</label>
+                <input type="url" [(ngModel)]="link.url" [name]="'url_' + i" placeholder="https://..."/>
+              </div>
+
+              <button type="button" class="remove-social-btn" (click)="removeSocialLink(i)">
+                <fa-icon [icon]="closeIcon"></fa-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-social-links" *ngIf="!editModel.socialLinks || editModel.socialLinks.length === 0">
+            <p>{{ 'DASHBOARD.COMPANY_PROFILE.NO_SOCIAL_LINKS' | translate }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancelEdit()" [disabled]="isSubmitting()">
+          {{ 'COMMON.CANCEL' | translate }}
+        </button>
+        <button type="submit" class="save-button" [disabled]="isSubmitting()">
+          <span *ngIf="!isSubmitting()">{{ 'COMMON.SAVE' | translate }}</span>
+          <span *ngIf="isSubmitting()">{{ 'COMMON.SAVING' | translate }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

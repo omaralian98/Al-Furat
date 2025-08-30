@@ -13,7 +13,6 @@ public class CompanyProfileService(ApplicationDbContext context, IHttpContextAcc
     public async Task<CompanyProfileDto?> GetCompanyProfile()
     {
         var profile = await context.CompanyProfiles
-            .Include(c => c.CompanyProfileTranslations)
             .Include(c => c.SocialLinks)
             .FirstOrDefaultAsync();
 
@@ -25,7 +24,6 @@ public class CompanyProfileService(ApplicationDbContext context, IHttpContextAcc
     public async Task<CompanyProfileDto> SetCompanyProfile(SetCompanyProfileDto setCompanyProfileDto)
     {
         var profile = await context.CompanyProfiles
-            .Include(c => c.CompanyProfileTranslations)
             .Include(c => c.SocialLinks)
             .FirstOrDefaultAsync() ?? new CompanyProfile();
 
@@ -70,6 +68,9 @@ public class CompanyProfileService(ApplicationDbContext context, IHttpContextAcc
             }
         }
 
+        context.CompanyProfiles.Update(profile);
+        await context.SaveChangesAsync();
+        
         return Convert(profile, httpContextAccessor);
     }
 
@@ -86,7 +87,9 @@ public class CompanyProfileService(ApplicationDbContext context, IHttpContextAcc
             companyProfile.Phone,
             translation?.Name,
             translation?.Location,
-            companyProfile.SocialLinks.Select(SocialLinkDto.Convert).ToList()
+            companyProfile.SocialLinks.Select(SocialLinkDto.Convert).ToList(),
+            companyProfile.CompanyProfileTranslations.Select(trans => new CompanyProfileTranslationDto(trans.LanguageCode.ToString(),
+                trans.Name, trans.Location)).ToList()
         );
     }
 }

@@ -39,6 +39,7 @@
     "CANCEL": "Cancel",
     "CONFIRM": "Confirm",
     "CREATE": "Create",
+    "SAVE": "Save",
     "SAVING": "Saving...",
     "TOAST": {
       "SUCCESS": "Success",
@@ -175,9 +176,9 @@
     "EMAIL": "info@al-furat.com"
   },
   "DASHBOARD": {
+    "HOME_PAGE": "Home Page",
     "DASHBOARD": "Dashboard",
     "TEAM_MEMBERS": "Team Members",
-    "USERS": "Users",
     "LOGOUT": "Logout",
     "WELCOME": "Welcome",
     "GALLERY_ITEMS": "Gallery Items",
@@ -186,6 +187,7 @@
     "WORK_PROJECT": "Work Project",
     "GALLERY_ITEM": "Gallery Item",
     "BLOG_POST": "Blog Post",
+    "PROFILE": "Company Profile",
     "HOME": {
       "WELCOME_TITLE": "Welcome to Al-Furat Admin Dashboard",
       "WELCOME_SUBTITLE": "Manage your website content and monitor your data",
@@ -264,7 +266,7 @@
       }
     },
     "WORK_PROJECTS": {
-      "WORK_PROJECTS": "Work Projects",
+      "WORK_PROJECTS": "Work Projects Management",
       "TITLE": "Work Projects",
       "ADD_NEW_PROJECT": "Add New Project",
       "EDIT_PROJECT": "Edit Project",
@@ -277,6 +279,7 @@
       "CLIENT": "Client",
       "COMPLETION_DATE": "Completion Date",
       "DURATION": "Duration",
+      "DURATION_DAYS": "Duration (Days)",
       "DESCRIPTION": "Description",
       "TECHNIQUE": "Technique",
       "MATERIALS": "Materials",
@@ -316,7 +319,7 @@
       }
     },
     "BLOGS": {
-      "TITLE": "Blog Posts",
+      "TITLE": "Blog Posts Management",
       "ADD_NEW_BLOG": "Add New Post",
       "EDIT_BLOG": "Edit Post",
       "MAIN_IMAGE": "Featured Image",
@@ -348,8 +351,80 @@
         "AT_LEAST_ONE_TRANSLATION": "At least one translation is required",
         "AT_LEAST_ONE_TITLE": "At least one translation must have a title"
       }
+    },
+    "USERS": {
+      "USERS": "Users",
+      "TITLE": "Users Management",
+      "ADD_NEW_USER": "Add New User",
+      "EDIT_USER": "Edit User",
+      "USERNAME": "Username",
+      "PASSWORD": "Password",
+      "CURRENT_USERNAME": "Current Username",
+      "CURRENT_PASSWORD": "Current Password",
+      "CONFIRM_CURRENT_PASSWORD": "Confirm Current Password",
+      "NEW_USERNAME": "New Username",
+      "NEW_PASSWORD": "New Password",
+      "HINT_LEAVE_BLANK": "Leave blank to keep the existing value",
+      "ROLE": "Role",
+      "NO_USERS_TITLE": "No users found",
+      "NO_USERS_SUBTITLE": "There are no users in the system yet.",
+      "NO_USERS_BUTTON": "Add your first user",
+      "CONFIRM_DELETE": "Are you sure you want to delete this user?",
+      "MESSAGES": {
+        "LOAD_ERROR": "Failed to load users",
+        "CREATED_SUCCESS": "User created successfully",
+        "CREATE_ERROR": "Failed to create user",
+        "UPDATED_SUCCESS": "User updated successfully",
+        "UPDATE_ERROR": "Failed to update user",
+        "DELETED_SUCCESS": "User deleted",
+        "DELETE_ERROR": "Failed to delete user"
+      },
+      "VALIDATIONS": {
+        "USERNAME_REQUIRED": "Username is required",
+        "PASSWORD_REQUIRED": "Password is required",
+        "CURRENT_PASSWORD_REQUIRED": "Current password is required",
+        "CURRENT_PASSWORD_CONFIRM": "Current password confirmation does not match",
+        "NEW_PASSWORD_DIFFERENT": "New password must be different from the current password"
+      }
+    },
+    "COMPANY_PROFILE": {
+      "TITLE": "Company Profile",
+      "EDIT_PROFILE": "Edit Profile",
+      "CREATE_PROFILE": "Create Profile",
+      "NO_PROFILE_TITLE": "No company profile",
+      "NO_PROFILE_SUBTITLE": "You haven't configured the company profile yet.",
+      "EMAIL": "Email",
+      "PHONE": "Phone",
+      "NAME": "Name",
+      "LOCATION": "Location",
+      "SOCIAL_LINKS": "Social Links",
+      "ADD_SOCIAL_LINK": "Add Social Link",
+      "ADD_TRANSLATION": "Add Translation",
+      "TRANSLATIONS": "Translations",
+      "TRANSLATION": "Translation",
+      "PLATFORM": "Platform",
+      "URL": "URL",
+      "NO_SOCIAL_LINKS": "No social links added.",
+      "PLATFORMS": {
+        "OTHER": "Other",
+        "FACEBOOK": "Facebook",
+        "WHATSAPP": "WhatsApp",
+        "INSTAGRAM": "Instagram",
+        "LINKEDIN": "LinkedIn",
+        "TELEGRAM": "Telegram",
+        "TWITTER": "Twitter"
+      },
+      "VALIDATIONS": {
+        "AT_LEAST_ONE_TRANSLATION": "At least one translation is required.",
+        "AT_LEAST_ONE_NAME": "At least one translation must include a name.",
+        "SOCIAL_LINKS_URLS": "All social links must have valid URLs."
+      },
+      "MESSAGES": {
+        "LOAD_ERROR": "Failed to load company profile.",
+        "UPDATED_SUCCESS": "Company profile updated successfully.",
+        "UPDATE_ERROR": "Failed to update company profile."
+      }
     }
-
   },
   "LOGIN": {
     "TITLE": "Admin Dashboard",

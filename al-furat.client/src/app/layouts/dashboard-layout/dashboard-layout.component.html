@@ -8,8 +8,14 @@
       </button>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav no-scrollbar">
       <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/"  routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+            <fa-icon class="icon" [icon]="homeIcon"></fa-icon>
+            <span>{{'DASHBOARD.HOME_PAGE' | translate}}</span>
+          </a>
+        </li>
         <li class="nav-item">
           <a routerLink="/dashboard"  routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
             <fa-icon class="icon" [icon]="dashboardIcon"></fa-icon>
@@ -29,15 +35,27 @@
           </a>
         </li>
         <li class="nav-item">
-          <a routerLink="/dashboard/blog" routerLinkActive="active" class="nav-link">
+          <a routerLink="/dashboard/blogs" routerLinkActive="active" class="nav-link">
             <fa-icon class="icon" [icon]="blogIcon"></fa-icon>
             <span>{{'NAVIGATION.BLOG' | translate}}</span>
           </a>
         </li>
         <li class="nav-item">
           <a routerLink="/dashboard/team" routerLinkActive="active" class="nav-link">
-            <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+            <fa-icon class="icon" [icon]="teamIcon"></fa-icon>
             <span>{{'DASHBOARD.TEAM_MEMBERS' | translate}}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/dashboard/users" routerLinkActive="active" class="nav-link">
+            <fa-icon class="icon" [icon]="usersIcon"></fa-icon>
+            <span>{{'DASHBOARD.USERS.USERS' | translate}}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/dashboard/profile" routerLinkActive="active" class="nav-link">
+            <fa-icon class="icon" [icon]="profileIcon"></fa-icon>
+            <span>{{'DASHBOARD.PROFILE' | translate}}</span>
           </a>
         </li>
       </ul>

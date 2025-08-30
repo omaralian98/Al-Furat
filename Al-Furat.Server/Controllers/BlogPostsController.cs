@@ -1,21 +1,25 @@
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.BlogPosts;
 using Al_Furat.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class BlogPostsController(IBlogPostService blogPostService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<BlogPostDto>>> GetBlogPosts([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
         var posts = await blogPostService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(posts);
     }
-
+    
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<BlogPostDto>> GetBlogPost(int id, CancellationToken cancellationToken = default)
     {

@@ -1,7 +1,8 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import {AuthService, LoginCredentials} from '../../services';
+import {AuthService} from '../../services';
+import {LoginRequest} from '../../models/User';
 
 @Component({
   selector: 'app-login',
@@ -21,7 +22,7 @@ export class LoginComponent {
   ) {
     this.loginForm = this.formBuilder.group({
       username: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required]]
     });
   }
 
@@ -30,20 +31,18 @@ export class LoginComponent {
       this.isLoading = true;
       this.errorMessage = '';
 
-      const credentials: LoginCredentials = this.loginForm.value;
+      const credentials: LoginRequest = this.loginForm.value;
 
       this.authService.login(credentials).subscribe({
         next: (response) => {
-          if (response.success) {
-            this.router.navigate(['/dashboard']);
-          } else {
-            this.errorMessage = response.message || 'Login failed';
-          }
+          this.router.navigate(['/dashboard']);
         },
         error: (error) => {
-          this.errorMessage = error.message || 'An error occurred during login';
-        },
-        complete: () => {
+          if (error.status === 401) {
+            this.errorMessage = 'Invalid username or password';
+          } else {
+            this.errorMessage = error?.error?.message || error.message || 'An error occurred during login';
+          }
           this.isLoading = false;
         }
       });

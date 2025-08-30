@@ -7,3 +7,5 @@ export * from './language.service';
 export * from './toast.service';
 export * from './dashboard.service';
 export * from './company-profile.service';
+export * from './user.service';
+export * from './auth.service';

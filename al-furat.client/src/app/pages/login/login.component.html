@@ -31,7 +31,6 @@
         />
         <div class="error-message" *ngIf="password?.invalid && password?.touched">
           <span *ngIf="password?.errors?.['required']">{{'LOGIN.PASSWORD_REQUIRED_ERROR_MESSAGE' | translate}}</span>
-          <span *ngIf="password?.errors?.['minlength']">{{'LOGIN.PASSWORD_LENGTH_ERROR_MESSAGE' | translate}}</span>
         </div>
       </div>
 
@@ -45,7 +44,7 @@
         class="login-button"
       >
         <span *ngIf="!isLoading">{{'LOGIN.SIGN_IN' | translate}}</span>
-        <span *ngIf="isLoading">{{'LOGIN.SINGING_IN' | translate}}</span>
+        <span *ngIf="isLoading">{{'LOGIN.SIGNING_IN' | translate}}</span>
       </button>
     </form>
 

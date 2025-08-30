@@ -1,9 +1,11 @@
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ImagesController(IImageService imageService, ILogger<ImagesController> logger) : ControllerBase

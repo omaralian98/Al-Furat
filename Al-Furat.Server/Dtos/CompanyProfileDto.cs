@@ -5,7 +5,8 @@ public record CompanyProfileDto(
     string? Phone,
     string? Name,
     string? Location,
-    List<SocialLinkDto>? SocialLinks
+    List<SocialLinkDto>? SocialLinks,
+    List<CompanyProfileTranslationDto>? Translations
 );
 
 public record SetCompanyProfileDto(

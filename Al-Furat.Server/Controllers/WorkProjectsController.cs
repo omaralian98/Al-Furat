@@ -1,21 +1,25 @@
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.WorkProjects;
 using Al_Furat.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class WorkProjectsController(IWorkProjectService workProjectService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<PagedResultDto<WorkProjectDto>>> GetWorkProjects([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
         var projects = await workProjectService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(projects);
     }
-
+    
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<WorkProjectDto>> GetWorkProject(int id, CancellationToken cancellationToken = default)
     {

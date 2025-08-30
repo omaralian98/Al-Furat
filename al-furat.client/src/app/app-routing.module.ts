@@ -24,6 +24,8 @@ import { DashboardTeamComponent as DashboardTeamComponent } from './pages/dashbo
 // Guards
 import { AuthGuard } from './guards/auth.guard';
 import {BlogViewComponent} from './pages/blog-view/blog-view.component';
+import {DashboardUsersComponent} from './pages/dashboard/users/dashboard-users.component';
+import {DashboardCompanyProfileComponent} from './pages/dashboard/company-profile/dashboard-company-profile.component';
 
 const routes: Routes =
   [
@@ -50,16 +52,18 @@ const routes: Routes =
       component: UnderConstructionComponent
     },
 
-    // Dashboard routes
     { path: 'login', component: LoginComponent },
+    // Dashboard routes
     {
       path: 'dashboard',
       children: [
         { path: '', component: DashboardComponent },
         { path: 'work-projects', component: DashboardWorkProjectsComponent },
         { path: 'gallery', component: DashboardGalleryComponent },
-        { path: 'blog', component: DashboardBlogComponent },
-        { path: 'team', component: DashboardTeamComponent }
+        { path: 'blogs', component: DashboardBlogComponent },
+        { path: 'team', component: DashboardTeamComponent },
+        { path: 'users', component: DashboardUsersComponent },
+        { path: 'profile', component: DashboardCompanyProfileComponent }
       ],
       component: DashboardLayoutComponent,
       canActivate: [AuthGuard]

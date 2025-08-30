@@ -1,7 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import {faGlobeAsia, faBars, faDashboard, faBriefcase, faImages, faBlog, faUsers, faUser, faSignOutAlt} from '@fortawesome/free-solid-svg-icons';
-import { Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import {Component, OnInit} from '@angular/core';
+import {
+  faGlobeAsia,
+  faBars,
+  faDashboard,
+  faBriefcase,
+  faImages,
+  faBlog,
+  faUsers,
+  faUserShield,
+  faUser,
+  faSignOutAlt,
+  faHomeAlt,
+  faEdit
+} from '@fortawesome/free-solid-svg-icons';
+import {Router} from '@angular/router';
+import {AuthService} from '../../services';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -12,13 +25,18 @@ import { AuthService } from '../../services/auth.service';
 export class DashboardLayoutComponent implements OnInit {
   isSidebarCollapsed = false;
   currentUser: any = null;
+  private readonly IS_SIDE_BAR_COLLAPSED_KEY = 'side_bar';
 
   constructor(
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
+    const persisted = localStorage.getItem(this.IS_SIDE_BAR_COLLAPSED_KEY);
+    this.isSidebarCollapsed = persisted === 'true';
+
     this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
     });
@@ -26,6 +44,7 @@ export class DashboardLayoutComponent implements OnInit {
 
   toggleSidebar(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
+    localStorage.setItem(this.IS_SIDE_BAR_COLLAPSED_KEY, String(this.isSidebarCollapsed));
   }
 
   logout(): void {
@@ -39,7 +58,10 @@ export class DashboardLayoutComponent implements OnInit {
   protected readonly workProjectsIcon = faBriefcase;
   protected readonly galleryImagesIcon = faImages;
   protected readonly blogIcon = faBlog;
-  protected readonly usersIcon = faUsers;
+  protected readonly teamIcon = faUsers;
   protected readonly userIcon = faUser;
   protected readonly signOutIcon = faSignOutAlt;
+  protected readonly homeIcon = faHomeAlt;
+  protected readonly usersIcon = faUserShield;
+  protected readonly profileIcon = faEdit;
 }

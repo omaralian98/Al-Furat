@@ -1,14 +1,17 @@
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.GalleryItems;
 using Al_Furat.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class GalleryController(IGalleryService galleryService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<PagedResultDto<GalleryItemDto>>> GetGalleryItems(
         [FromQuery] QueryParametersDto? queryParametersDto = null,
@@ -17,8 +20,8 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
         var items = await galleryService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(items);
     }
-
-
+    
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<GalleryItemDto>> GetGalleryItem(int id,
         CancellationToken cancellationToken = default)
@@ -61,7 +64,8 @@ public class GalleryController(IGalleryService galleryService) : ControllerBase
         return NoContent();
     }
 
-
+    
+    [AllowAnonymous]
     [HttpGet("config")]
     public async Task<IActionResult> GetGalleryConfiguration(CancellationToken cancellationToken = default)
     {

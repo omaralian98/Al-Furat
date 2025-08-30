@@ -117,19 +117,6 @@ footer {
   color: #666;
 }
 
-.phone-number {
-  direction: ltr;
-  text-align: left;
-}
-
-/* For RTL languages, keep phone numbers LTR but align properly */
-[dir="rtl"] .phone-number {
-  text-align: right;
-  direction: ltr;
-  unicode-bidi: embed;
-}
-
-
 .social-link {
   font-size: 32px;
 }

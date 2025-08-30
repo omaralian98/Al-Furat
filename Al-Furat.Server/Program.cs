@@ -1,9 +1,14 @@
+using System.Text;
 using Al_Furat.Server.Data;
 using Al_Furat.Server.Filters;
 using Al_Furat.Server.Interfaces;
+using Al_Furat.Server.Models;
 using Al_Furat.Server.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Al_Furat.Server;
 
@@ -13,15 +18,12 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
         
-        // builder.WebHost.ConfigureKestrel(options =>
-        // {
-        //     options.ListenAnyIP(5000); 
-        //     options.ListenAnyIP(5001, o => o.UseHttps());
-        // });
-        
+        var jwtKey = builder.Configuration["Jwt:Key"] ?? "dev-only-very-long-secret";
+        var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "your-app";
+        var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
+
         builder.AddServiceDefaults();
 
-        // Add services to the container.
         builder.Services.AddControllers(options =>
         {
             options.Filters.Add<ReplaceBaseUrlFilter>();
@@ -31,7 +33,6 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        // Add CORS
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("AllowAll", policy =>
@@ -42,13 +43,32 @@ public class Program
             });
         });
 
-        // Add Entity Framework with PostgreSQL
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+        
+        builder.Services.AddScoped<IUserService, UserService>();
+        builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        
+        builder.Services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = false,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwtIssuer,
+                    IssuerSigningKey = signingKey,
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
 
+        builder.Services.AddAuthorization();
+
+        
         builder.Services.AddHttpContextAccessor();
 
-        // Register Services
         builder.Services.AddScoped<ITeamMemberService, TeamMemberService>();
         builder.Services.AddScoped<IWorkProjectService, WorkProjectService>();
         builder.Services.AddScoped<IBlogPostService, BlogPostService>();
@@ -66,7 +86,6 @@ public class Program
                                ForwardedHeaders.XForwardedHost
         });
         
-        // Initialize Database
         using (var scope = app.Services.CreateScope())
         {
             DbInitializer.Initialize(scope).Wait();
@@ -77,7 +96,6 @@ public class Program
         app.UseDefaultFiles();
         app.UseStaticFiles();
 
-        // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
@@ -86,9 +104,9 @@ public class Program
 
         app.UseHttpsRedirection();
 
-        // Use CORS
         app.UseCors("AllowAll");
 
+        app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapControllers();

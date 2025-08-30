@@ -284,10 +284,6 @@ export class DashboardTeamComponent implements OnInit {
     this.isSubmitting.set(false);
   }
 
-  getLanguageName(code: LanguageCode): string {
-    return this.translateService.instant(`DASHBOARD.TEAM.LANGUAGES.${code === LanguageCode.Ar ? 'ARABIC' : 'ENGLISH'}`);
-  }
-
   getPlatformName(platform: Platform): string {
     const platformKey = platform.toString().toUpperCase();
     return this.translateService.instant(`DASHBOARD.TEAM.PLATFORMS.${platformKey}`);

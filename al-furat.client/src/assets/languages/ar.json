@@ -39,6 +39,7 @@
     "CANCEL": "إلغاء",
     "CONFIRM": "تأكيد",
     "CREATE": "إنشاء",
+    "SAVE": "حفظ",
     "SAVING": "جاري الحفظ...",
     "TOAST": {
       "SUCCESS": "نجح",
@@ -175,9 +176,9 @@
     "EMAIL": "info@al-furat.com"
   },
   "DASHBOARD": {
+    "HOME_PAGE": "الصفحة الرئيسية",
     "DASHBOARD": "لوحة التحكم",
     "TEAM_MEMBERS": "اعضاء الفريق",
-    "USERS": "المستخدمين",
     "LOGOUT": "تسجيل خروج",
     "WELCOME": "مرحبا",
     "GALLERY_ITEMS": "صور بالمعرض",
@@ -186,6 +187,7 @@
     "WORK_PROJECT": "مشروع أعمال",
     "GALLERY_ITEM": "صورة بالمعرض",
     "BLOG_POST": "منشور في المدونة",
+    "PROFILE": "معلومات الشركة",
     "HOME": {
       "WELCOME_TITLE": "مرحبا بك في لوحة التحكم الخاصة بموقع الفرات للشرقيات",
       "WELCOME_SUBTITLE": "تحكم بمحتوى الموقع وراقب البيانات",
@@ -260,7 +262,7 @@
       }
     },
     "WORK_PROJECTS": {
-      "TITLE": "المشاريع",
+      "TITLE": "إدارة معلومات المشاريع",
       "WORK_PROJECTS": "مشاريع أعمال",
       "ADD_NEW_PROJECT": "إضافة مشروع جديد",
       "EDIT_PROJECT": "تعديل المشروع",
@@ -273,6 +275,7 @@
       "CLIENT": "العميل",
       "COMPLETION_DATE": "تاريخ الانتهاء",
       "DURATION": "المدة",
+      "DURATION_DAYS": "المدة (ايام)",
       "DESCRIPTION": "الوصف",
       "TECHNIQUE": "التقنية",
       "MATERIALS": "الخامات",
@@ -312,7 +315,7 @@
       }
     },
     "BLOGS": {
-      "TITLE": "المقالات",
+      "TITLE": "إدراة المقالات",
       "ADD_NEW_BLOG": "إضافة مقال",
       "EDIT_BLOG": "تعديل المقال",
       "MAIN_IMAGE": "الصورة المميزة",
@@ -343,6 +346,79 @@
       "VALIDATIONS": {
         "AT_LEAST_ONE_TRANSLATION": "مطلوب ترجمة واحدة على الأقل",
         "AT_LEAST_ONE_TITLE": "يجب أن تحتوي ترجمة واحدة على الأقل على عنوان"
+      }
+    },
+    "USERS": {
+      "USERS": "المستخدمين",
+      "TITLE": "إدارة المستخدمين",
+      "ADD_NEW_USER": "إضافة مستخدم جديد",
+      "EDIT_USER": "تعديل المستخدم",
+      "USERNAME": "اسم المستخدم",
+      "PASSWORD": "كلمة المرور",
+      "CURRENT_USERNAME": "اسم المستخدم الحالي",
+      "CURRENT_PASSWORD": "كلمة المرور الحالية",
+      "CONFIRM_CURRENT_PASSWORD": "تأكيد كلمة المرور الحالية",
+      "NEW_USERNAME": "اسم المستخدم الجديد",
+      "NEW_PASSWORD": "كلمة المرور الجديدة",
+      "HINT_LEAVE_BLANK": "اترك هذا الحقل فارغًا للحفاظ على القيمة الحالية",
+      "ROLE": "الدور",
+      "NO_USERS_TITLE": "لا يوجد مستخدمون",
+      "NO_USERS_SUBTITLE": "لا توجد حسابات مستخدمين في النظام بعد.",
+      "NO_USERS_BUTTON": "أضف مستخدمًا أولًا",
+      "CONFIRM_DELETE": "هل أنت متأكد أنك تريد حذف هذا المستخدم؟",
+      "MESSAGES": {
+        "LOAD_ERROR": "فشل في تحميل المستخدمين",
+        "CREATED_SUCCESS": "تم إنشاء المستخدم بنجاح",
+        "CREATE_ERROR": "فشل في إنشاء المستخدم",
+        "UPDATED_SUCCESS": "تم تحديث المستخدم بنجاح",
+        "UPDATE_ERROR": "فشل في تحديث المستخدم",
+        "DELETED_SUCCESS": "تم حذف المستخدم",
+        "DELETE_ERROR": "فشل في حذف المستخدم"
+      },
+      "VALIDATIONS": {
+        "USERNAME_REQUIRED": "اسم المستخدم مطلوب",
+        "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+        "CURRENT_PASSWORD_REQUIRED": "كلمة المرور الحالية مطلوبة",
+        "CURRENT_PASSWORD_CONFIRM": "تأكيد كلمة المرور الحالية لا يطابق",
+        "NEW_PASSWORD_DIFFERENT": "يجب أن تكون كلمة المرور الجديدة مختلفة عن الحالية"
+      }
+    },
+    "COMPANY_PROFILE": {
+      "TITLE": "معلومات الشركة",
+      "EDIT_PROFILE": "تعديل الملف",
+      "CREATE_PROFILE": "إنشاء الملف",
+      "NO_PROFILE_TITLE": "لا توجد معلومات للشركة",
+      "NO_PROFILE_SUBTITLE": "لم تقم بإعداد ملف الشركة بعد.",
+      "EMAIL": "البريد الإلكتروني",
+      "PHONE": "الهاتف",
+      "NAME": "الاسم",
+      "LOCATION": "الموقع",
+      "SOCIAL_LINKS": "روابط التواصل",
+      "ADD_SOCIAL_LINK": "إضافة رابط تواصل",
+      "ADD_TRANSLATION": "إضافة ترجمة",
+      "TRANSLATIONS": "الترجمات",
+      "TRANSLATION": "الترجمة",
+      "PLATFORM": "المنصة",
+      "URL": "الرابط",
+      "NO_SOCIAL_LINKS": "لا توجد روابط تواصل.",
+      "PLATFORMS": {
+        "OTHER": "أخرى",
+        "FACEBOOK": "فيسبوك",
+        "WHATSAPP": "واتساب",
+        "INSTAGRAM": "إنستجرام",
+        "LINKEDIN": "لينكدإن",
+        "TELEGRAM": "تليجرام",
+        "TWITTER": "تويتر"
+      },
+      "VALIDATIONS": {
+        "AT_LEAST_ONE_TRANSLATION": "مطلوب ترجمة واحدة على الأقل.",
+        "AT_LEAST_ONE_NAME": "يجب أن تحتوي ترجمة واحدة على الأقل على اسم صالح.",
+        "SOCIAL_LINKS_URLS": "جميع روابط التواصل يجب أن تحتوي على روابط صالحة."
+      },
+      "MESSAGES": {
+        "LOAD_ERROR": "فشل في تحميل معلومات الشركة.",
+        "UPDATED_SUCCESS": "تم تحديث معلومات الشركة بنجاح.",
+        "UPDATE_ERROR": "فشل في تحديث معلومات الشركة."
       }
     }
   },

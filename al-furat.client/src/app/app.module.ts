@@ -1,4 +1,4 @@
-import {HttpClientModule} from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -62,6 +62,9 @@ import {provideAnimations} from '@angular/platform-browser/animations';
 import {NgOptimizedImage} from "@angular/common";
 import {InfiniteScrollDirective} from "ngx-infinite-scroll";
 import { BlogViewComponent } from './pages/blog-view/blog-view.component';
+import {AuthInterceptor} from './interceptors/auth.interceptor';
+import { DashboardUsersComponent } from './pages/dashboard/users/dashboard-users.component';
+import { DashboardCompanyProfileComponent } from './pages/dashboard/company-profile/dashboard-company-profile.component';
 
 
 @NgModule({
@@ -102,7 +105,9 @@ import { BlogViewComponent } from './pages/blog-view/blog-view.component';
     DashboardBlogComponent,
     DashboardTeamComponent,
     ToastComponent,
-    BlogViewComponent
+    BlogViewComponent,
+    DashboardUsersComponent,
+    DashboardCompanyProfileComponent
   ],
     imports: [
         BrowserModule,
@@ -128,6 +133,7 @@ import { BlogViewComponent } from './pages/blog-view/blog-view.component';
     DashboardService,
     CompanyProfileService,
     provideAnimations(),
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
   ],
   bootstrap: [AppComponent]
 })

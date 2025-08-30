@@ -15,9 +15,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<GalleryItem> GalleryItems { get; set; }
     public DbSet<GalleryConfiguration> GalleryConfigurations { get; set; }
     public DbSet<Image> Images { get; set; }
-    
     public DbSet<Message> Messages { get; set; }
     public DbSet<CompanyProfile> CompanyProfiles { get; set; }
+    
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

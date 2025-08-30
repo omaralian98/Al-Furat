@@ -233,3 +233,12 @@ figure.hover:hover {
 .no-scrollbar::-webkit-scrollbar {
   display: none; /* Older Safari and Chromium */
 }
+
+.phone-number {
+  direction: ltr;
+}
+
+[dir="rtl"] .phone-number {
+  direction: ltr;
+  unicode-bidi: embed;
+}

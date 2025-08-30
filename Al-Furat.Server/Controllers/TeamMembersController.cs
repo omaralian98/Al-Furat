@@ -1,21 +1,25 @@
 using Al_Furat.Server.Dtos;
 using Al_Furat.Server.Dtos.TeamMembers;
 using Al_Furat.Server.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Al_Furat.Server.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class TeamMembersController(ITeamMemberService teamMemberService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<PagedResultDto<TeamMemberDto>>> GetTeamMembers([FromQuery]QueryParametersDto? queryParametersDto = null, CancellationToken cancellationToken = default)
     {
         var members = await teamMemberService.GetAllAsync(queryParametersDto, cancellationToken);
         return Ok(members);
     }
-    
+        
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<TeamMemberDto>> GetTeamMember(int id)
     {

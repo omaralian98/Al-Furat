@@ -1,0 +1,103 @@
+/* keep styles consistent with your dashboard styles; minimal additions */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.profile-card {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: var(--card-shadow, 0 2px 6px rgba(0,0,0,0.06));
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.contact {
+  margin-top: 0.75rem;
+}
+
+.social-links {
+  margin-top: 1rem;
+}
+
+.social-item {
+  margin-bottom: 0.5rem;
+}
+
+.form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 1rem;
+}
+
+.form-modal {
+  width: 900px;
+  max-width: calc(100% - 2rem);
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* small helpers */
+.error-item {
+  color: #b00020;
+  padding: 0.5rem;
+  background: #fff0f0;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading-spinner, .error-state {
+  text-align: center;
+  padding: 2rem;
+}

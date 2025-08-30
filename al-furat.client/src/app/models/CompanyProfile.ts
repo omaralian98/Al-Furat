@@ -7,6 +7,7 @@ export interface CompanyProfile {
   name?: string;
   location?: string;
   socialLinks: SocialLink[];
+  translations: CompanyProfileTranslation[]
 }
 
 
