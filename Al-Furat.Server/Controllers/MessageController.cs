@@ -1,5 +1,5 @@
-using Al_Furat.Server.Dtos.Message;
-using Al_Furat.Server.Interfaces;
+using Al_Furat.Contracts.Dtos.Message;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

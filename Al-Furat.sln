@@ -11,6 +11,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.AppHost", "Al-Fura
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.ServiceDefaults", "Al-Furat.ServiceDefaults\Al-Furat.ServiceDefaults.csproj", "{2D32AFC5-9EE0-6D98-9D41-6E8BF62D1EF4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.ApiModel", "Al-Furat.ApiModel\Al-Furat.ApiModel.csproj", "{F2FDA368-87B1-4ED7-ABF1-952E83F12CB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.MigrationService", "Al-Furat.MigrationService\Al-Furat.MigrationService.csproj", "{12A0D2F6-2D3F-4A67-B585-ECA09189B7C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.Contracts", "Al-Furat.Contracts\Al-Furat.Contracts.csproj", "{7C71F60D-90AE-4942-973C-E9F46085D525}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.ImageService", "Al-Furat.ImageService\Al-Furat.ImageService.csproj", "{43208673-8E9F-44E0-864E-9DBFBC626EA6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Al-Furat.ImageServiceClient", "Al-Furat.ImageServiceClient\Al-Furat.ImageServiceClient.csproj", "{49D4BAFC-CE9B-49EB-B041-92407A01AE1A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,6 +45,26 @@ Global
 		{2D32AFC5-9EE0-6D98-9D41-6E8BF62D1EF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2D32AFC5-9EE0-6D98-9D41-6E8BF62D1EF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2D32AFC5-9EE0-6D98-9D41-6E8BF62D1EF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2FDA368-87B1-4ED7-ABF1-952E83F12CB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2FDA368-87B1-4ED7-ABF1-952E83F12CB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2FDA368-87B1-4ED7-ABF1-952E83F12CB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2FDA368-87B1-4ED7-ABF1-952E83F12CB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12A0D2F6-2D3F-4A67-B585-ECA09189B7C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12A0D2F6-2D3F-4A67-B585-ECA09189B7C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12A0D2F6-2D3F-4A67-B585-ECA09189B7C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12A0D2F6-2D3F-4A67-B585-ECA09189B7C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C71F60D-90AE-4942-973C-E9F46085D525}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C71F60D-90AE-4942-973C-E9F46085D525}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C71F60D-90AE-4942-973C-E9F46085D525}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C71F60D-90AE-4942-973C-E9F46085D525}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43208673-8E9F-44E0-864E-9DBFBC626EA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43208673-8E9F-44E0-864E-9DBFBC626EA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43208673-8E9F-44E0-864E-9DBFBC626EA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43208673-8E9F-44E0-864E-9DBFBC626EA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49D4BAFC-CE9B-49EB-B041-92407A01AE1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49D4BAFC-CE9B-49EB-B041-92407A01AE1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49D4BAFC-CE9B-49EB-B041-92407A01AE1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49D4BAFC-CE9B-49EB-B041-92407A01AE1A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,11 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.User;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.User;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -64,15 +64,15 @@ public class UserService(
         return new AuthResponseDto(token, new UserDto(user.Id, user.Username));
     }
 
-    public async Task<PagedResultDto<UserDto>> GetAllAsync(QueryParametersDto parameters,
+    public async Task<PagedResultDto<UserDto>> GetAllAsync(QueryParametersDto? parameters,
         CancellationToken cancellationToken = default)
     {
-        var page = parameters.PageNumber < 1 ? 1 : parameters.PageNumber;
-        var size = parameters.PageSize is < 1 or > 200 ? 20 : parameters.PageSize;
+        var page = parameters?.PageNumber < 1 ? 1 : parameters?.PageNumber ?? 1;
+        var size = parameters?.PageSize is < 1 or > 200 ? 20 : parameters?.PageSize ?? 20;
 
         var query = db.Users.AsNoTracking().AsQueryable();
 
-        if (!string.IsNullOrWhiteSpace(parameters.SearchTerm))
+        if (string.IsNullOrWhiteSpace(parameters?.SearchTerm) == false)
         {
             var search = parameters.SearchTerm.Trim();
             query = query.Where(u => u.Username.Contains(search));
@@ -99,7 +99,7 @@ public class UserService(
         return user is null ? null : new UserDto(user.Id, user.Username);
     }
 
-    public async Task<UserDto> UpdateUserAsync(UpdateUserDto request, CancellationToken cancellationToken = default)
+    public async Task<UserDto> UpdateAsync(UpdateUserDto request, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(request.NewPassword) && string.IsNullOrWhiteSpace(request.NewUsername))
         {

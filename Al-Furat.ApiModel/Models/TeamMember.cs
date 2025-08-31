@@ -1,0 +1,19 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Al_Furat.ApiModel.Models;
+
+[Index(nameof(Email), IsUnique = true)]
+public class TeamMember : Entity
+{
+    [EmailAddress] [StringLength(100)] public string? Email { get; set; }
+
+    [StringLength(20)] public string? Phone { get; set; }
+
+    public int? ProfileImageId { get; set; }
+
+    public virtual Image? ProfileImage { get; set; }
+
+    public virtual ICollection<SocialLink> SocialLinks { get; set; } = [];
+    public virtual ICollection<TeamMemberTranslation> TeamMemberTranslations { get; set; } = [];
+}

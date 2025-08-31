@@ -1,9 +1,9 @@
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.BlogPosts;
-using Al_Furat.Server.Enums;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Enums;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.BlogPosts;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
@@ -22,7 +22,6 @@ public class BlogPostService(
         var items = await context.BlogPosts
             .Include(b => b.FeaturedImage)
             .OrderByDescending(b => b.PublishDate)
-            .Select(x => Convert(x, httpContextAccessor))
             .Skip((parameters.PageNumber - 1) * parameters.PageSize)
             .Take(parameters.PageSize)
             .AsNoTracking()
@@ -30,8 +29,15 @@ public class BlogPostService(
 
         var total = await context.BlogPosts.CountAsync(cancellationToken);
 
+        List<BlogPostDto> itemsDtos = [];
+
+        foreach (var item in items)
+        {
+            itemsDtos.Add(await ConvertAsync(item));
+        }
+        
         return PagedResultDto<BlogPostDto>.Create(
-            items,
+            itemsDtos,
             total,
             parameters.PageNumber,
             parameters.PageSize
@@ -42,7 +48,7 @@ public class BlogPostService(
     {
         var entity = await GetBlogPostByIdOrDefault(id, cancellationToken);
 
-        return entity is null ? null : Convert(entity, httpContextAccessor);
+        return entity is null ? null : await ConvertAsync(entity);
     }
 
     public async Task<BlogPostDto> CreateAsync(CreateBlogPostDto createDto,
@@ -60,7 +66,7 @@ public class BlogPostService(
         if (createDto.FeaturedImage is not null)
         {
             var uploaded = await imageService.UploadImageAsyncReturnImage(createDto.FeaturedImage);
-            entity.FeaturedImage = uploaded;
+            
             entity.FeaturedImageId = uploaded.Id;
         }
 
@@ -93,7 +99,7 @@ public class BlogPostService(
             await imageService.DeleteImageAsync(featuredImageIdToDelete.Value);
         }
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
     public async Task<BlogPostDto> UpdateAsync(UpdateBlogPostDto updateDto,
@@ -120,7 +126,6 @@ public class BlogPostService(
                 featuredImageIdToDelete = entity.FeaturedImageId.Value;
             }
 
-            entity.FeaturedImage = newImage;
             entity.FeaturedImageId = newImage.Id;
         }
         else if (updateDto.FeaturedImage is null && entity.FeaturedImageId.HasValue)
@@ -183,7 +188,7 @@ public class BlogPostService(
             await imageService.DeleteImageAsync(featuredImageIdToDelete.Value);
         }
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
 
@@ -219,7 +224,7 @@ public class BlogPostService(
             .FirstOrDefaultAsync(bp => bp.Id == id, cancellationToken);
     }
 
-    private static BlogPostDto Convert(BlogPost blogPost, IHttpContextAccessor httpContextAccessor)
+    public async Task<BlogPostDto> ConvertAsync(BlogPost blogPost)
     {
         LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
 
@@ -227,22 +232,86 @@ public class BlogPostService(
             blogPost.BlogPostTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
             blogPost.BlogPostTranslations.FirstOrDefault();
 
+        List<int?> allImageIds = [blogPost.FeaturedImage?.ImageId];
+        
+
+        var imagesLookup = await GetImageDtosLookupAsync(allImageIds);
+
+        ImageDto? featuredImageDto = blogPost.FeaturedImage?.ImageId is { } fid && imagesLookup.TryGetValue(fid, out var fDto) ? fDto : null;
+
+        var translationsDto = blogPost.BlogPostTranslations
+            .Select(t => new BlogPostTranslationDto(t.LanguageCode.ToString(), t.Title, t.Excerpt, t.Content))
+            .ToList();
+
         return new BlogPostDto(
             blogPost.Id,
             blogPost.Author,
             blogPost.PublishDate,
             blogPost.ReadTimeInMinutes,
-            ImageDto.Convert(blogPost.FeaturedImage),
+            featuredImageDto,
             requestedCultureCode.ToString(),
             translation?.Title ?? string.Empty,
             translation?.Excerpt,
             translation?.Content,
-            blogPost.BlogPostTranslations.Select(t => new BlogPostTranslationDto(
-                t.LanguageCode.ToString(),
-                t.Title,
-                t.Excerpt,
-                t.Content
-            )).ToList()
+            translationsDto
         );
+    }
+    private async Task<Dictionary<int, ImageDto?>> GetImageDtosLookupAsync(IEnumerable<int?> maybeIds)
+    {
+        List<int> ids = maybeIds
+            .Where(id => id is > 0)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToList();
+
+        Dictionary<int, ImageDto?> lookup = new Dictionary<int, ImageDto?>();
+
+        if (ids.Count == 0)
+        {
+            return lookup;
+        }
+
+        try
+        {
+            var infos = await imageService.GetImagesByIdsAsync(ids);
+            foreach (var info in infos)
+            {
+                lookup[info.Id] = new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption);
+            }
+
+            // ensure any missing ids are present with null
+            foreach (var id in ids.Where(id => !lookup.ContainsKey(id)))
+            {
+                lookup[id] = null;
+            }
+
+            return lookup;
+        }
+        catch
+        {
+            var tasks = ids.Select(async id =>
+            {
+                try
+                {
+                    var info = await imageService.GetImageByIdAsync(id);
+                    return (id,
+                        info is null
+                            ? null
+                            : new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption));
+                }
+                catch
+                {
+                    return (id, null);
+                }
+            });
+
+            (int id, ImageDto?)[] results = await Task.WhenAll(tasks);
+            foreach (var (id, dto) in results)
+            {
+                lookup[id] = dto;
+            }
+
+            return lookup;
+        }
     }
 }

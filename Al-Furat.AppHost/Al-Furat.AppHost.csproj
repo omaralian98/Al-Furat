@@ -14,10 +14,14 @@
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
     <PackageReference Include="Aspire.Hosting.NodeJs" Version="8.2.2" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Al-Furat.ImageService\Al-Furat.ImageService.csproj" />
+    <ProjectReference Include="..\Al-Furat.MigrationService\Al-Furat.MigrationService.csproj" />
     <ProjectReference Include="..\Al-Furat.Server\Al-Furat.Server.csproj" />
+    <ProjectReference Include="..\Al-Furat.ServiceDefaults\Al-Furat.ServiceDefaults.csproj" IsAspireProjectResource="false" />
   </ItemGroup>
 
 </Project>

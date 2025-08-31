@@ -1,9 +1,9 @@
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.GalleryItems;
-using Al_Furat.Server.Enums;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Enums;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.GalleryItems;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
@@ -24,7 +24,6 @@ public class GalleryService(
             .Include(g => g.SubImages)
             .OrderBy(g => g.DisplayOrder)
             .ThenBy(g => g.Id)
-            .Select(x => Convert(x, httpContextAccessor))
             .Skip((parameters.PageNumber - 1) * parameters.PageSize)
             .Take(parameters.PageSize)
             .AsNoTracking()
@@ -32,8 +31,16 @@ public class GalleryService(
 
         var total = await context.GalleryItems.CountAsync(cancellationToken);
 
+        List<GalleryItemDto> itemsDtos = [];
+
+        foreach (var item in items)
+        {
+            itemsDtos.Add(await ConvertAsync(item));
+        }
+
+        
         return PagedResultDto<GalleryItemDto>.Create(
-            items,
+            itemsDtos,
             total,
             parameters.PageNumber,
             parameters.PageSize
@@ -44,7 +51,7 @@ public class GalleryService(
     {
         var entity = await GetGalleryItemByIdOrDefault(id, cancellationToken);
 
-        return entity is null ? null : Convert(entity, httpContextAccessor);
+        return entity is null ? null : await ConvertAsync(entity);
     }
 
     public async Task<GalleryItemDto> CreateAsync(CreateGalleryItemDto createDto,
@@ -59,7 +66,7 @@ public class GalleryService(
         {
             var newProfileImage =
                 await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: createDto.Image));
-            entity.Image = newProfileImage;
+
             entity.ImageId = newProfileImage.Id;
         }
 
@@ -68,13 +75,14 @@ public class GalleryService(
             foreach (var subImage in createDto.SubImages)
             {
                 var image = await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: subImage));
-                entity.SubImages.Add(image);
+                entity.SubImages.Add(new Image(){ImageId = image.Id});
             }
         }
+
         await context.GalleryItems.AddAsync(entity, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
     public async Task<GalleryItemDto> UpdateAsync(UploadGalleryItemDto updateDto,
@@ -94,7 +102,8 @@ public class GalleryService(
         {
             foreach (var updateDtoTranslation in updateDto.Translations)
             {
-                if (Enum.TryParse(updateDtoTranslation.LanguageCode, ignoreCase: true, out LanguageCode languageCode) == false)
+                if (Enum.TryParse(updateDtoTranslation.LanguageCode, ignoreCase: true, out LanguageCode languageCode) ==
+                    false)
                 {
                     continue;
                 }
@@ -120,7 +129,6 @@ public class GalleryService(
                 imageIdToDelete = entity.ImageId.Value;
             }
 
-            entity.Image = newProfileImage;
             entity.ImageId = newProfileImage.Id;
         }
         else if (updateDto.ExistingImage is null && entity.ImageId.HasValue)
@@ -133,17 +141,17 @@ public class GalleryService(
 
         if (updateDto.ExistingSubImages != null)
         {
-            var dtoExistingSubImages = updateDto.ExistingSubImages.Where(x => true)?.Select(x => x.Id).ToHashSet() ?? [];
+            var dtoExistingSubImages =
+                updateDto.ExistingSubImages.Where(_ => true)?.Select(x => x.Id).ToHashSet() ?? [];
 
             foreach (var subImg in entity.SubImages
                          .Where(subImg => dtoExistingSubImages.Contains(subImg.Id) == false)
                          .ToList()
-                     )
+                    )
             {
                 subImageIdsToDelete.Add(subImg.Id);
                 entity.SubImages.Remove(subImg);
             }
-            
         }
 
         if (updateDto.SubImagesToAdd is not null && updateDto.SubImagesToAdd.Length > 0)
@@ -151,7 +159,7 @@ public class GalleryService(
             foreach (var newFile in updateDto.SubImagesToAdd)
             {
                 var uploaded = await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: newFile));
-                entity.SubImages.Add(uploaded);
+                entity.SubImages.Add(new Image { ImageId = uploaded.Id });
             }
         }
 
@@ -171,7 +179,7 @@ public class GalleryService(
             }
         }
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
 
@@ -183,16 +191,17 @@ public class GalleryService(
         {
             return false;
         }
+
         var imageId = entity.ImageId;
 
         context.GalleryItems.Remove(entity);
         await context.SaveChangesAsync(cancellationToken);
-        
+
         if (imageId.HasValue)
         {
             await imageService.DeleteImageAsync(imageId.Value);
         }
-        
+
         return true;
     }
 
@@ -212,7 +221,7 @@ public class GalleryService(
     }
 
 
-    private static GalleryItemDto Convert(GalleryItem galleryItem, IHttpContextAccessor httpContextAccessor)
+    public async Task<GalleryItemDto> ConvertAsync(GalleryItem galleryItem)
     {
         LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
 
@@ -220,19 +229,95 @@ public class GalleryService(
             galleryItem.GalleryItemTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
             galleryItem.GalleryItemTranslations.FirstOrDefault();
 
+        List<int?> allImageIds = [galleryItem.Image?.ImageId];
+
+        allImageIds.AddRange(galleryItem.SubImages.Select(si => si.ImageId) as IEnumerable<int?> ?? []);
+
+
+        Dictionary<int, ImageDto?> imagesLookup = await GetImageDtosLookupAsync(allImageIds);
+
+        ImageDto? mainImageDto = galleryItem.Image?.ImageId is { } mainId && imagesLookup.TryGetValue(mainId, out var v)
+            ? v
+            : null;
+
+        var subImageDtos = galleryItem.SubImages?
+            .Select(si => si.ImageId is var id && imagesLookup.TryGetValue(id, out var dto) ? dto : null)
+            .OfType<ImageDto>()
+            .ToList() ?? [];
+
+        var translationsDto = galleryItem.GalleryItemTranslations
+            .Select(trans => new GalleryItemTranslationDto(
+                trans.LanguageCode.ToString(),
+                trans.Text
+            )).ToList();
+
         return new GalleryItemDto(
             galleryItem.Id,
             galleryItem.DisplayOrder,
             translation?.Text,
-            ImageDto.Convert(galleryItem.Image),
-            galleryItem.SubImages
-                .Select(ImageDto.Convert)
-                .OfType<ImageDto>()
-                .ToList(),
-            galleryItem.GalleryItemTranslations
-                .Select(trans => new GalleryItemTranslationDto(trans.LanguageCode.ToString(), trans.Text))
-                .ToList()
+            mainImageDto,
+            subImageDtos,
+            translationsDto
         );
+    }
+
+    private async Task<Dictionary<int, ImageDto?>> GetImageDtosLookupAsync(IEnumerable<int?> maybeIds)
+    {
+        List<int> ids = maybeIds
+            .Where(id => id is > 0)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToList();
+
+        Dictionary<int, ImageDto?> lookup = new Dictionary<int, ImageDto?>();
+
+        if (ids.Count == 0)
+        {
+            return lookup;
+        }
+
+        try
+        {
+            var infos = await imageService.GetImagesByIdsAsync(ids);
+            foreach (var info in infos)
+            {
+                lookup[info.Id] = new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption);
+            }
+
+            // ensure any missing ids are present with null
+            foreach (var id in ids.Where(id => !lookup.ContainsKey(id)))
+            {
+                lookup[id] = null;
+            }
+
+            return lookup;
+        }
+        catch
+        {
+            var tasks = ids.Select(async id =>
+            {
+                try
+                {
+                    var info = await imageService.GetImageByIdAsync(id);
+                    return (id,
+                        info is null
+                            ? null
+                            : new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption));
+                }
+                catch
+                {
+                    return (id, null);
+                }
+            });
+
+            (int id, ImageDto?)[] results = await Task.WhenAll(tasks);
+            foreach (var (id, dto) in results)
+            {
+                lookup[id] = dto;
+            }
+
+            return lookup;
+        }
     }
 
 

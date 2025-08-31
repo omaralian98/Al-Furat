@@ -1,9 +1,9 @@
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.WorkProjects;
-using Al_Furat.Server.Enums;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Enums;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.WorkProjects;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
@@ -25,7 +25,6 @@ public class WorkProjectService(
             .ThenInclude(t => t.WorkProjectContent)
             .ThenInclude(c => c.WorkProjectContentBlocks)
             .ThenInclude(b => b.Image)
-            .Select(x => Convert(x, httpContextAccessor))
             .Skip((parameters.PageNumber - 1) * parameters.PageSize)
             .Take(parameters.PageSize)
             .AsNoTracking()
@@ -33,8 +32,15 @@ public class WorkProjectService(
 
         var total = await context.WorkProjects.CountAsync(cancellationToken);
 
+        List<WorkProjectDto> itemsDtos = [];
+
+        foreach (var item in items)
+        {
+            itemsDtos.Add(await ConvertAsync(item));
+        }
+        
         return PagedResultDto<WorkProjectDto>.Create(
-            items,
+            itemsDtos,
             total,
             parameters.PageNumber,
             parameters.PageSize
@@ -45,7 +51,7 @@ public class WorkProjectService(
     {
         var entity = await GetWorkProjectByIdOrDefault(id, cancellationToken);
 
-        return entity is null ? null : Convert(entity, httpContextAccessor);
+        return entity is null ? null : await ConvertAsync(entity);
     }
 
     public async Task<WorkProjectDto> CreateAsync(CreateWorkProjectDto createDto,
@@ -62,7 +68,6 @@ public class WorkProjectService(
         if (createDto.MainImage is not null)
         {
             var newMainImage = await imageService.UploadImageAsyncReturnImage(createDto.MainImage);
-            entity.MainImage = newMainImage;
             entity.MainImageId = newMainImage.Id;
         }
 
@@ -100,7 +105,6 @@ public class WorkProjectService(
                     if (block.Image is not null)
                     {
                         var uploadedImage = await imageService.UploadImageAsyncReturnImage(block.Image);
-                        newBlock.Image = uploadedImage;
                         newBlock.ImageId = uploadedImage.Id;
                     }
 
@@ -116,7 +120,7 @@ public class WorkProjectService(
         await context.WorkProjects.AddAsync(entity, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
     public async Task<WorkProjectDto> UpdateAsync(UpdateWorkProjectDto updateDto,
@@ -131,7 +135,7 @@ public class WorkProjectService(
 
         entity.CompletionDate = updateDto.CompletionDate;
         entity.Client = updateDto.Client;
-        entity.Dimensions = updateDto.Dimensions; 
+        entity.Dimensions = updateDto.Dimensions;
         entity.Duration = updateDto.DurationInDays.HasValue ? TimeSpan.FromDays(updateDto.DurationInDays.Value) : null;
 
         int? mainImageIdToDelete = null;
@@ -144,7 +148,6 @@ public class WorkProjectService(
                 mainImageIdToDelete = entity.MainImageId.Value;
             }
 
-            entity.MainImage = newImage;
             entity.MainImageId = newImage.Id;
         }
         else if (updateDto.MainImage is null && entity.MainImageId.HasValue)
@@ -196,18 +199,17 @@ public class WorkProjectService(
                 existingTr.Location = t.Location;
             }
 
-            // Handle content blocks
             if (t.ContentBlocks is not null)
             {
                 existingTr.WorkProjectContent ??= new WorkProjectContent();
 
-                List<WorkProjectContentBlock> existingBlocks = existingTr.WorkProjectContent.WorkProjectContentBlocks.ToList();
+                List<WorkProjectContentBlock> existingBlocks =
+                    existingTr.WorkProjectContent.WorkProjectContentBlocks.ToList();
                 HashSet<int> updateBlockIds = t.ContentBlocks
                     .Where(cb => cb.Id > 0)
                     .Select(cb => cb.Id)
                     .ToHashSet();
 
-                // Remove missing
                 foreach (var b in existingBlocks
                              .Where(b => !updateBlockIds.Contains(b.Id)))
                 {
@@ -233,7 +235,6 @@ public class WorkProjectService(
                                 await imageService.DeleteImageAsync(block.ImageId.Value);
                             }
 
-                            block.Image = uploaded;
                             block.ImageId = uploaded.Id;
                         }
                         else if (blockDto.ExistingImage is null && block.ImageId.HasValue)
@@ -255,7 +256,6 @@ public class WorkProjectService(
                         if (blockDto.ImageToReplace is not null)
                         {
                             var uploaded = await imageService.UploadImageAsyncReturnImage(blockDto.ImageToReplace);
-                            block.Image = uploaded;
                             block.ImageId = uploaded.Id;
                         }
 
@@ -273,7 +273,7 @@ public class WorkProjectService(
             await imageService.DeleteImageAsync(mainImageIdToDelete.Value);
         }
 
-        return Convert(entity, httpContextAccessor);
+        return await ConvertAsync(entity);
     }
 
 
@@ -325,13 +325,32 @@ public class WorkProjectService(
             .FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
     }
 
-    private static WorkProjectDto Convert(WorkProject workProject, IHttpContextAccessor httpContextAccessor)
+    public async Task<WorkProjectDto> ConvertAsync(WorkProject workProject)
     {
-        LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
+        var requestedCultureCode = httpContextAccessor.GetLanguageCode();
 
         var translation =
-            workProject.WorkProjectTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
-            workProject.WorkProjectTranslations.FirstOrDefault();
+            workProject.WorkProjectTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode)
+            ?? workProject.WorkProjectTranslations.FirstOrDefault();
+
+        List<int?> allImageIds = [workProject.MainImage?.ImageId];
+
+
+        if (translation?.WorkProjectContent?.WorkProjectContentBlocks is not null)
+        {
+            allImageIds
+                .AddRange(translation.WorkProjectContent.WorkProjectContentBlocks
+                .Select(b => b.Image?.ImageId));
+        }
+
+        var allTranslationBlockImageIds = workProject.WorkProjectTranslations
+            .SelectMany(t =>
+                t.WorkProjectContent?.WorkProjectContentBlocks ?? Enumerable.Empty<WorkProjectContentBlock>())
+            .Select(b => b.Image?.ImageId);
+
+        allImageIds.AddRange(allTranslationBlockImageIds);
+        
+        Dictionary<int, ImageDto?> imagesLookup = await GetImageDtosLookupAsync(allImageIds);
 
         List<WorkProjectContentBlockDto> blocks = translation?.WorkProjectContent?.WorkProjectContentBlocks
             ?.OrderBy(b => b.DisplayOrder)
@@ -340,25 +359,13 @@ public class WorkProjectService(
                 b.DisplayOrder,
                 b.ContentBlockType.ToString(),
                 b.Content,
-                ImageDto.Convert(b.Image)
+                GetDto(b.Image?.ImageId)
             )).ToList() ?? [];
 
-        return new WorkProjectDto(
-            workProject.Id,
-            workProject.CompletionDate,
-            workProject.Client,
-            workProject.Dimensions,
-            workProject.Duration.HasValue ? (int?)workProject.Duration.Value.TotalDays : null,
-            ImageDto.Convert(workProject.MainImage),
-            requestedCultureCode.ToString(),
-            translation?.Title ?? "",
-            translation?.Excerpt ?? "",
-            translation?.Description,
-            translation?.Technique,
-            translation?.Materials,
-            translation?.Location,
-            blocks,
-            workProject.WorkProjectTranslations.Select(t => new WorkProjectTranslationDto(
+        var mainImageDto = GetDto(workProject.MainImage?.ImageId);
+
+        var translationsDto = workProject.WorkProjectTranslations
+            .Select(t => new WorkProjectTranslationDto(
                 t.LanguageCode.ToString(),
                 t.Title,
                 t.Excerpt,
@@ -373,9 +380,88 @@ public class WorkProjectService(
                         c.DisplayOrder,
                         c.ContentBlockType.ToString(),
                         c.Content,
-                        ImageDto.Convert(c.Image)
+                        GetDto(c.Image?.ImageId) 
                     )).ToList()
-            )).ToList()
+            )).ToList();
+
+        return new WorkProjectDto(
+            workProject.Id,
+            workProject.CompletionDate,
+            workProject.Client,
+            workProject.Dimensions,
+            workProject.Duration.HasValue ? (int?)workProject.Duration.Value.TotalDays : null,
+            mainImageDto,
+            requestedCultureCode.ToString(),
+            translation?.Title ?? "",
+            translation?.Excerpt ?? "",
+            translation?.Description,
+            translation?.Technique,
+            translation?.Materials,
+            translation?.Location,
+            blocks,
+            translationsDto
         );
+
+        ImageDto? GetDto(int? id) =>
+            id.HasValue && imagesLookup.TryGetValue(id.Value, out var dto) ? dto : null;
+    }
+    
+    private async Task<Dictionary<int, ImageDto?>> GetImageDtosLookupAsync(IEnumerable<int?> maybeIds)
+    {
+        List<int> ids = maybeIds
+            .Where(id => id is > 0)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToList();
+
+        Dictionary<int, ImageDto?> lookup = new Dictionary<int, ImageDto?>();
+
+        if (ids.Count == 0)
+        {
+            return lookup;
+        }
+
+        try
+        {
+            var infos = await imageService.GetImagesByIdsAsync(ids);
+            foreach (var info in infos)
+            {
+                lookup[info.Id] = new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption);
+            }
+
+            // ensure any missing ids are present with null
+            foreach (var id in ids.Where(id => !lookup.ContainsKey(id)))
+            {
+                lookup[id] = null;
+            }
+
+            return lookup;
+        }
+        catch
+        {
+            var tasks = ids.Select(async id =>
+            {
+                try
+                {
+                    var info = await imageService.GetImageByIdAsync(id);
+                    return (id,
+                        info is null
+                            ? null
+                            : new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption));
+                }
+                catch
+                {
+                    return (id, null);
+                }
+            });
+
+            (int id, ImageDto?)[] results = await Task.WhenAll(tasks);
+            foreach (var (id, dto) in results)
+            {
+                lookup[id] = dto;
+            }
+
+            return lookup;
+        }
     }
 }

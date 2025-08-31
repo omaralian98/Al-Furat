@@ -1,5 +1,5 @@
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Interfaces;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -117,26 +117,26 @@ public class ImagesController(IImageService imageService, ILogger<ImagesControll
         }
     }
 
-    [HttpGet("file/{*filePath}")]
-    public async Task<IActionResult> GetImageFile(string filePath)
-    {
-        try
-        {
-            var imageBytes = await imageService.GetImageBytesAsync(filePath);
-            if (imageBytes is null)
-            {
-                return NotFound();
-            }
-
-            var contentType = await imageService.GetImageContentTypeAsync(filePath) ?? "application/octet-stream";
-            return File(imageBytes, contentType);
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error retrieving image file: {FilePath}", filePath);
-            return StatusCode(statusCode: 500, "An error occurred while retrieving the image file");
-        }
-    }
+    // [HttpGet("file/{*filePath}")]
+    // public async Task<IActionResult> GetImageFile(string filePath)
+    // {
+    //     try
+    //     {
+    //         var imageBytes = await imageService.GetImageBytesAsync(filePath);
+    //         if (imageBytes is null)
+    //         {
+    //             return NotFound();
+    //         }
+    //
+    //         var contentType = await imageService.GetImageContentTypeAsync(filePath) ?? "application/octet-stream";
+    //         return File(imageBytes, contentType);
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         logger.LogError(ex, "Error retrieving image file: {FilePath}", filePath);
+    //         return StatusCode(statusCode: 500, "An error occurred while retrieving the image file");
+    //     }
+    // }
 
     [HttpPut("{id}/metadata")]
     public async Task<ActionResult<ImageInfoDto>> UpdateImageMetadata(int id, [FromBody] UpdateImageMetadataDto updateDto)

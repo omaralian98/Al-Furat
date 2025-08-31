@@ -1,6 +1,6 @@
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.User;
-using Al_Furat.Server.Interfaces;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.User;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 namespace Al_Furat.Server.Controllers;
@@ -64,7 +64,7 @@ public class UsersController(IUserService userService) : ControllerBase
     {
         try
         {
-            var updated = await userService.UpdateUserAsync(request, cancellationToken);
+            var updated = await userService.UpdateAsync(request, cancellationToken);
             return Ok(updated);
         }
         catch (ArgumentException ex)

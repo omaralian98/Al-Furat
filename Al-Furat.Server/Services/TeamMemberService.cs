@@ -1,9 +1,9 @@
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.TeamMembers;
-using Al_Furat.Server.Enums;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Enums;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.TeamMembers;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
@@ -22,7 +22,6 @@ public class TeamMemberService(
         var items = await context.TeamMembers
             .Include(t => t.SocialLinks)
             .Include(t => t.ProfileImage)
-            .Select(x => Convert(x, httpContextAccessor))
             .Skip((parameters.PageNumber - 1) * parameters.PageSize)
             .Take(parameters.PageSize)
             .AsNoTracking()
@@ -30,8 +29,15 @@ public class TeamMemberService(
 
         var total = await context.TeamMembers.CountAsync(cancellationToken);
 
+        List<TeamMemberDto> itemsDtos = [];
+
+        foreach (var item in items)
+        {
+            itemsDtos.Add(await ConvertAsync(item));
+        }
+
         return PagedResultDto<TeamMemberDto>.Create(
-            items,
+            itemsDtos,
             total,
             parameters.PageNumber,
             parameters.PageSize
@@ -42,7 +48,7 @@ public class TeamMemberService(
     {
         var member = await GetTeamMemberByIdOrDefault(id, cancellationToken);
 
-        return member is null ? null : Convert(member, httpContextAccessor);
+        return member is null ? null : await ConvertAsync(member);
     }
 
     public async Task<TeamMemberDto> CreateAsync(CreateTeamMemberDto createDto,
@@ -111,7 +117,7 @@ public class TeamMemberService(
             {
                 var newProfileImage =
                     await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: createDto.ProfileImage));
-                member.ProfileImage = newProfileImage;
+
                 member.ProfileImageId = newProfileImage.Id;
             }
             catch
@@ -123,7 +129,7 @@ public class TeamMemberService(
         await context.TeamMembers.AddAsync(member, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Convert(member, httpContextAccessor);
+        return await ConvertAsync(member);
     }
 
     public async Task<TeamMemberDto> UpdateAsync(UpdateTeamMemberDto updateDto,
@@ -185,12 +191,10 @@ public class TeamMemberService(
             {
                 var newProfileImage =
                     await imageService.UploadImageAsyncReturnImage(new ImageUploadDto(File: updateDto.ProfileImage));
-                
-                imageIdToDelete = member.ProfileImage?.Id;
-                
-                member.ProfileImage = newProfileImage;
-                member.ProfileImageId = newProfileImage.Id;
 
+                imageIdToDelete = member.ProfileImage?.Id;
+
+                member.ProfileImageId = newProfileImage.Id;
             }
             catch
             {
@@ -206,7 +210,7 @@ public class TeamMemberService(
             await imageService.DeleteImageAsync(imageIdToDelete.Value);
         }
 
-        return Convert(member, httpContextAccessor);
+        return await ConvertAsync(member);
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
@@ -225,6 +229,7 @@ public class TeamMemberService(
         {
             await imageService.DeleteImageAsync(imageId.Value);
         }
+
         return true;
     }
 
@@ -241,13 +246,26 @@ public class TeamMemberService(
             .FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
     }
 
-    private static TeamMemberDto Convert(TeamMember teamMember, IHttpContextAccessor httpContextAccessor)
+    public async Task<TeamMemberDto> ConvertAsync(TeamMember teamMember)
     {
         LanguageCode requestedCultureCode = httpContextAccessor.GetLanguageCode();
 
         var translation =
             teamMember.TeamMemberTranslations.FirstOrDefault(x => x.LanguageCode == requestedCultureCode) ??
             teamMember.TeamMemberTranslations.FirstOrDefault();
+
+        List<int?> allImageIds = [teamMember.ProfileImage?.ImageId];
+
+
+        var imagesLookup = await GetImageDtosLookupAsync(allImageIds);
+
+        ImageDto? profileImageDto =
+            teamMember.ProfileImage?.ImageId is { } pid && imagesLookup.TryGetValue(pid, out var pDto) ? pDto : null;
+
+        var translationsDto = teamMember.TeamMemberTranslations
+            .Select(trans =>
+                new TeamMemberTranslationDto(trans.LanguageCode.ToString(), trans.Name, trans.Role, trans.Bio))
+            .ToList();
 
         return new TeamMemberDto(
             teamMember.Id,
@@ -256,12 +274,68 @@ public class TeamMemberService(
             translation?.Bio,
             teamMember.Email,
             teamMember.Phone,
-            ImageDto.Convert(teamMember.ProfileImage),
-            teamMember.SocialLinks.Select(SocialLinkDto.Convert).ToList(),
-            teamMember.TeamMemberTranslations
-                .Select(trans =>
-                    new TeamMemberTranslationDto(trans.LanguageCode.ToString(), trans.Name, trans.Role, trans.Bio))
-                .ToList()
+            profileImageDto,
+            teamMember.SocialLinks.Select(x => new SocialLinkDto(x.Platform.ToString(), x.Url)).ToList(),
+            translationsDto
         );
+    }
+
+    private async Task<Dictionary<int, ImageDto?>> GetImageDtosLookupAsync(IEnumerable<int?> maybeIds)
+    {
+        List<int> ids = maybeIds
+            .Where(id => id is > 0)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToList();
+
+        Dictionary<int, ImageDto?> lookup = new Dictionary<int, ImageDto?>();
+
+        if (ids.Count == 0)
+        {
+            return lookup;
+        }
+
+        try
+        {
+            var infos = await imageService.GetImagesByIdsAsync(ids);
+            foreach (var info in infos)
+            {
+                lookup[info.Id] = new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption);
+            }
+
+            // ensure any missing ids are present with null
+            foreach (var id in ids.Where(id => !lookup.ContainsKey(id)))
+            {
+                lookup[id] = null;
+            }
+
+            return lookup;
+        }
+        catch
+        {
+            var tasks = ids.Select(async id =>
+            {
+                try
+                {
+                    var info = await imageService.GetImageByIdAsync(id);
+                    return (id,
+                        info is null
+                            ? null
+                            : new ImageDto(info.Id, info.Url, info.AltText, info.ContentType, info.Caption));
+                }
+                catch
+                {
+                    return (id, null);
+                }
+            });
+
+            (int id, ImageDto?)[] results = await Task.WhenAll(tasks);
+            foreach (var (id, dto) in results)
+            {
+                lookup[id] = dto;
+            }
+
+            return lookup;
+        }
     }
 }

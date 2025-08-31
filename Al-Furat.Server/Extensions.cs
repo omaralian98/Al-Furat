@@ -1,4 +1,4 @@
-using Al_Furat.Server.Enums;
+using Al_Furat.ApiModel.Enums;
 using Microsoft.AspNetCore.Localization;
 
 namespace Al_Furat.Server;

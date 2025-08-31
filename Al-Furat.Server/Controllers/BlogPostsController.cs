@@ -1,6 +1,6 @@
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Dtos.BlogPosts;
-using Al_Furat.Server.Interfaces;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Dtos.BlogPosts;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

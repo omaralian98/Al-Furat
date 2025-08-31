@@ -1,8 +1,8 @@
-using Al_Furat.Server.Data;
-using Al_Furat.Server.Dtos;
-using Al_Furat.Server.Enums;
-using Al_Furat.Server.Interfaces;
-using Al_Furat.Server.Models;
+using Al_Furat.ApiModel.Data;
+using Al_Furat.ApiModel.Enums;
+using Al_Furat.ApiModel.Models;
+using Al_Furat.Contracts.Dtos;
+using Al_Furat.Contracts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Al_Furat.Server.Services;
@@ -87,7 +87,7 @@ public class CompanyProfileService(ApplicationDbContext context, IHttpContextAcc
             companyProfile.Phone,
             translation?.Name,
             translation?.Location,
-            companyProfile.SocialLinks.Select(SocialLinkDto.Convert).ToList(),
+            companyProfile.SocialLinks.Select(x => new SocialLinkDto(x.Platform.ToString(), x.Url)).ToList(),
             companyProfile.CompanyProfileTranslations.Select(trans => new CompanyProfileTranslationDto(trans.LanguageCode.ToString(),
                 trans.Name, trans.Location)).ToList()
         );
